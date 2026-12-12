@@ -1,25 +1,16 @@
 (() => {
- const root = document.documentElement;
- const polish = root.lang === 'pl';
- const open = el => {
-  if (!el.matches(':popover-open')) el.showPopover();
- };
- const close = el => {
-  if (el.matches(':popover-open')) el.hidePopover();
- };
- const bar = document.querySelector('.bar');
- if ('ResizeObserver' in window) {
-  new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
- }
- const motionBtn = document.getElementById('motion-toggle');
- if ('getEntriesByType' in performance) {
+ const find = selector => document.querySelector(selector);
+ const bar = find('.bar');
+ if (window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
+ const motionBtn = find('#motion-toggle');
+ if (performance.getEntriesByType) {
   const entries = performance.getEntriesByType('resource');
   const timing = file =>
    file === 'index.html'
     ? performance.getEntriesByType('navigation')[0]
     : entries.find(resource => new URL(resource.name).pathname.endsWith('/' + file));
   const sizes = new Map();
-  const chips = document.querySelector('.chips');
+  const chips = find('.chips');
   chips.querySelectorAll('li').forEach(li => {
    const entry = timing(li.textContent.trim());
    if (!entry?.decodedBodySize) return;
@@ -36,59 +27,51 @@
   const largest = Math.max(...sizes.values());
   sizes.forEach((size, li) => li.style.setProperty('--share', (size / largest).toFixed(3)));
   chips.classList.toggle('measured', sizes.size > 0);
-  document.querySelector('.files-note').hidden = !sizes.size;
+  find('.files-note').hidden = !sizes.size;
  }
  if (!('popover' in HTMLElement.prototype)) return;
- const probe = document.getElementById('probe');
- const halo = document.getElementById('probe-halo');
- const probeBtn = document.getElementById('probe-toggle');
- const probeTarget = probe.querySelector('.probe-target');
- const probeSelect = document.getElementById('probe-select');
- const probeBox = probe.querySelector('.probe-box');
- const probeLabel = probe.querySelector('.probe-label');
- const probeRules = probe.querySelector('.probe-rules');
- const targetPrompt = probeTarget.textContent;
- const boxPrompt = probeBox.textContent;
- probe.hidden = false;
- probeBtn.parentElement.hidden = false;
- probeBtn.hidden = false;
- let swatch;
- let inspecting = false;
- let inspected = null;
- let inspectable = [];
+ const probe = find('#probe');
+ const halo = find('#probe-halo');
+ const probeBtn = find('#probe-toggle');
+ const probeTarget = find('.probe-target');
+ const probeSelect = find('#probe-select');
+ const probeBox = find('.probe-box');
+ const probeLabel = find('.probe-label');
+ const probeRules = find('.probe-rules');
+ const prompts = [probeTarget, probeBox].map(el => el.textContent);
+ probe.hidden = probeBtn.hidden = probeBtn.parentElement.hidden = false;
+ const pixel = document.createElement('canvas');
+ pixel.width = pixel.height = 1;
+ const swatch = pixel.getContext('2d', { willReadFrequently: true });
+ let inspected;
+ let inspectable;
  let frame = 0;
- const linear = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+ const linear = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
  const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
  function paint(color) {
-  if (!swatch) {
-   const pixel = document.createElement('canvas');
-   pixel.width = 1;
-   pixel.height = 1;
-   swatch = pixel.getContext('2d', { willReadFrequently: true });
-  }
   swatch.clearRect(0, 0, 1, 1);
   swatch.fillStyle = color;
   swatch.fillRect(0, 0, 1, 1);
   return [...swatch.getImageData(0, 0, 1, 1).data].map(channel => channel / 255);
  }
  function contrast(a, b) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  const [hi, lo] = [a, b].map(luminance).sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
  }
  function groundOf(el) {
-  let ground = null;
+  let ground;
   for (let node = el; node; node = node.parentElement) {
    const style = getComputedStyle(node);
-   if (style.opacity !== '1') return null;
+   if (style.opacity !== '1') return;
    if (ground) continue;
-   if (style.backgroundImage !== 'none') return null;
+   if (style.backgroundImage !== 'none') return;
    for (const pseudo of [':before', ':after']) {
     const layer = getComputedStyle(node, pseudo);
-    if (layer.content !== 'none' && layer.backgroundImage !== 'none') return null;
+    if (layer.content !== 'none' && layer.backgroundImage !== 'none') return;
    }
    const color = paint(style.backgroundColor);
    if (color[3] > 0) {
-    if (color[3] < 1) return null;
+    if (color[3] < 1) return;
     ground = color;
    }
   }
@@ -97,16 +80,13 @@
  function textContrast(el, style) {
   const ink = paint(style.color);
   const ground = groundOf(el);
-  if (ink[3] < 1 || !ground) return polish ? 'kontrast tekstu na tym tle nie został obliczony' : 'text contrast not calculated for this background';
-  return `${polish ? 'tekst' : 'text'} ${contrast(ink, ground).toFixed(2)}:1`;
+  if (ink[3] < 1 || !ground) return probeBox.dataset.unknown;
+  return `${probeBox.dataset.text} ${contrast(ink, ground).toFixed(2)}:1`;
  }
+ const label = (el, id) => el.localName + (id && el.id ? '#' + el.id : '') + [...el.classList].map(name => '.' + name).join('');
  const inContainer = rule => rule.constructor.name === 'CSSContainerRule';
- const live = rule =>
-  rule.media
-   ? matchMedia(rule.conditionText).matches
-   : inContainer(rule) || rule.conditionText === undefined
-     ? true
-     : CSS.supports(rule.conditionText);
+ const live = rule => rule.media ? matchMedia(rule.conditionText).matches :
+  inContainer(rule) || rule.conditionText === undefined || CSS.supports(rule.conditionText);
  const ruleText = rule =>
   rule.parentRule && inContainer(rule.parentRule)
    ? `@container ${rule.parentRule.conditionText} {\n${rule.cssText}\n}`
@@ -123,9 +103,8 @@
     }
    })
    .filter(rule => {
-    if (!rule.selectorText) return false;
     try {
-     return el.matches(rule.selectorText);
+     return rule.selectorText && el.matches(rule.selectorText);
     } catch {
      return false;
     }
@@ -139,8 +118,7 @@
  }
  let needsDescription = false;
  function track() {
-  if (!inspected) return;
-  if (frame) return;
+  if (!inspected || frame) return;
   frame = requestAnimationFrame(() => {
    frame = 0;
    if (needsDescription) describe(inspected);
@@ -157,12 +135,12 @@
   const rect = el.getBoundingClientRect();
   const matched = authoredRules(el);
   place(rect);
-  probeTarget.textContent = el.tagName.toLowerCase() + [...el.classList].map(name => '.' + name).join('');
+  probeTarget.textContent = label(el);
   probeBox.textContent = [
    `${Math.round(rect.width)} x ${Math.round(rect.height)} px`,
    `padding ${style.padding}`,
    `radius ${style.borderRadius}`,
-   style.display.includes('flex') || style.display.includes('grid') ? `gap ${style.gap}` : null,
+   /flex|grid/.test(style.display) ? `gap ${style.gap}` : null,
    textContrast(el, style)
   ]
    .filter(Boolean)
@@ -181,72 +159,67 @@
   );
   probeSelect.replaceChildren(probeSelect.options[0]);
   inspectable.forEach((el, index) => {
-   const name = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + [...el.classList].map(value => '.' + value).join('');
-   const description = (el.getAttribute('alt') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-   probeSelect.add(new Option(description ? `${name}: ${description}` : name, String(index + 1)));
+   const name = label(el, true);
+   const description = (el.alt || el.textContent).replace(/\s+/g, ' ').trim().slice(0, 60);
+   probeSelect.add(new Option(description ? `${name}: ${description}` : name, index + 1));
   });
-  probeSelect.value = '';
+  probeSelect.selectedIndex = 0;
  }
  probeSelect.addEventListener('change', () => {
-  const el = inspectable[Number(probeSelect.value) - 1];
+  const el = inspectable[probeSelect.selectedIndex - 1];
   if (!el) return;
   inspected = el;
   describe(el);
   const target = el.getBoundingClientRect();
   const panel = probe.getBoundingClientRect();
   const top = bar.getBoundingClientRect().bottom + 10;
-  const bottom = target.right > panel.left && target.left < panel.right ? panel.top - 10 : innerHeight - 10;
+  const bottom = (target.right > panel.left && target.left < panel.right ? panel.top : innerHeight) - 10;
   if (target.top < top || target.bottom > bottom) {
-   const center = Math.max(top, (top + bottom - target.height) / 2);
-   window.scrollBy({ top: target.top - center, behavior: 'instant' });
+   scrollBy({ top: target.top - Math.max(top, (top + bottom - target.height) / 2), behavior: 'instant' });
   }
   track();
  });
  function look(event) {
-  if (event.type === 'pointermove' && event.pointerType === 'touch') return;
+  if (event.pointerType === 'touch' && event.type !== 'pointerdown') return;
+  if (event.type === 'pointerover' && document.activeElement === probeSelect) return;
   const el = event.target;
-  if (!(el instanceof Element) || probe.contains(el)) return;
-  if (el === inspected) return;
+  if (!(el instanceof Element) || probe.contains(el) || el === inspected) return;
   inspected = el;
-  const index = inspectable.indexOf(el);
-  probeSelect.value = index < 0 ? '' : String(index + 1);
+  probeSelect.selectedIndex = inspectable.indexOf(el) + 1;
   refresh();
  }
- function setInspecting(on, keyboard = false) {
-  inspecting = on;
+ function setInspecting(on, keyboard) {
   motionBtn.disabled = on;
   probeBtn.setAttribute('aria-pressed', String(on));
   const bind = on ? 'addEventListener' : 'removeEventListener';
-  document[bind]('pointermove', look);
-  document[bind]('pointerdown', look);
-  document[bind]('focusin', look);
-  document[bind]('scroll', track, { passive: true });
+  for (const type of ['pointermove', 'pointerover', 'pointerdown', 'focusin']) document[bind](type, look);
+  document[bind]('scroll', track);
   window[bind]('resize', refresh);
   if (!on) {
    cancelAnimationFrame(frame);
    frame = 0;
-   close(probe);
+   probe.hidePopover();
    probe.scrollTop = 0;
    halo.hidden = true;
    inspected = null;
    return;
   }
   populateElements();
-  probeTarget.textContent = targetPrompt;
-  probeBox.textContent = boxPrompt;
+  [probeTarget.textContent, probeBox.textContent] = prompts;
   probeLabel.hidden = true;
   probeRules.textContent = '';
-  open(probe);
+  probe.showPopover();
   if (keyboard) probeSelect.focus({ preventScroll: true });
  }
- probeBtn.addEventListener('click', event => setInspecting(!inspecting, event.detail === 0));
- probe.querySelector('.probe-close').addEventListener('click', () => {
+ probeBtn.addEventListener('click', event => setInspecting(!motionBtn.disabled, event.detail === 0));
+ find('.probe-close').addEventListener('click', () => {
   setInspecting(false);
   probeBtn.focus();
  });
  addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !inspecting) return;
-  const returnFocus = probe.contains(document.activeElement) || document.activeElement === document.body;
+  if (event.key !== 'Escape' || !motionBtn.disabled) return;
+  const el = document.activeElement;
+  const returnFocus = probe.contains(el) || el === document.body;
   setInspecting(false);
   if (returnFocus) probeBtn.focus();
  });
