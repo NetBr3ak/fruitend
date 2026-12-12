@@ -191,9 +191,19 @@
   const el = inspectable[Number(probeSelect.value) - 1];
   if (!el) return;
   inspected = el;
-  refresh();
+  describe(el);
+  const target = el.getBoundingClientRect();
+  const panel = probe.getBoundingClientRect();
+  const top = bar.getBoundingClientRect().bottom + 10;
+  const bottom = target.right > panel.left && target.left < panel.right ? panel.top - 10 : innerHeight - 10;
+  if (target.top < top || target.bottom > bottom) {
+   const center = Math.max(top, (top + bottom - target.height) / 2);
+   window.scrollBy({ top: target.top - center, behavior: 'instant' });
+  }
+  track();
  });
  function look(event) {
+  if (event.type === 'pointermove' && event.pointerType === 'touch') return;
   const el = event.target;
   if (!(el instanceof Element) || probe.contains(el)) return;
   if (el === inspected) return;
@@ -202,12 +212,13 @@
   probeSelect.value = index < 0 ? '' : String(index + 1);
   refresh();
  }
- function setInspecting(on) {
+ function setInspecting(on, keyboard = false) {
   inspecting = on;
   motionBtn.disabled = on;
   probeBtn.setAttribute('aria-pressed', String(on));
   const bind = on ? 'addEventListener' : 'removeEventListener';
-  document[bind]('pointerover', look);
+  document[bind]('pointermove', look);
+  document[bind]('pointerdown', look);
   document[bind]('focusin', look);
   document[bind]('scroll', track, { passive: true });
   window[bind]('resize', refresh);
@@ -215,6 +226,7 @@
    cancelAnimationFrame(frame);
    frame = 0;
    close(probe);
+   probe.scrollTop = 0;
    halo.hidden = true;
    inspected = null;
    return;
@@ -225,15 +237,16 @@
   probeLabel.hidden = true;
   probeRules.textContent = '';
   open(probe);
+  if (keyboard) probeSelect.focus({ preventScroll: true });
  }
- probeBtn.addEventListener('click', () => setInspecting(!inspecting));
+ probeBtn.addEventListener('click', event => setInspecting(!inspecting, event.detail === 0));
  probe.querySelector('.probe-close').addEventListener('click', () => {
   setInspecting(false);
   probeBtn.focus();
  });
  addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !inspecting) return;
-  const returnFocus = probe.contains(document.activeElement);
+  const returnFocus = probe.contains(document.activeElement) || document.activeElement === document.body;
   setInspecting(false);
   if (returnFocus) probeBtn.focus();
  });

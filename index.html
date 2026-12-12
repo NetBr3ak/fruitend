@@ -59,13 +59,6 @@ content="Fruitend is a static demo landing page with four fruits. Its citrus sli
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<picture class="sticker cut cut-strawberry" style="--i: 3">
-<source sizes="(max-width: 640px) max(74px, 26vw), min(30vw, 24vh, 204px)"
-srcset="images/cut-strawberry-240.avif 240w, images/cut-strawberry-480.avif 480w" type="image/avif">
-<img alt="" decoding="async" fetchpriority="low" height="370"
-sizes="(max-width: 640px) max(74px, 26vw), min(30vw, 24vh, 204px)" src="images/cut-strawberry-480.webp"
-srcset="images/cut-strawberry-240.webp 240w, images/cut-strawberry-480.webp 480w" width="480">
-</picture>
 <h1 class="hero-title">
 <span class="line">Four fruits</span>
 <span class="line">on one</span>
@@ -81,6 +74,13 @@ gradients.</p>
 <div class="hero-disc">
 <div class="dial">
 <div aria-hidden="true" class="citrus"></div>
+<picture class="sticker cut cut-strawberry" style="--i: 3">
+<source sizes="(max-width: 1000px) clamp(75px, 19vw, 143px), min(12vw, 177px)"
+srcset="images/cut-strawberry-240.avif 240w, images/cut-strawberry-480.avif 480w" type="image/avif">
+<img alt="" decoding="async" fetchpriority="low" height="370"
+sizes="(max-width: 1000px) clamp(75px, 19vw, 143px), min(12vw, 177px)" src="images/cut-strawberry-480.webp"
+srcset="images/cut-strawberry-240.webp 240w, images/cut-strawberry-480.webp 480w" width="480">
+</picture>
 <picture class="sticker cut cut-pineapple" style="--i: 0">
 <source sizes="(max-width: 1000px) min(11vw, 80px), min(7vw, 99px)"
 srcset="images/cut-pineapple-240.avif 104w, images/cut-pineapple-480.avif 209w" type="image/avif">
@@ -245,7 +245,7 @@ width="120">
 <label class="probe-select-label" for="probe-select">Element to inspect</label>
 <select class="probe-select" id="probe-select"><option value="" disabled>Choose an element</option></select>
 <p class="probe-target">Point at or select an element</p>
-<p class="probe-box">Hover, tap, use Tab or choose an element from the list.</p>
+<p class="probe-box" aria-live="polite" aria-atomic="true">Hover, tap, use Tab or choose an element from the list.</p>
 <p class="probe-label" hidden>Matching selectors. Container conditions are not checked.</p>
 <pre class="probe-rules" data-unavailable="Matching rules are unavailable. Open the page over HTTP to read styles.css."></pre>
 </aside>
