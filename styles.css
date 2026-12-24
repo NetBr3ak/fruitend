@@ -22,7 +22,6 @@
   --bar: 56px;
   --side: 48px;
   --base: clamp(16px, 3.4svh, 32px);
-  /* Still: every fruit is open, the next one follows under its half disc. */
   --rise: 0px;
   --cap: 50vw;
   --height: calc(100svh + var(--cap));
@@ -69,9 +68,14 @@ label.tool { width: var(--bar); }
 
 nav { position: fixed; z-index: 2; right: 0; top: 50%; translate: 0 -50%; background: var(--slab); }
 nav:focus-within { z-index: 4; }
-nav a { display: grid; place-items: center; width: var(--bar); height: 44px; }
+nav a { position: relative; display: grid; place-items: center; width: var(--bar); height: 44px; }
+nav a:is(:hover, :focus-visible) span { clip-path: none; right: 100%; padding: 0 1rem; width: auto; height: auto; line-height: 44px; background: var(--slab); }
+nav a:nth-child(1)::before { color: #ff6f61; }
+nav a:nth-child(2)::before { color: #b9d94c; }
+nav a:nth-child(3)::before { color: #ffcb2e; }
+nav a:nth-child(4)::before { color: #a3b8f2; }
 nav a::before { content: ""; width: 18px; height: 9px; border-radius: 9px 9px 0 0; background: currentColor; transition: 480ms var(--ease-out); }
-nav a[aria-current=true]::before { height: 18px; border-radius: 9px; }
+nav a[aria-current=true]::before { height: 18px; border-radius: 50%; }
 
 .season { display: flow-root; position: relative; height: var(--height); scroll-margin-top: calc(var(--rise) * 1.1); background: var(--field); border: 0 solid var(--under); border-bottom-color: var(--seed); view-timeline: --season;
   --word: min((100vw - 2 * var(--side)) / var(--ems), 42svh);
@@ -93,7 +97,6 @@ nav a[aria-current=true]::before { height: 18px; border-radius: 9px; }
 .stage h2 { position: absolute; z-index: 1; bottom: calc(var(--foot) - var(--word) * .78); margin-left: -.03em; font-size: var(--word); font-weight: 800; font-stretch: 62%; line-height: .72; letter-spacing: -.01em; white-space: nowrap; }
 .stage p { position: absolute; z-index: 1; top: calc(var(--bar) + 2.5rem); max-width: 24ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
-/* The upper half of the word is a copy without a voice. */
 h2[data-word]::before { content: attr(data-word) / ""; position: absolute; --half: .015em -.005em; clip-path: polygon(-9% -40%, 109% -40%, 109% 40.5%, -9% 54.5%); translate: .025em -.008em; }
 h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 54%, 109% 40%, 109% 160%, -9% 160%); translate: -.016em .008em; }
 
@@ -119,7 +122,6 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
     @supports (animation-timeline: view()) {
       --rise: 80svh; --cap: 0px; --height: 280svh; scroll-behavior: smooth;
       .stage, .stage h2, .stage p, .fruit, .fruit img, h2 span, h2::before, .sheet { animation: linear both; animation-timeline: --season; }
-      /* The half disc of the next fruit grows until it fills the window. */
       .season + .season .stage, .sheet { margin-top: calc(-100svh - var(--rise)); animation-name: reveal; animation-fill-mode: backwards; animation-range: entry calc(0% - var(--rise)) entry 0%; }
       .fruit, .stage h2, .stage p { animation-name: roll, push; animation-fill-mode: backwards, forwards; animation-range: entry calc(0% - var(--rise)) entry 0%, contain calc(100% - var(--rise)) contain 100%; }
       .stage h2, .stage p, .season:first-child .fruit { animation-name: none, push; }
