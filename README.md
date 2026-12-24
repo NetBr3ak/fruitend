@@ -2,33 +2,31 @@
 
 Read this in: **English** | [Polski](README.pl.md)
 
-A static demo landing page in fruit colors. The citrus slice in the hero is drawn with CSS
-gradients and turns slowly, like a juicer. The cut-out fruits around it float in place.
+Four fruits, one on each screen, one colour from edge to edge. Scrolling cuts the fruit: whole,
+half, slices.
 
 Live page: https://netbr3ak.github.io/fruitend/
 
-![The Fruitend page on a 1280 px laptop screen and a 375 px phone screen](images/preview.png)
+![Six slices of a kiwi on a green page, above the word Kiwi](images/preview.png)
 
-## What the page does
+## How it works
 
-- The citrus slice turns once every 48 seconds. Its segments turn, but its highlight stays at
-  the upper left, so the light seems to stand still. The four cut-out fruits rise by 6 px and
-  tilt by 2 degrees, then go back. Each fruit has its own pace (one move takes 7, 9, 11 or 13
-  seconds), so after a few seconds they no longer move together. The motion changes only `rotate`
-  and `translate`.
-- The light comes from the upper left: the glow in the hero, the highlight on the slice, and the
-  shadows of the stickers and the fruit blocks.
-- "Three files" shows the size and load time of each file, as your browser measured them on
-  this visit, with a bar for each file's size against the largest one.
-- **Inspect styles** shows the size, padding, text contrast and matching CSS selectors of the
-  element you hover, focus or select from the list. Container query conditions are shown but not evaluated. Contrast is
-  omitted when the background or transparency makes it uncertain. The inspector needs the Popover
-  API; without it the button stays hidden.
-- The loops start in CSS, even without JavaScript. **Pause motion** under the slice stops them. The browser’s reduced-motion setting replaces the spinning slice, moving ticker and floating fruit with a slow change in opacity. The same pause control works with a pointer or the Space key.
-- **Inspect styles** pauses the loops while you read. Closing it restores your previous choice. The inspector and file measurements need JavaScript; the links and pause control do not.
+- **The cut.** Every fruit is six pictures cut from photographs. Closed, they are the whole fruit.
+  A CSS scroll-driven animation (`view-timeline`) moves them apart, so the cut follows the scroll
+  and needs no JavaScript. On a tall screen the fruit stands, on a wide one it lies.
+- **The next fruit.** Its colour rises as half a disc and pushes the last fruit out. The same
+  half disc marks the place on the page, draws the files and changes the theme.
+- **The skin.** Behind the slices one WebGL2 shader draws the skin of the fruit in macro: seeds,
+  hair, scales or wax. It parts where the knife opens the fruit and answers to the pointer. On the
+  last screen the pointer rubs the wax off the blueberry.
+- **The files.** The size and load time of each file are what your browser measured on this visit.
+  The area of each half disc follows the size.
+- **Still.** Without scroll-driven animation, with the motion switch off, or with reduced motion in
+  the system, every fruit is already sliced. Without JavaScript or WebGL2 the skin is a flat colour.
+- **Light and dark.** The system decides first, the switch wins. Both switches work without
+  JavaScript, which only remembers them.
 
-There is no framework, no build step and no request to another server. The fonts ship with
-the page.
+There is no framework, no build step and no request to another server.
 
 ## Run it
 
@@ -38,68 +36,54 @@ cd fruitend
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/. Opening `index.html` straight from the disk also works, with
-one gap: the browser treats a local file as a separate origin and blocks `cssRules`, so
-**Inspect styles** shows the measurements but not the source rules.
+Then open http://localhost:8000/.
 
-## Check the palette
+## Check it
 
 ```bash
-node check-palette.mjs
+npm ci --prefix .github/checks --ignore-scripts
+.github/checks/node_modules/.bin/playwright install chromium
+node .github/checks/season.cjs
 ```
 
-The script checks 14 text and background pairs of the palette against their WCAG contrast floor:
-4.5:1, or 3:1 for display-size text. It exits with code 1 if any pair falls short. CI runs it on
-every push to `main` and on every pull request.
+The check opens both languages in both themes at five window sizes. It measures the text contrast
+on both colours of every fruit, looks for a slice over the text at three steps of the cut, and
+tries both switches with the keyboard.
 
 ## Files
 
 ```
 fruitend/
-├── .github/workflows/  # CI: runs check-palette.mjs
-├── fonts/              # The three fonts, cut to the characters and the one weight the page uses, and OFL.txt
-├── images/             # Four fruit photos, four cut-out fruits, four sticker drawings (SVG) and the preview image above
+├── .github/            # Browser checks and CI
+├── fonts/              # Archivo, cut to the characters and widths of the page, and OFL.txt
+├── images/             # Four fruits in six pieces each, and the preview above
+├── pl/index.html       # The page in Polish
 ├── index.html          # The page
-├── styles.css          # All styles, including the palette
-├── script.js           # file sizes and inspector
-├── check-palette.mjs   # Contrast check for the palette
-├── favicon.svg
-├── sitemap.xml
-├── LICENSE
-├── README.md
-└── README.pl.md        # This file in Polish
+├── styles.css          # Colours, layout and the cut
+├── script.js           # The skin, the file sizes and the memory of the switches
+└── favicon.svg
 ```
 
 ## Credits
 
-The four fruit photos come from Wikimedia Commons. Each one is cropped to a square at 400 and
-800 px (strawberries also at 1000 px), in AVIF and WebP, for example `kiwi-400.avif` and
-`kiwi-800.webp`. The `sizes` attribute tells the browser how wide each photo shows, so it can
-take the smaller file where that is enough.
+We cut seven photographs from Wikimedia Commons into the pieces. The backgrounds are gone, the
+colours are adjusted, and the cut faces are fitted to the shape of each slice. The round section
+of the strawberry is built from a photograph of its long section. The inside of the blueberry is
+drawn.
 
-| File | Photo | Author | Licence |
+| Files | Photograph | Author | Licence |
 |---|---|---|---|
-| `images/strawberries-*` | [Strawberries in basket 2018 G1](https://commons.wikimedia.org/wiki/File:Strawberries_in_basket_2018_G1.jpg) | George Chernilevsky | Public domain |
+| `images/strawberry-*` | [Strawberry on white background](https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg) | Joselodos | CC0 1.0 |
+| `images/strawberry-*` | [Strawberry sliced detailed](https://commons.wikimedia.org/wiki/File:Strawberry_sliced_detailed.jpg) | Paolo Neo | Public domain |
+| `images/kiwi-*` | [Kiwi](https://commons.wikimedia.org/wiki/File:Kiwi.jpg) | Renee Comet, National Cancer Institute | Public domain |
 | `images/kiwi-*` | [Kiwi-halbiert](https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg) | MartinThoma | CC0 1.0 |
-| `images/pineapple-*` | [Ananas bozor rastasida](https://commons.wikimedia.org/wiki/File:Ananas_bozor_rastasida.jpg) | Usmonov Gayrat | CC0 1.0 |
-| `images/blueberries-*` | [Aberdeenshire blueberries](https://commons.wikimedia.org/wiki/File:Aberdeenshire_blueberries.jpg) | Mx. Granger | CC0 1.0 |
+| `images/pineapple-*` | [Pineapple on white table](https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg) | Julien Pianetti | CC0 1.0 |
+| `images/pineapple-*` | [Hand slicing a pineapple into rings on a cutting board in a kitchen](https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `images/blueberry-*` | [Blueberry Macro 2](https://commons.wikimedia.org/wiki/File:Blueberry_Macro_2.JPG) | Jakemaheu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-The four cut-out fruits around the slice (`images/cut-*`) also come from Wikimedia Commons.
-Apple's Vision framework (`VNGenerateForegroundInstanceMaskRequest`) lifted each fruit off its
-background, then a cream edge was drawn around it. Each file is at most 480 px on its long side,
-in AVIF and WebP.
-
-| File | Photo | Author | Licence |
-|---|---|---|---|
-| `images/cut-strawberry-*` | [Strawberry on white background](https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg) | Joselodos | CC0 1.0 |
-| `images/cut-kiwi-*` | [Kiwi](https://commons.wikimedia.org/wiki/File:Kiwi.jpg) | Renee Comet, National Cancer Institute | Public domain |
-| `images/cut-pineapple-*` | [Pineapple on white table](https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg) | Julien Pianetti | CC0 1.0 |
-| `images/cut-pint-*` | [Blueberries-In-Pack](https://commons.wikimedia.org/wiki/File:Blueberries-In-Pack.jpg) | Evan-Amos | CC0 1.0 |
-
-The three fonts are Bricolage Grotesque, Hanken Grotesk and Martian Mono, all under the SIL Open
-Font License. See [fonts/OFL.txt](fonts/OFL.txt).
+The font is Archivo, under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).
 
 ## License
 
-The code is under the MIT License. See [LICENSE](LICENSE). The photos and fonts keep the
-licences listed in Credits.
+The code is under the MIT License. See [LICENSE](LICENSE). The pictures and the font keep the
+licences listed in Credits, so `images/blueberry-*` are under CC BY-SA 3.0.
