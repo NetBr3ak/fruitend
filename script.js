@@ -1,226 +1,160 @@
 (() => {
- const find = selector => document.querySelector(selector);
- const bar = find('.bar');
- if (window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
- const motionBtn = find('#motion-toggle');
- if (performance.getEntriesByType) {
-  const entries = performance.getEntriesByType('resource');
-  const timing = file =>
-   file === 'index.html'
-    ? performance.getEntriesByType('navigation')[0]
-    : entries.find(resource => new URL(resource.name).pathname.endsWith('/' + file));
-  const sizes = new Map();
-  const chips = find('.chips');
-  chips.querySelectorAll('li').forEach(li => {
-   const entry = timing(li.textContent.trim());
-   if (!entry?.decodedBodySize) return;
-   for (const text of [
-    `${(entry.decodedBodySize / 1000).toFixed(1)} kB`,
-    `${Math.round(entry.responseEnd - entry.startTime)} ms`
-   ]) {
-    const cell = document.createElement('span');
-    cell.textContent = text;
-    li.append(cell);
-   }
-   sizes.set(li, entry.decodedBodySize);
-  });
-  const largest = Math.max(...sizes.values());
-  sizes.forEach((size, li) => li.style.setProperty('--share', (size / largest).toFixed(3)));
-  chips.classList.toggle('measured', sizes.size > 0);
-  find('.files-note').hidden = !sizes.size;
- }
- if (!('popover' in HTMLElement.prototype)) return;
- const probe = find('#probe');
- const halo = find('#probe-halo');
- const probeBtn = find('#probe-toggle');
- const probeTarget = find('.probe-target');
- const probeSelect = find('#probe-select');
- const probeBox = find('.probe-box');
- const probeLabel = find('.probe-label');
- const probeRules = find('.probe-rules');
- const prompts = [probeTarget, probeBox].map(el => el.textContent);
- probe.hidden = probeBtn.hidden = probeBtn.parentElement.hidden = false;
- const pixel = document.createElement('canvas');
- pixel.width = pixel.height = 1;
- const swatch = pixel.getContext('2d', { willReadFrequently: true });
- let inspected;
- let inspectable;
- let frame = 0;
- const linear = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
- const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
- function paint(color) {
-  swatch.clearRect(0, 0, 1, 1);
-  swatch.fillStyle = color;
-  swatch.fillRect(0, 0, 1, 1);
-  return [...swatch.getImageData(0, 0, 1, 1).data].map(channel => channel / 255);
- }
- function contrast(a, b) {
-  const [hi, lo] = [a, b].map(luminance).sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
- }
- function groundOf(el) {
-  let ground;
-  for (let node = el; node; node = node.parentElement) {
-   const style = getComputedStyle(node);
-   if (style.opacity !== '1') return;
-   if (ground) continue;
-   if (style.backgroundImage !== 'none') return;
-   for (const pseudo of [':before', ':after']) {
-    const layer = getComputedStyle(node, pseudo);
-    if (layer.content !== 'none' && layer.backgroundImage !== 'none') return;
-   }
-   const color = paint(style.backgroundColor);
-   if (color[3] > 0) {
-    if (color[3] < 1) return;
-    ground = color;
-   }
+  const one = (selector) => document.querySelector(selector), all = (selector) => [...document.querySelectorAll(selector)];
+  const root = document.documentElement, motion = one("#motion"), theme = one("#theme"), seasons = all(".season"), links = all("nav a"), items = all(".files li");
+  for (const box of [motion, theme]) {
+    let kept;
+    try { kept = localStorage[box.id]; } catch {}
+    box.checked = kept ? kept === "1" : box === motion && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.addEventListener("change", () => { try { localStorage[box.id] = +box.checked; } catch {} });
   }
-  return ground;
- }
- function textContrast(el, style) {
-  const ink = paint(style.color);
-  const ground = groundOf(el);
-  if (ink[3] < 1 || !ground) return probeBox.dataset.unknown;
-  return `${probeBox.dataset.text} ${contrast(ink, ground).toFixed(2)}:1`;
- }
- const label = (el, id) => el.localName + (id && el.id ? '#' + el.id : '') + [...el.classList].map(name => '.' + name).join('');
- const inContainer = rule => rule.constructor.name === 'CSSContainerRule';
- const live = rule => rule.media ? matchMedia(rule.conditionText).matches :
-  inContainer(rule) || rule.conditionText === undefined || CSS.supports(rule.conditionText);
- const ruleText = rule =>
-  rule.parentRule && inContainer(rule.parentRule)
-   ? `@container ${rule.parentRule.conditionText} {\n${rule.cssText}\n}`
-   : rule.cssText;
- const flatten = rules =>
-  [...rules].flatMap(rule => (rule.cssRules ? (live(rule) ? [rule, ...flatten(rule.cssRules)] : []) : [rule]));
- function authoredRules(el) {
-  return [...document.styleSheets]
-   .flatMap(sheet => {
-    try {
-     return flatten(sheet.cssRules);
-    } catch {
-     return [];
+  root.dataset.ready = "";
+
+  const measure = () => {
+    const loaded = performance.getEntriesByType("resource");
+    const kb = (bytes, digits) => (bytes / 1000).toLocaleString(root.lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + " kB";
+    const found = items.map((item, i) => i ? loaded.find((entry) => entry.name.endsWith("/" + item.querySelector("a").textContent)) : performance.getEntriesByType("navigation")[0]);
+    if (!found.every((entry) => entry?.decodedBodySize)) return;
+    const largest = Math.max(...found.map((entry) => entry.decodedBodySize));
+    items.forEach((item, i) => {
+      const { decodedBodySize: size, responseEnd, startTime } = found[i];
+      // The area of the half disc follows the size.
+      item.style.setProperty("--share", Math.sqrt(size / largest));
+      item.querySelector("b").textContent = kb(size, 1);
+      item.querySelector("span").textContent = Math.round(responseEnd - startTime) + " ms";
+    });
+    one(".note b").textContent = kb(loaded.reduce((sum, entry) => sum + (found.includes(entry) ? 0 : entry.decodedBodySize), 0), 0);
+    one(".note").hidden = false;
+  };
+  addEventListener("load", () => new PerformanceObserver(measure).observe({ type: "resource", buffered: true }));
+
+  // The skin of the fruit on the screen, drawn in its own two colours behind the slices.
+  const FRAGMENT = `#version 300 es
+precision highp float;
+out vec4 colour;
+uniform vec2 screen; uniform vec3 field, under, state, touch[12]; uniform float time;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float cloud(vec2 p) { return noise(p) * .5 + noise(p * 2.1) * .27 + noise(p * 4.3) * .15 + noise(p * 9.) * .08; }
+void main() {
+  vec2 p = (gl_FragCoord.xy - .5 * screen) / max(screen.x, screen.y), c;
+  float press = 0., skin = 0., fruit = state.x, light = .25 + .75 * smoothstep(.3, .7, noise(p * 2.6 + vec2(time, -time) * .05));
+  for (int i = 0; i < 12; i++) press = max(press, touch[i].z * smoothstep(.085, .02, length(p - touch[i].xy) + .03 * noise(p * 40.)));
+  // The skin parts where the knife opens the fruit.
+  vec2 axis = screen.y > screen.x ? vec2(0, 1) : vec2(1, 0), q = p - axis * state.y * .07 * tanh(dot(p, axis) * 9.) + .004 * sin(time * .35 + p.yx * 7.);
+  if (fruit < .5) {
+    q = q * mat2(.96, .28, -.28, .96) * 15.; q.y *= .86; q.x += .5 * mod(floor(q.y), 2.);
+    c = fract(q) - .5 + .12 * (hash(floor(q)) - .5);
+    skin = smoothstep(.4, .16, length(c)) * (.62 - .77 * (c.x - c.y)) * smoothstep(.085, .115, length(c * vec2(1.7, 1)));
+  } else if (fruit < 1.5) {
+    for (int i = 0; i < 3; i++) {
+      q = q * mat2(.8, .6, -.6, .8) + .017; c = q * 34.; float h = hash(floor(c)), turn = h * 1.7 - float(i) * .64 + 3. * press;
+      c = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * (fract(c) - .6 + .2 * h);
+      skin = max(skin, smoothstep(.055, .02, abs(c.y + c.x * c.x * .5)) * smoothstep(.46, .2, abs(c.x)));
     }
-   })
-   .filter(rule => {
-    try {
-     return rule.selectorText && el.matches(rule.selectorText);
-    } catch {
-     return false;
+  } else if (fruit < 2.5) {
+    c = abs(fract(vec2(q.x + q.y, q.x - q.y) * 7.) - .5);
+    skin = smoothstep(.36, .5, max(c.x, c.y) + .05 * noise(q * 42.)) + .55 * smoothstep(.16, 0., length(c));
+  } else skin = smoothstep(.42, .72, cloud(q * 5. + 1.5 * cloud(q * 3. + time * .02))) * .75;
+  colour = vec4(mix(field, under, clamp(skin * light + press * (fruit > 2.5 ? 1. : .3 + .4 * skin), 0., 1.) * state.z), 1);
+}`;
+  const canvas = document.createElement("canvas"), touches = [];
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+  let place, scale = 1, asked = 0, drawn = 0, awake = 0, clock = 0, now = 0, view = [0, 1];
+
+  const paint = () => {
+    const style = getComputedStyle(seasons[now]), rgb = (text) => text.match(/[\d.]+/g).slice(0, 3).map((part) => part / 255);
+    gl.uniform2f(place("screen"), canvas.width, canvas.height);
+    gl.uniform3f(place("field"), ...rgb(style.backgroundColor));
+    gl.uniform3f(place("under"), ...rgb(style.borderTopColor));
+    gl.uniform3f(place("state"), now, ...view);
+    gl.uniform1f(place("time"), clock);
+    gl.uniform3fv(place("touch"), Array.from({ length: 12 }, (_, i) => touches[i] ?? [0, 0, 0]).flat());
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  // Finds the fruit on the screen and how far it is open, then draws: 30 frames a second at rest, every frame after a wake.
+  const frame = (time) => {
+    asked = 0;
+    const at = Math.max(0, seasons.findLastIndex((season) => season.getBoundingClientRect().top <= 1)), box = seasons[at].getBoundingClientRect();
+    if (at !== now || !canvas.parentNode) {
+      now = at;
+      touches.length = 0;
+      links.forEach((link, i) => link.setAttribute("aria-current", i === at));
+      if (place) seasons[at].firstElementChild.prepend(canvas);
     }
-   });
- }
- function place(rect) {
-  halo.style.translate = `${rect.left}px ${rect.top}px`;
-  halo.style.width = `${rect.width}px`;
-  halo.style.height = `${rect.height}px`;
-  halo.hidden = false;
- }
- let needsDescription = false;
- function track() {
-  if (!inspected || frame) return;
-  frame = requestAnimationFrame(() => {
-   frame = 0;
-   if (needsDescription) describe(inspected);
-   else place(inspected.getBoundingClientRect());
-   needsDescription = false;
+    if (!place || document.hidden || box.bottom < 0) return;
+    const moves = !motion.checked, recent = time - awake < 300;
+    if (moves || recent) ask();
+    if (!recent && time - drawn < 30) return;
+    const step = moves ? Math.min(100, time - drawn) / 1000 : 0, open = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+    clock += step;
+    for (const touch of touches) touch[2] = Math.max(0, touch[2] - step / 3);
+    drawn = time;
+    // A new colour comes in flat, so its half disc and its screen meet without a seam.
+    view = moves ? [open, at ? Math.min(1, open * 9) : 1] : [1, 1];
+    paint();
+  };
+  const ask = () => { asked ||= requestAnimationFrame(frame); };
+  const wake = () => { awake = performance.now(); ask(); };
+  const resize = () => {
+    const density = Math.min(devicePixelRatio, 1.5) * scale, fit = density * Math.min(1, Math.sqrt(2.1e6 / (innerWidth * innerHeight)) / density);
+    canvas.width = innerWidth * fit;
+    canvas.height = innerHeight * fit;
+    gl?.viewport(0, 0, canvas.width, canvas.height);
+    wake();
+  };
+  const prepare = () => {
+    const program = gl.createProgram(), places = {};
+    [["VERTEX", "#version 300 es\nin vec2 corner; void main() { gl_Position = vec4(corner, 0, 1); }"], ["FRAGMENT", FRAGMENT]].forEach(([kind, source]) => {
+      const shader = gl.createShader(gl[kind + "_SHADER"]);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    place = (name) => places[name] ??= gl.getUniformLocation(program, name);
+    // The first frame also prepares the program, so the second one counts.
+    let from;
+    for (let i = 0; i < 2; i++) {
+      from = performance.now();
+      paint();
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    }
+    const cost = performance.now() - from;
+    if (cost > 45) place = undefined;
+    scale = Math.min(1, Math.max(.5, Math.sqrt(9 / cost)));
+    canvas.addEventListener("webglcontextlost", () => { place = undefined; canvas.remove(); });
+  };
+  resize();
+  if (gl) prepare();
+  resize();
+  addEventListener("resize", resize);
+  addEventListener("scroll", wake, { passive: true });
+  document.addEventListener("visibilitychange", wake);
+  addEventListener("pointermove", ({ clientX, clientY }) => {
+    const unit = Math.max(innerWidth, innerHeight), x = (clientX - innerWidth / 2) / unit, y = (innerHeight / 2 - clientY) / unit;
+    if (touches[0] && Math.hypot(touches[0][0] - x, touches[0][1] - y) < .02) touches[0][2] = 1;
+    else touches.unshift([x, y, 1]), touches.splice(12);
+    wake();
+  }, { passive: true });
+
+  motion.addEventListener("change", () => {
+    // The page changes its height: the same fruit stays on the screen.
+    if (scrollY) seasons[now].scrollIntoView({ behavior: "instant" });
+    wake();
   });
- }
- function refresh() {
-  needsDescription = true;
-  track();
- }
- function describe(el) {
-  const style = getComputedStyle(el);
-  const rect = el.getBoundingClientRect();
-  const matched = authoredRules(el);
-  place(rect);
-  probeTarget.textContent = label(el);
-  probeBox.textContent = [
-   `${Math.round(rect.width)} x ${Math.round(rect.height)} px`,
-   `padding ${style.padding}`,
-   `radius ${style.borderRadius}`,
-   /flex|grid/.test(style.display) ? `gap ${style.gap}` : null,
-   textContrast(el, style)
-  ]
-   .filter(Boolean)
-   .join('  |  ');
-  probeLabel.hidden = false;
-  probeRules.textContent = matched.length
-   ? matched
-      .slice(-6)
-      .map(rule => ruleText(rule).slice(0, 320))
-      .join('\n\n')
-   : probeRules.dataset.unavailable;
- }
- function populateElements() {
-  inspectable = [...document.querySelectorAll('*')].filter(el =>
-   !probe.contains(el) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'
-  );
-  probeSelect.replaceChildren(probeSelect.options[0]);
-  inspectable.forEach((el, index) => {
-   const name = label(el, true);
-   const description = (el.alt || el.textContent).replace(/\s+/g, ' ').trim().slice(0, 60);
-   probeSelect.add(new Option(description ? `${name}: ${description}` : name, index + 1));
+  theme.addEventListener("change", () => {
+    if (motion.checked || !document.startViewTransition) return wake();
+    const chosen = theme.checked;
+    theme.checked = !chosen;
+    document.startViewTransition(() => { theme.checked = chosen; if (place) paint(); });
   });
-  probeSelect.selectedIndex = 0;
- }
- probeSelect.addEventListener('change', () => {
-  const el = inspectable[probeSelect.selectedIndex - 1];
-  if (!el) return;
-  inspected = el;
-  describe(el);
-  const target = el.getBoundingClientRect();
-  const panel = probe.getBoundingClientRect();
-  const top = bar.getBoundingClientRect().bottom + 10;
-  const bottom = (target.right > panel.left && target.left < panel.right ? panel.top : innerHeight) - 10;
-  if (target.top < top || target.bottom > bottom) {
-   scrollBy({ top: target.top - Math.max(top, (top + bottom - target.height) / 2), behavior: 'instant' });
-  }
-  track();
- });
- function look(event) {
-  if (event.pointerType === 'touch' && event.type !== 'pointerdown') return;
-  if (event.type === 'pointerover' && document.activeElement === probeSelect) return;
-  const el = event.target;
-  if (!(el instanceof Element) || probe.contains(el) || el === inspected) return;
-  inspected = el;
-  probeSelect.selectedIndex = inspectable.indexOf(el) + 1;
-  refresh();
- }
- function setInspecting(on, keyboard) {
-  motionBtn.disabled = on;
-  probeBtn.setAttribute('aria-pressed', String(on));
-  const bind = on ? 'addEventListener' : 'removeEventListener';
-  for (const type of ['pointermove', 'pointerover', 'pointerdown', 'focusin']) document[bind](type, look);
-  document[bind]('scroll', track);
-  window[bind]('resize', refresh);
-  if (!on) {
-   cancelAnimationFrame(frame);
-   frame = 0;
-   probe.hidePopover();
-   probe.scrollTop = 0;
-   halo.hidden = true;
-   inspected = null;
-   return;
-  }
-  populateElements();
-  [probeTarget.textContent, probeBox.textContent] = prompts;
-  probeLabel.hidden = true;
-  probeRules.textContent = '';
-  probe.showPopover();
-  if (keyboard) probeSelect.focus({ preventScroll: true });
- }
- probeBtn.addEventListener('click', event => setInspecting(!motionBtn.disabled, event.detail === 0));
- find('.probe-close').addEventListener('click', () => {
-  setInspecting(false);
-  probeBtn.focus();
- });
- addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !motionBtn.disabled) return;
-  const el = document.activeElement;
-  const returnFocus = probe.contains(el) || el === document.body;
-  setInspecting(false);
-  if (returnFocus) probeBtn.focus();
- });
 })();
