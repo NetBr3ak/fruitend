@@ -3,27 +3,30 @@
 Czytaj w: [English](README.md) | **Polski**
 
 Cztery owoce, każdy na osobnym ekranie, w jednym kolorze od brzegu do brzegu. Przewijanie kroi
-owoc: cały, połówki, plastry.
+trzy z nich: cały, połówki, plastry. Z ostatniego ściera wosk.
 
 Strona na żywo: https://netbr3ak.github.io/fruitend/pl/
 
-![Sześć plastrów kiwi na zielonej stronie, nad słowem Kiwi](images/preview.png)
+![Sześć plastrów kiwi na zieleni, nad przeciętym słowem Kiwi](images/preview.png)
 
 ## Jak to działa
 
-- **Krojenie.** Każdy owoc to sześć obrazów wyciętych ze zdjęć. Złożone tworzą cały owoc. Rozsuwa
-  je animacja CSS sterowana przewijaniem (`view-timeline`), więc nóż idzie za przewijaniem i nie
-  potrzebuje JavaScriptu. Na wysokim ekranie owoc stoi, na szerokim leży.
-- **Następny owoc.** Jego kolor wschodzi jako pół koła i wypycha poprzedni owoc. To samo pół koła
-  pokazuje miejsce na stronie, rysuje pliki i zmienia motyw.
-- **Skórka.** Za plastrami jeden shader WebGL2 rysuje skórkę owocu w dużym zbliżeniu: pestki,
-  włoski, łuski albo wosk. Skórka rozchyla się tam, gdzie nóż otwiera owoc, i reaguje na wskaźnik.
-  Na ostatnim ekranie wskaźnik ściera wosk z borówki.
-- **Pliki.** Rozmiar i czas ładowania każdego pliku zmierzyła twoja przeglądarka podczas tej
-  wizyty. Pole każdego półkola odpowiada rozmiarowi.
+- **Krojenie.** Truskawka, kiwi i ananas to po sześć obrazów wyciętych ze zdjęć. Złożone tworzą
+  cały owoc. Rozsuwa je animacja CSS sterowana przewijaniem (`view-timeline`), więc nóż idzie za
+  przewijaniem i nie potrzebuje JavaScriptu. Na wysokim ekranie owoc stoi, na szerokim leży. Nóż
+  przecina też słowo: górna połowa to kopia w CSS, więc czytnik ekranu czyta słowo raz, a
+  zaznaczyć można je w całości.
+- **Wosk.** Borówka zostaje cała. Przewijanie ściera z niej jasny wosk pięcioma pociągnięciami,
+  a wskaźnik ściera go tam, gdzie wskażesz.
+- **Następny owoc.** Stoi już w półkolu swojego koloru. Półkole rośnie nad poprzednim owocem, aż
+  wypełni okno. To samo półkole pokazuje miejsce na stronie, rysuje pliki i zmienia motyw.
+- **Skórka.** Za owocem jeden shader WebGL2 rysuje skórkę w dużym zbliżeniu: pestki, włoski, łuski
+  albo wosk. Skórka rozchyla się tam, gdzie nóż otwiera owoc, i reaguje na wskaźnik.
+- **Pliki.** Rozmiar każdego pliku zmierzyła twoja przeglądarka podczas tej wizyty. Pole każdego
+  półkola odpowiada rozmiarowi.
 - **Bez ruchu.** Gdy przeglądarka nie zna animacji sterowanych przewijaniem, ruch jest wyłączony
-  przełącznikiem albo system go ogranicza, każdy owoc jest od razu pokrojony. Bez JavaScriptu lub
-  WebGL2 skórka jest jednolitym kolorem.
+  przełącznikiem albo system go ogranicza, każdy owoc jest od razu pokrojony, a borówka bez wosku.
+  Bez JavaScriptu lub WebGL2 skórka jest jednolitym kolorem.
 - **Jasny i ciemny.** Najpierw decyduje system, a przełącznik ma pierwszeństwo. Oba przełączniki
   działają bez JavaScriptu, który tylko pamięta wybór.
 
@@ -45,11 +48,13 @@ Potem otwórz http://localhost:8000/pl/.
 npm ci --prefix .github/checks --ignore-scripts
 .github/checks/node_modules/.bin/playwright install chromium
 node .github/checks/season.cjs
+node .github/checks/blade.cjs
 ```
 
-Test otwiera obie wersje językowe w obu motywach i w pięciu rozmiarach okna. Mierzy kontrast
-tekstu na obu kolorach każdego owocu, sprawdza w trzech momentach krojenia, czy plaster nie
-zasłania tekstu, i używa obu przełączników z klawiatury.
+Pierwszy test otwiera obie wersje językowe w obu motywach i w pięciu rozmiarach okna. Mierzy
+kontrast tekstu na obu kolorach każdego owocu, sprawdza w trzech momentach krojenia, czy plaster
+nie zasłania tekstu, i używa obu przełączników z klawiatury. Drugi sprawdza przecięte słowo,
+półkole między owocami, wosk, ostatni ekran i drugie naciśnięcie podczas zmiany motywu.
 
 ## Pliki
 
@@ -57,7 +62,7 @@ zasłania tekstu, i używa obu przełączników z klawiatury.
 fruitend/
 ├── .github/            # Testy w przeglądarce i CI
 ├── fonts/              # Archivo, okrojone do znaków i szerokości ze strony, oraz OFL.txt
-├── images/             # Cztery owoce po sześć części i obraz podglądu powyżej
+├── images/             # Części trzech owoców, borówka z woskiem i bez, obraz podglądu
 ├── pl/index.html       # Strona po polsku
 ├── index.html          # Strona po angielsku
 ├── styles.css          # Kolory, układ i krojenie
@@ -69,7 +74,8 @@ fruitend/
 
 Części powstały z siedmiu zdjęć z Wikimedia Commons. Usunęliśmy tła, poprawiliśmy kolory
 i dopasowaliśmy przekroje do kształtu plastrów. Okrągły przekrój truskawki powstał ze zdjęcia jej
-przekroju wzdłuż. Wnętrze borówki jest narysowane.
+przekroju wzdłuż. Obie borówki to jedno zdjęcie: na jednej wosk jest zabarwiony na jasny błękit,
+z drugiej jest usunięty. Pociągnięcie pędzla w `images/rub.avif` jest nasze.
 
 | Pliki | Zdjęcie | Autor | Licencja |
 |---|---|---|---|

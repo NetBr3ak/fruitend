@@ -2,27 +2,32 @@
 
 Read this in: **English** | [Polski](README.pl.md)
 
-Four fruits, one on each screen, one colour from edge to edge. Scrolling cuts the fruit: whole,
-half, slices.
+Four fruits, one on each screen, one colour from edge to edge. Scrolling cuts three of them, whole,
+half, slices, and rubs the wax off the last one.
 
 Live page: https://netbr3ak.github.io/fruitend/
 
-![Six slices of a kiwi on a green page, above the word Kiwi](images/preview.png)
+![Six slices of a kiwi on green, above the word Kiwi cut in two](images/preview.png)
 
 ## How it works
 
-- **The cut.** Every fruit is six pictures cut from photographs. Closed, they are the whole fruit.
-  A CSS scroll-driven animation (`view-timeline`) moves them apart, so the cut follows the scroll
-  and needs no JavaScript. On a tall screen the fruit stands, on a wide one it lies.
-- **The next fruit.** Its colour rises as half a disc and pushes the last fruit out. The same
-  half disc marks the place on the page, draws the files and changes the theme.
-- **The skin.** Behind the slices one WebGL2 shader draws the skin of the fruit in macro: seeds,
-  hair, scales or wax. It parts where the knife opens the fruit and answers to the pointer. On the
-  last screen the pointer rubs the wax off the blueberry.
-- **The files.** The size and load time of each file are what your browser measured on this visit.
-  The area of each half disc follows the size.
+- **The cut.** The strawberry, the kiwi and the pineapple are six pictures each, cut from
+  photographs. Closed, they are the whole fruit. A CSS scroll-driven animation (`view-timeline`)
+  moves them apart, so the cut follows the scroll and needs no JavaScript. On a tall screen the
+  fruit stands, on a wide one it lies. The knife cuts the word too: the upper half is a copy in
+  CSS, so the word is heard once and selected whole.
+- **The wax.** The blueberry stays whole. The scroll rubs the pale wax off it in five strokes, and
+  the pointer rubs it off where you point.
+- **The next fruit.** It already stands inside a half disc of its own colour. The half disc grows
+  over the last fruit until it fills the window. The same half disc marks the place on the page,
+  draws the files and changes the theme.
+- **The skin.** Behind the fruit one WebGL2 shader draws the skin in macro: seeds, hair, scales or
+  wax. It parts where the knife opens the fruit and answers to the pointer.
+- **The files.** The size of each file is what your browser measured on this visit. The area of
+  each half disc follows the size.
 - **Still.** Without scroll-driven animation, with the motion switch off, or with reduced motion in
-  the system, every fruit is already sliced. Without JavaScript or WebGL2 the skin is a flat colour.
+  the system, every fruit is already sliced and the blueberry is bare. Without JavaScript or WebGL2
+  the skin is a flat colour.
 - **Light and dark.** The system decides first, the switch wins. Both switches work without
   JavaScript, which only remembers them.
 
@@ -44,11 +49,13 @@ Then open http://localhost:8000/.
 npm ci --prefix .github/checks --ignore-scripts
 .github/checks/node_modules/.bin/playwright install chromium
 node .github/checks/season.cjs
+node .github/checks/blade.cjs
 ```
 
-The check opens both languages in both themes at five window sizes. It measures the text contrast
-on both colours of every fruit, looks for a slice over the text at three steps of the cut, and
-tries both switches with the keyboard.
+The first check opens both languages in both themes at five window sizes. It measures the text
+contrast on both colours of every fruit, looks for a slice over the text at three steps of the cut,
+and tries both switches with the keyboard. The second one checks the cut word, the half disc
+between two fruits, the wax, the last screen and a second press during the change of theme.
 
 ## Files
 
@@ -56,7 +63,7 @@ tries both switches with the keyboard.
 fruitend/
 ├── .github/            # Browser checks and CI
 ├── fonts/              # Archivo, cut to the characters and widths of the page, and OFL.txt
-├── images/             # Four fruits in six pieces each, and the preview above
+├── images/             # The pieces of three fruits, the blueberry with and without wax, the preview
 ├── pl/index.html       # The page in Polish
 ├── index.html          # The page
 ├── styles.css          # Colours, layout and the cut
@@ -68,8 +75,9 @@ fruitend/
 
 We cut seven photographs from Wikimedia Commons into the pieces. The backgrounds are gone, the
 colours are adjusted, and the cut faces are fitted to the shape of each slice. The round section
-of the strawberry is built from a photograph of its long section. The inside of the blueberry is
-drawn.
+of the strawberry is built from a photograph of its long section. The two blueberries are one
+photograph: we coloured the wax pale blue on one and took it off the other. The brush
+stroke in `images/rub.avif` is ours.
 
 | Files | Photograph | Author | Licence |
 |---|---|---|---|
