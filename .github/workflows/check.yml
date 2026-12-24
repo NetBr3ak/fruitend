@@ -22,3 +22,4 @@ jobs:
       - run: node .github/checks/motion-labels.cjs
       - run: node .github/checks/inspector.cjs
       - run: node .github/checks/inspector-keyboard.cjs
+      - run: node .github/checks/season.cjs
