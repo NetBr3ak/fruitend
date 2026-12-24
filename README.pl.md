@@ -28,7 +28,9 @@ Strona na żywo: https://netbr3ak.github.io/fruitend/pl/
   przełącznikiem albo system go ogranicza, każdy owoc jest od razu pokrojony, a borówka bez wosku.
   Bez JavaScriptu lub WebGL2 skórka jest jednolitym kolorem.
 - **Jasny i ciemny.** Najpierw decyduje system, a przełącznik ma pierwszeństwo. Oba przełączniki
-  działają bez JavaScriptu, który tylko pamięta wybór.
+  działają bez JavaScriptu, który tylko pamięta wybrany motyw i ruch. Jest jeden wyjątek: gdy
+  system ogranicza ruch, a JavaScript jest wyłączony, nic nie może włączyć ruchu, więc jego
+  przełącznik znika.
 
 Nie ma frameworka, kompilacji ani zapytań do innego serwera.
 

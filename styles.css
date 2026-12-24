@@ -33,7 +33,9 @@
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-color-scheme: light) { :root:has(#theme:checked) { color-scheme: dark; } }
-@media (prefers-color-scheme: dark) { :root:has(#theme:checked) { color-scheme: light; } }
+@media (prefers-color-scheme: dark) { :root:has(#theme:checked) { color-scheme: light; } .to-dark { display: none; } }
+@media (prefers-color-scheme: light) { .to-light { display: none; } }
+@media (prefers-reduced-motion: reduce) and (scripting: none) { label:has(#motion) { display: none; } }
 
 *, ::before, ::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
@@ -46,7 +48,8 @@ a:hover { text-decoration-thickness: 3px; }
 .skip { position: fixed; z-index: 5; top: -80px; left: 0; padding: 16px 20px; background: var(--slab); color: var(--cream); }
 .skip:focus { top: 0; }
 
-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; color: var(--cream); }
+header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
+header, nav, footer { --ink: var(--cream); color: var(--ink); }
 header > * { background: var(--slab); pointer-events: auto; }
 h1 { font-size: min(1.5rem, 7.5vw); font-weight: 800; font-stretch: 62%; line-height: var(--bar); }
 h1 a { display: block; padding: 0 20px 0 var(--side); text-decoration: none; }
@@ -54,18 +57,17 @@ h1 a { display: block; padding: 0 20px 0 var(--side); text-decoration: none; }
 .tool { position: relative; display: grid; place-items: center; min-width: 44px; height: var(--bar); overflow: hidden; font-weight: 700; text-decoration: none; cursor: pointer; }
 label.tool { width: var(--bar); }
 .tool[aria-current] { text-decoration: underline 2px; text-underline-offset: .4em; }
-.tool:focus-visible, .tool:has(:focus-visible), nav a:focus-visible { outline-color: var(--cream); outline-offset: -5px; }
+.tool:focus-visible, .tool:has(:focus-visible), nav a:focus-visible { outline-offset: -5px; }
 .tool > * { z-index: 1; }
 .tool input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
 .tool::before { content: ""; position: absolute; top: 100%; width: 56px; height: 56px; border-radius: 50%; background: #b3202a; transition: translate 280ms var(--ease-out); }
 .tool:active, .code:active { translate: 0 1px; }
-:root:not(:has(#motion:checked)) .to-play, :root:has(#motion:checked) .to-pause { display: none; }
 .go { width: 16px; height: 16px; background: currentColor; clip-path: polygon(6% 0, 36% 0, 36% 100%, 6% 100%, 6% 0, 64% 0, 94% 0, 94% 100%, 64% 100%, 64% 0, 6% 0); transition: clip-path 280ms var(--ease-out); }
 :root:has(#motion:checked) .go { clip-path: polygon(12% 0, 54% 25%, 54% 75%, 12% 100%, 12% 0, 54% 25%, 100% 50%, 100% 50%, 54% 75%, 54% 25%, 12% 0); }
 .sun { width: 18px; height: 18px; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: rotate 900ms var(--ease-calm); }
 :root:has(#theme:checked) .sun { rotate: 180deg; }
 
-nav { position: fixed; z-index: 2; right: 0; top: 50%; translate: 0 -50%; background: var(--slab); color: var(--cream); }
+nav { position: fixed; z-index: 2; right: 0; top: 50%; translate: 0 -50%; background: var(--slab); }
 nav:focus-within { z-index: 4; }
 nav a { display: grid; place-items: center; width: var(--bar); height: 44px; }
 nav a::before { content: ""; width: 18px; height: 9px; border-radius: 9px 9px 0 0; background: currentColor; transition: 480ms var(--ease-out); }
@@ -111,14 +113,13 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
 .blueberry img + img { --stroke: url(images/rub.avif); mask: var(--stroke) 50% -8%, var(--stroke) 50% 21%, var(--stroke) 50% 50%, var(--stroke) 50% 79%, var(--stroke) 50% 108%; mask-size: 210% 34%; mask-repeat: no-repeat; }
 .blueberry .fruit::after { content: ""; position: absolute; background: url(images/blueberry-bare.avif) 0 0 / 100%; mask: var(--rub, linear-gradient(#0000 0 0)); }
 
-/* With scripts the switch starts from the setting of the system. */
 @media (prefers-reduced-motion: no-preference), (scripting: enabled) {
   :root:not(:has(#motion:checked)) {
     &::view-transition-new(root) { animation: rise 900ms var(--ease-calm); }
     @supports (animation-timeline: view()) {
       --rise: 80svh; --cap: 0px; --height: 280svh; scroll-behavior: smooth;
       .stage, .stage h2, .stage p, .fruit, .fruit img, h2 span, h2::before, .sheet { animation: linear both; animation-timeline: --season; }
-      /* The next fruit already stands here. Its half disc grows until it fills the window. */
+      /* The half disc of the next fruit grows until it fills the window. */
       .season + .season .stage, .sheet { margin-top: calc(-100svh - var(--rise)); animation-name: reveal; animation-fill-mode: backwards; animation-range: entry calc(0% - var(--rise)) entry 0%; }
       .fruit, .stage h2, .stage p { animation-name: roll, push; animation-fill-mode: backwards, forwards; animation-range: entry calc(0% - var(--rise)) entry 0%, contain calc(100% - var(--rise)) contain 100%; }
       .stage h2, .stage p, .season:first-child .fruit { animation-name: none, push; }
@@ -162,7 +163,7 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
   .pineapple { --across: 31svh; }
 }
 
-footer { --field: var(--slab); display: flow-root; position: relative; z-index: 3; color: var(--cream); view-timeline: --season; }
+footer { --field: var(--slab); display: flow-root; position: relative; z-index: 3; view-timeline: --season; }
 footer::after { content: ""; display: block; height: var(--rise); }
 .sheet { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 0 var(--side) var(--side); background: var(--field); }
 .sheet::before, .sheet > * { grid-column: 1 / -1; }

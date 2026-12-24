@@ -1,11 +1,20 @@
 (() => {
   const one = (selector) => document.querySelector(selector), all = (selector) => [...document.querySelectorAll(selector)];
   const root = document.documentElement, motion = one("#motion"), theme = one("#theme"), seasons = all(".season"), links = all("nav a"), items = all(".files li");
-  for (const box of [motion, theme]) {
-    let kept;
-    try { kept = localStorage[box.id]; } catch {}
-    box.checked = kept ? kept === "1" : box === motion && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    box.addEventListener("change", () => { try { localStorage[box.id] = +box.checked; } catch {} });
+  for (const [box, system, on, off] of [[motion, matchMedia("(prefers-reduced-motion: reduce)"), "off", "on"], [theme, matchMedia("(prefers-color-scheme: dark)"), "dark", "light"]]) {
+    // Other works share this origin.
+    const key = "fruitend:" + box.id;
+    let chosen;
+    try { chosen = localStorage[key]; } catch {}
+    // A checked theme is the opposite of the system.
+    const turned = () => box === theme && system.matches;
+    const restore = () => { box.checked = (chosen ? chosen === on : system.matches) !== turned(); };
+    restore();
+    box.addEventListener("change", () => {
+      chosen = box.checked !== turned() ? on : off;
+      try { localStorage[key] = chosen; } catch {}
+    });
+    system.addEventListener("change", () => { restore(); wake(); });
   }
 
   const measure = () => {
@@ -90,10 +99,10 @@ void main() {
       return `radial-gradient(circle at ${middle + right * .97 - down * .24}px ${middle + right * .24 + down * .97}px, rgb(0 0 0 / ${life}) 3vmax, #0000 5vmax)`;
     }).join());
   };
-  // 30 frames a second at rest, every frame after a wake.
+  // 30 frames a second at rest.
   const frame = (time) => {
     asked = 0;
-    // With motion a fruit counts when its half disc has filled the window.
+    // A half disc counts when it is full.
     const moves = !motion.checked, pinned = moves && cuts ? seasons[0].firstElementChild.offsetHeight : 0;
     const at = Math.max(0, seasons.findLastIndex((season) => season.getBoundingClientRect().top <= pinned + 1)), box = seasons[at].getBoundingClientRect();
     if (at !== now || !canvas.parentNode) {
@@ -112,7 +121,7 @@ void main() {
     for (const touch of touches) touch[2] = Math.max(0, touch[2] - step / 3);
     drawn = time;
     if (at === 3) rub();
-    // A new colour comes in flat, like its half disc.
+    // A new colour comes in flat.
     view = moves ? [open, at ? Math.min(1, open * 9) : 1] : [1, 1];
     paint();
   };
@@ -138,7 +147,7 @@ void main() {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
     place = (name) => places[name] ??= gl.getUniformLocation(program, name);
-    // The first frame also prepares the program.
+    // The first frame compiles.
     const [, cost] = [0, 1].map(() => {
       const from = performance.now();
       paint();
@@ -155,6 +164,7 @@ void main() {
   addEventListener("resize", resize);
   addEventListener("scroll", wake);
   addEventListener("pointermove", ({ clientX, clientY }) => {
+    if (motion.checked) return;
     const x = (clientX - innerWidth / 2) / unit, y = (innerHeight / 2 - clientY) / unit;
     if (touches[0] && Math.hypot(touches[0][0] - x, touches[0][1] - y) < .02) touches[0][2] = 1;
     else touches.unshift([x, y, 1]), touches.splice(12);
@@ -162,19 +172,24 @@ void main() {
   });
 
   motion.addEventListener("change", () => {
+    touches.length = 0;
     // The page changes its height, the fruit stays.
     if (scrollY) seasons[now].scrollIntoView({ behavior: "instant" });
     wake();
   });
+  let turn;
   theme.addEventListener("change", () => {
     if (motion.checked || !document.startViewTransition) return wake();
-    const chosen = theme.checked;
-    theme.checked = !chosen;
-    document.startViewTransition(() => { theme.checked = chosen; if (place) paint(); });
+    const next = theme.checked;
+    theme.checked = !next;
+    turn = document.startViewTransition(() => { theme.checked = next; if (place) paint(); });
   });
-  // During the change the whole page is a picture, so a second press lands on the root.
-  addEventListener("click", ({ target, clientX, clientY }) => {
-    const { left, bottom } = theme.getBoundingClientRect();
-    if (target === root && clientX >= left && clientY <= bottom) theme.click();
+  addEventListener("pagereveal", ({ viewTransition }) => { turn = viewTransition; });
+  // A changing page is a picture: a press lands on the root.
+  addEventListener("click", async ({ target, clientX, clientY }) => {
+    if (target !== root || !turn) return;
+    turn.skipTransition();
+    await turn.finished;
+    document.elementFromPoint(clientX, clientY)?.closest("a, label")?.click();
   });
 })();

@@ -29,7 +29,8 @@ Live page: https://netbr3ak.github.io/fruitend/
   the system, every fruit is already sliced and the blueberry is bare. Without JavaScript or WebGL2
   the skin is a flat colour.
 - **Light and dark.** The system decides first, the switch wins. Both switches work without
-  JavaScript, which only remembers them.
+  JavaScript, which only remembers the chosen theme and motion. One exception: when the system asks
+  for reduced motion and JavaScript is off, nothing can start the motion, so its switch is hidden.
 
 There is no framework, no build step and no request to another server.
 
