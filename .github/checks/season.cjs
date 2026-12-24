@@ -99,7 +99,101 @@ const spread = async page => { const lefts = await slices(page); return lefts.at
     assert.notEqual(await page.locator('#kiwi').evaluate(season => getComputedStyle(season).backgroundColor), before, 'the theme changes');
     await page.reload();
     assert.deepEqual([await page.locator('#motion').isChecked(), await page.locator('#theme').isChecked()], [true, true], 'both choices are kept');
-    console.log('Fruit, facts, colours, files and both switches hold.');
+    await page.close();
+
+    // The whole pineapple with its crown stands between the bar and the word, free of the chapter bar.
+    for (const lang of ['', 'pl/']) {
+      for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1024, height: 768 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+        const view = await browser.newPage({ viewport });
+        await view.goto(`${base}/${lang}`);
+        for (const part of [0, 0.3, 0.55]) {
+          const { fruit, chapters, bar } = await view.evaluate(part => {
+            const season = document.querySelector('#pineapple');
+            scrollTo({ top: season.offsetTop + (season.offsetHeight - innerHeight) * part, behavior: 'instant' });
+            return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => {
+              const box = node => { const { left, top, right, bottom } = node.getBoundingClientRect(); return { left, top, right, bottom }; };
+              const pieces = [...season.querySelectorAll('img')].map(box);
+              done({
+                fruit: { left: Math.min(...pieces.map(piece => piece.left)), top: Math.min(...pieces.map(piece => piece.top)), right: Math.max(...pieces.map(piece => piece.right)), bottom: Math.max(...pieces.map(piece => piece.bottom)) },
+                chapters: box(document.querySelector('nav')), bar: box(document.querySelector('header')).bottom,
+              });
+            })));
+          }, part);
+          const where = `/${lang} ${viewport.width}: the pineapple at ${part} is ${JSON.stringify(fruit)}`;
+          assert.ok(fruit.left >= 0 && fruit.right <= viewport.width && fruit.bottom <= viewport.height && fruit.top >= bar, `${where} in the window`);
+          assert.ok(fruit.right <= chapters.left || fruit.bottom <= chapters.top || fruit.top >= chapters.bottom, `${where} beside the chapter bar`);
+        }
+        await view.close();
+      }
+    }
+
+    // The links of the bars lead to their places.
+    for (const width of [375, 1280]) {
+      const view = await browser.newPage({ viewport: { width, height: 812 } });
+      await view.goto(base);
+      await view.locator('nav a[href="#kiwi"]').click();
+      await view.waitForFunction(() => scrollY > 500 && document.querySelector('nav a[href="#kiwi"]').getAttribute('aria-current') === 'true');
+      await view.locator('h1 a').click();
+      await view.waitForFunction(() => scrollY === 0);
+      await view.close();
+    }
+
+    // Keyboard focus is seen on every stop of the last screen.
+    for (const colorScheme of ['light', 'dark']) {
+      const view = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme });
+      await view.goto(base);
+      await view.locator('#theme').focus();
+      await view.keyboard.press('Shift+Tab');
+      for (const link of await view.locator('footer a').all()) {
+        await link.focus();
+        const [ring, ground, seen] = await link.evaluate(node => [getComputedStyle(node).outlineColor, getComputedStyle(document.querySelector('.sheet')).backgroundColor, node.matches(':focus-visible')]);
+        assert.ok(seen && contrast(ring, ground) >= 3, `${colorScheme}: focus ${ring} on ${ground}`);
+      }
+      await view.close();
+    }
+
+    // The choice is the theme itself, not the opposite of the system, and other pages of the same origin do not change it.
+    const reader = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light', reducedMotion: 'reduce' });
+    const shared = await reader.newPage();
+    const scheme = () => shared.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    await shared.goto(base);
+    await shared.evaluate(() => { localStorage.theme = 'dark'; localStorage.motion = 'off'; });
+    await shared.reload();
+    assert.deepEqual([await shared.locator('#theme').isChecked(), await shared.locator('#motion').isChecked()], [false, true], 'the keys of another page mean nothing here');
+    await shared.locator('label:has(#theme)').click();
+    await shared.locator('label:has(#motion)').click();
+    assert.deepEqual(await shared.evaluate(() => ({ ...localStorage })), { theme: 'dark', motion: 'off', 'fruitend:theme': 'dark', 'fruitend:motion': 'on' }, 'the choices carry the name of the work');
+    assert.equal(await scheme(), 'dark');
+    await shared.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await shared.waitForFunction(() => !document.querySelector('#theme').checked);
+    assert.equal(await scheme(), 'light dark', 'dark stays dark when the system turns dark');
+    await shared.reload();
+    assert.deepEqual([await shared.locator('#theme').isChecked(), await shared.locator('#motion').isChecked()], [false, false], 'and after a reload');
+    await reader.close();
+
+    // A press during the change of theme reaches the control under the pointer.
+    for (const target of ['label:has(#theme)', 'label:has(#motion)', 'nav a[href="#pineapple"]', '.tool[hreflang]']) {
+      const view = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      await view.goto(base);
+      const { x, y, width, height } = await view.locator(target).boundingBox();
+      await view.locator('label:has(#theme)').click();
+      await view.waitForFunction(() => document.getAnimations().some(animation => animation.animationName === 'rise'));
+      await view.mouse.click(x + width / 2, y + height / 2);
+      await view.waitForFunction(target => target.includes('#theme') ? !document.querySelector('#theme').checked
+        : target.includes('#motion') ? document.querySelector('#motion').checked
+        : target.includes('nav') ? location.hash === '#pineapple' : location.pathname === '/pl/', target, { timeout: 5000 });
+      await view.close();
+    }
+    // The change of language is a picture too.
+    const other = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await other.goto(base);
+    await other.locator('.tool[hreflang]').click();
+    await other.waitForFunction(() => location.pathname === '/pl/' && document.getAnimations().some(animation => animation.animationName === 'rise'));
+    const { x, y, width, height } = await other.locator('label:has(#motion)').boundingBox();
+    await other.mouse.click(x + width / 2, y + height / 2);
+    await other.waitForFunction(() => document.querySelector('#motion').checked, null, { timeout: 5000 });
+    await other.close();
+    console.log('Fruit, facts, colours, files, links, focus and both switches hold.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

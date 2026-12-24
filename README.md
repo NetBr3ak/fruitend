@@ -49,6 +49,8 @@ Then open http://localhost:8000/.
 ```bash
 npm ci --prefix .github/checks --ignore-scripts
 .github/checks/node_modules/.bin/playwright install chromium
+node .github/checks/budget.cjs
+node .github/checks/motion-labels.cjs
 node .github/checks/season.cjs
 node .github/checks/blade.cjs
 ```

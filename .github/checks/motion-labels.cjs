@@ -4,8 +4,8 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const languages = [
- { file: 'index.html', pause: 'Pause motion', play: 'Play motion' },
- { file: 'pl/index.html', pause: 'Zatrzymaj ruch', play: 'Włącz ruch' },
+ { file: 'index.html', stop: 'Stop motion', light: 'Light theme', dark: 'Dark theme' },
+ { file: 'pl/index.html', stop: 'Zatrzymaj ruch', light: 'Jasny motyw', dark: 'Ciemny motyw' },
 ];
 
 (async () => {
@@ -16,16 +16,24 @@ const languages = [
     const page = await browser.newPage({ javaScriptEnabled, reducedMotion: 'no-preference', viewport: { width: 375, height: 812 } });
     try {
      await page.goto(pathToFileURL(path.join(__dirname, '../..', language.file)).href);
-     const pause = page.getByRole('checkbox', { name: language.pause });
-     assert.equal(await pause.count(), 1);
-     await pause.check();
-     const play = page.getByRole('checkbox', { name: language.play });
-     assert.equal(await play.count(), 1);
-     assert.equal(await play.isChecked(), true);
-     await play.focus();
+     // A checkbox keeps one name, and its state says the rest.
+     const stop = page.getByRole('checkbox', { name: language.stop });
+     assert.equal(await stop.count(), 1);
+     assert.equal(await stop.isChecked(), false);
+     await stop.check();
+     assert.equal(await stop.count(), 1);
+     assert.equal(await stop.isChecked(), true);
+     await stop.focus();
      await page.keyboard.press('Space');
-     assert.equal(await pause.count(), 1);
-     assert.equal(await pause.isChecked(), false);
+     assert.equal(await stop.count(), 1);
+     assert.equal(await stop.isChecked(), false);
+     // The name of the theme switch says which theme it turns on, so its state is true in both systems.
+     for (const [colorScheme, name] of [['light', language.dark], ['dark', language.light]]) {
+      await page.emulateMedia({ colorScheme });
+      const theme = page.getByRole('checkbox', { name, exact: true });
+      assert.equal(await theme.count(), 1, `${name} on a ${colorScheme} system`);
+      assert.equal(await theme.isChecked(), false);
+     }
     } finally {
      await page.close();
     }
@@ -34,7 +42,7 @@ const languages = [
  } finally {
   await browser.close();
  }
- console.log('Motion labels match their visible actions in both languages, with and without JavaScript.');
+ console.log('Both switches have one true name in both languages, with and without JavaScript.');
 })().catch(error => {
  console.error(error);
  process.exitCode = 1;

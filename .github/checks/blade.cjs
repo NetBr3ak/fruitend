@@ -101,7 +101,22 @@ const languages = [['index.html', ['Strawberries', 'Kiwi', 'Pineapple', 'Blueber
       if (javaScriptEnabled) {
         await page.locator('label:has(#motion)').click();
         assert.equal(await animations(), 'rub', 'the switch wins over the system');
+      } else {
+        assert.equal(await page.locator('label:has(#motion)').isVisible(), false, 'a switch that cannot work is not shown');
       }
+      await page.close();
+    }
+
+    // The pointer rubs the skin only while the page moves, so no mark stays behind.
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion });
+      await page.goto(url('index.html'));
+      await to(page, 'blueberry', 0.2);
+      await page.mouse.move(600, 300);
+      await page.mouse.move(760, 340);
+      await page.waitForTimeout(400);
+      const marks = await page.locator('#blueberry .fruit').evaluate(fruit => fruit.style.getPropertyValue('--rub'));
+      if (await page.locator('canvas').count()) assert.equal(marks !== '', reducedMotion === 'no-preference', `${reducedMotion}: marks ${marks}`);
       await page.close();
     }
 
