@@ -4,21 +4,20 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Fruitend: cztery owoce krojone przewijaniem</title>
-<meta name="description" content="Jeden owoc na ekranie, jeden kolor od brzegu do brzegu. Przewijanie kroi owoc na plastry. Trzy pliki, bez kompilacji.">
+<title>Fruitend: cztery owoce, jeden nóż</title>
+<meta name="description" content="Jeden owoc na ekranie, jeden kolor od brzegu do brzegu. Przewijanie kroi trzy, a z ostatniego ściera wosk.">
 <link rel="canonical" href="https://netbr3ak.github.io/fruitend/pl/">
 <link rel="alternate" hreflang="en" href="https://netbr3ak.github.io/fruitend/">
 <link rel="alternate" hreflang="pl" href="https://netbr3ak.github.io/fruitend/pl/">
 <link rel="alternate" hreflang="x-default" href="https://netbr3ak.github.io/fruitend/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://netbr3ak.github.io/fruitend/pl/">
-<meta property="og:title" content="Fruitend: cztery owoce krojone przewijaniem">
-<meta property="og:description" content="Jeden owoc na ekranie, jeden kolor od brzegu do brzegu. Przewijanie kroi owoc na plastry. Trzy pliki, bez kompilacji.">
+<meta property="og:title" content="Fruitend: cztery owoce, jeden nóż">
+<meta property="og:description" content="Jeden owoc na ekranie, jeden kolor od brzegu do brzegu. Przewijanie kroi trzy, a z ostatniego ściera wosk.">
 <meta property="og:image" content="https://netbr3ak.github.io/fruitend/images/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kiwi pokrojone na plastry na zielonej stronie, nad słowem Kiwi">
+<meta property="og:image:alt" content="Sześć plastrów kiwi na zieleni, nad przeciętym słowem Kiwi">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,9 +29,10 @@
 <header>
 <h1><a href="#strawberry">Fruitend</a></h1>
 <div class="tools">
+<a class="tool" href="./" lang="pl" aria-label="PL, Polski" aria-current="page">PL</a>
 <a class="tool" href="../" hreflang="en" lang="en" aria-label="EN, English">EN</a>
-<label class="tool"><input id="motion" type="checkbox" autocomplete="off"><span class="name to-pause">Zatrzymaj ruch</span><span class="name to-play">Włącz ruch</span><i class="go"></i></label>
-<label class="tool"><input id="theme" type="checkbox" autocomplete="off"><span class="name">Zmień jasny i ciemny</span><i class="sun"></i></label>
+<label class="tool"><input id="motion" type="checkbox"><span class="name to-pause">Zatrzymaj ruch</span><span class="name to-play">Włącz ruch</span><i class="go"></i></label>
+<label class="tool"><input id="theme" type="checkbox"><span class="name">Zmień jasny i ciemny</span><i class="sun"></i></label>
 </div>
 </header>
 <nav aria-label="Owoce">
@@ -44,43 +44,43 @@
 <main>
 <section class="season strawberry" id="strawberry">
 <div class="stage">
-<h2>Truskawki</h2>
+<h2 data-word="Truskawki"><span>Truskawki</span></h2>
 <p>Każda pestka na skórce to osobny owoc.</p>
-<div class="fruit" role="img" aria-label="Leżąca truskawka pokrojona w poprzek na plastry" style="aspect-ratio: 1764/1359">
-<img src="../images/strawberry-0.avif" alt="" width="440" height="438" style="left: 0.11%; top: 32.45%; width: 24.94%">
-<img src="../images/strawberry-1.avif" alt="" width="401" height="579" style="left: 14.91%; top: 26.12%; width: 22.73%">
-<img src="../images/strawberry-2.avif" alt="" width="459" height="720" style="left: 24.26%; top: 20.82%; width: 26.02%">
-<img src="../images/strawberry-3.avif" alt="" width="509" height="836" style="left: 33.67%; top: 17.51%; width: 28.85%">
-<img src="../images/strawberry-4.avif" alt="" width="542" height="893" style="left: 43.42%; top: 16.92%; width: 30.73%">
-<img src="../images/strawberry-5.avif" alt="" width="814" height="1356" style="left: 53.8%; top: 0.15%; width: 46.15%">
+<div class="fruit" role="img" aria-label="Leżąca truskawka pokrojona w poprzek na plastry" style="aspect-ratio: 1753/1197">
+<img src="../images/strawberry-0.avif" alt="" style="left: 0.06%; top: 36.59%; width: 25.04%">
+<img src="../images/strawberry-1.avif" alt="" style="left: 14.83%; top: 29.32%; width: 22.93%">
+<img src="../images/strawberry-2.avif" alt="" style="left: 24.19%; top: 23.31%; width: 26.13%">
+<img src="../images/strawberry-3.avif" alt="" style="left: 33.6%; top: 19.63%; width: 29.04%">
+<img src="../images/strawberry-4.avif" alt="" style="left: 43.3%; top: 19.05%; width: 30.92%">
+<img src="../images/strawberry-5.avif" alt="" style="left: 53.74%; top: 0.17%; width: 46.21%">
 </div>
 </div>
 </section>
 <section class="season kiwi" id="kiwi">
 <div class="stage">
-<h2>Kiwi</h2>
+<h2 data-word="Kiwi"><span>Kiwi</span></h2>
 <p>W 100 gramach ma więcej witaminy C niż pomarańcza.</p>
-<div class="fruit" role="img" aria-label="Leżące kiwi pokrojone w poprzek na plastry" style="aspect-ratio: 1073/891">
-<img src="../images/kiwi-0.avif" alt="" width="404" height="738" loading="lazy" style="left: 0.28%; top: 9.32%; width: 37.65%">
-<img src="../images/kiwi-1.avif" alt="" width="450" height="844" loading="lazy" style="left: 9.97%; top: 2.92%; width: 41.94%">
-<img src="../images/kiwi-2.avif" alt="" width="480" height="886" loading="lazy" style="left: 19.94%; top: 0.34%; width: 44.73%">
-<img src="../images/kiwi-3.avif" alt="" width="483" height="888" loading="lazy" style="left: 31.22%; top: 0.22%; width: 45.01%">
-<img src="../images/kiwi-4.avif" alt="" width="463" height="866" loading="lazy" style="left: 43.62%; top: 1.46%; width: 43.15%">
-<img src="../images/kiwi-5.avif" alt="" width="458" height="780" loading="lazy" style="left: 57.13%; top: 6.29%; width: 42.68%">
+<div class="fruit" role="img" aria-label="Leżące kiwi pokrojone w poprzek na plastry" style="aspect-ratio: 1077/895">
+<img src="../images/kiwi-0.avif" alt="" loading="lazy" style="left: 0.56%; top: 9.39%; width: 37.33%">
+<img src="../images/kiwi-1.avif" alt="" loading="lazy" style="left: 9.94%; top: 3.02%; width: 41.97%">
+<img src="../images/kiwi-2.avif" alt="" loading="lazy" style="left: 20.06%; top: 0.45%; width: 44.57%">
+<img src="../images/kiwi-3.avif" alt="" loading="lazy" style="left: 31.2%; top: 0.45%; width: 45.03%">
+<img src="../images/kiwi-4.avif" alt="" loading="lazy" style="left: 43.64%; top: 1.79%; width: 43.08%">
+<img src="../images/kiwi-5.avif" alt="" loading="lazy" style="left: 57.2%; top: 6.48%; width: 42.53%">
 </div>
 </div>
 </section>
 <section class="season pineapple" id="pineapple">
 <div class="stage">
-<h2>Ananas</h2>
+<h2 data-word="Ananas"><span>Ananas</span></h2>
 <p>Roślina wydaje jeden owoc naraz, a każdy potrzebuje ponad roku.</p>
-<div class="fruit" role="img" aria-label="Leżący ananas pokrojony w poprzek na plastry" style="aspect-ratio: 2066/808">
-<img src="../images/pineapple-0.avif" alt="" width="312" height="694" loading="lazy" style="left: 0.24%; top: 6.81%; width: 15.1%">
-<img src="../images/pineapple-1.avif" alt="" width="413" height="768" loading="lazy" style="left: 1.55%; top: 1.73%; width: 19.99%">
-<img src="../images/pineapple-2.avif" alt="" width="429" height="795" loading="lazy" style="left: 6.73%; top: 0.62%; width: 20.76%">
-<img src="../images/pineapple-3.avif" alt="" width="427" height="798" loading="lazy" style="left: 12.2%; top: 0.62%; width: 20.67%">
-<img src="../images/pineapple-4.avif" alt="" width="415" height="799" loading="lazy" style="left: 18.2%; top: 0.62%; width: 20.09%">
-<img src="../images/pineapple-5.avif" alt="" width="1562" height="764" loading="lazy" style="left: 24.2%; top: 4.58%; width: 75.61%">
+<div class="fruit" role="img" aria-label="Leżący ananas pokrojony w poprzek na plastry" style="aspect-ratio: 2122/854">
+<img src="../images/pineapple-0.avif" alt="" loading="lazy" style="left: 2.69%; top: 5.62%; width: 14.66%">
+<img src="../images/pineapple-1.avif" alt="" loading="lazy" style="left: 3.25%; top: 4.1%; width: 20.03%">
+<img src="../images/pineapple-2.avif" alt="" loading="lazy" style="left: 8.48%; top: 4.1%; width: 20.5%">
+<img src="../images/pineapple-3.avif" alt="" loading="lazy" style="left: 14.04%; top: 4.1%; width: 20.31%">
+<img src="../images/pineapple-4.avif" alt="" loading="lazy" style="left: 19.84%; top: 5.62%; width: 19.65%">
+<img src="../images/pineapple-5.avif" alt="" loading="lazy" style="left: 25.87%; top: 2.93%; width: 73.94%">
 </div>
 </div>
 </section>
@@ -88,26 +88,23 @@
 <div class="stage">
 <h2>Borówki</h2>
 <p>Jasny nalot to warstwa wosku. Zetrzyj go, a borówka będzie prawie czarna.</p>
-<div class="fruit" role="img" aria-label="Borówka pokrojona na plastry" style="aspect-ratio: 931/896">
-<img src="../images/blueberry-0.avif" alt="" width="435" height="782" loading="lazy" style="left: 0.21%; top: 5.58%; width: 46.72%">
-<img src="../images/blueberry-1.avif" alt="" width="445" height="865" loading="lazy" style="left: 13%; top: 1.9%; width: 47.8%">
-<img src="../images/blueberry-2.avif" alt="" width="467" height="892" loading="lazy" style="left: 23.09%; top: 0.22%; width: 50.16%">
-<img src="../images/blueberry-3.avif" alt="" width="462" height="890" loading="lazy" style="left: 34.59%; top: 0.22%; width: 49.62%">
-<img src="../images/blueberry-4.avif" alt="" width="424" height="841" loading="lazy" style="left: 47.69%; top: 2.12%; width: 45.54%">
-<img src="../images/blueberry-5.avif" alt="" width="346" height="697" loading="lazy" style="left: 62.62%; top: 10.27%; width: 37.16%">
+<div class="fruit" role="img" aria-label="Cała borówka">
+<img src="../images/blueberry-wax.avif" alt="" width="1160" height="1160" loading="lazy">
+<img src="../images/blueberry-bare.avif" alt="" width="1160" height="1160" loading="lazy">
 </div>
 </div>
 </section>
 </main>
 <footer>
+<div class="sheet">
 <h2>Trzy pliki.<br>Bez kompilacji.</h2>
 <a class="code" href="https://github.com/NetBr3ak/fruitend">Otwórz kod</a>
 <ul class="files">
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/pl/index.html">index.html</a><b></b><span></span></li>
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/styles.css">styles.css</a><b></b><span></span></li>
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/script.js">script.js</a><b></b><span></span></li>
+<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/pl/index.html">index.html</a><b></b></li>
+<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/styles.css">styles.css</a><b></b></li>
+<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/script.js">script.js</a><b></b></li>
 </ul>
-<p class="note" hidden>Zmierzone przez twoją przeglądarkę podczas tej wizyty. Obrazy i litery do tej pory: <b></b>.</p>
+<p class="note" hidden>Rozmiary zmierzyła twoja przeglądarka podczas tej wizyty. Obrazy i litery do tej pory: <b></b>.</p>
 <div class="photos">
 <h3>Zdjęcia</h3>
 <ul>
@@ -119,7 +116,8 @@
 <li><a href="https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg" lang="en">Hand slicing a pineapple into rings</a>, Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Blueberry_Macro_2.JPG" lang="en">Blueberry Macro 2</a>, Jakemaheu, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
 </ul>
-<p>Pokroiliśmy zdjęcia na plastry. Wnętrze borówki jest narysowane. <a href="https://github.com/NetBr3ak/fruitend/blob/main/LICENSE">Licencja MIT</a></p>
+<p>Pokroiliśmy zdjęcia na plastry i pokolorowaliśmy wosk borówki. <a href="https://github.com/NetBr3ak/fruitend/blob/main/LICENSE">Licencja MIT</a></p>
+</div>
 </div>
 </footer>
 </body>

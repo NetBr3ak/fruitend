@@ -7,155 +7,196 @@
 }
 @font-face {
   font-family: Before;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Arial Bold"), local("Arial-BoldMT");
+  src: local("Arial Bold"), local("Arial-BoldMT");
   size-adjust: 88%;
 }
 @view-transition { navigation: auto; }
 
 :root {
   color-scheme: light dark;
-  --ink: light-dark(#170806, #fff0dc);
-  --paper: light-dark(#fff0dc, #170806);
+  --slab: #170806;
+  --cream: #fff0dc;
+  --ink: light-dark(var(--slab), var(--cream));
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-calm: cubic-bezier(.65, 0, .35, 1);
-  --side: clamp(12px, 2vw, 40px);
-  --word: min(22.2vw, 42svh);
-  --across: min(49svh, 31vw, 100svh - 13rem - var(--side) - var(--word) * .7);
-  --room: calc(100vw - 120px);
-  --run: 50vw;
+  --bar: 56px;
+  --side: 48px;
+  --base: clamp(16px, 3.4svh, 32px);
+  /* Still: every fruit is open, the next one follows under its half disc. */
+  --rise: 0px;
+  --cap: 50vw;
+  --height: calc(100svh + var(--cap));
   font: 500 1rem/1.5 Archivo, Before, sans-serif;
   font-stretch: 88%;
-  background: #170806;
+  background: var(--slab);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
-:root:lang(pl) { --word: min(27vw, 42svh); }
 @media (prefers-color-scheme: light) { :root:has(#theme:checked) { color-scheme: dark; } }
 @media (prefers-color-scheme: dark) { :root:has(#theme:checked) { color-scheme: light; } }
 
 *, ::before, ::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
-body { overflow-x: clip; }
 ul { list-style: none; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible, .tool:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.skip { position: fixed; z-index: 5; top: -80px; left: 0; padding: 16px 20px; background: var(--ink); color: var(--paper); }
+.skip { position: fixed; z-index: 5; top: -80px; left: 0; padding: 16px 20px; background: var(--slab); color: var(--cream); }
 .skip:focus { top: 0; }
 
-/* Blocks of ink on the edges of the window. */
-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; color: var(--paper); }
-header > * { background: var(--ink); pointer-events: auto; }
-h1 { font-size: 1.5rem; font-weight: 800; font-stretch: 62%; line-height: 48px; }
+header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; color: var(--cream); }
+header > * { background: var(--slab); pointer-events: auto; }
+h1 { font-size: min(1.5rem, 7.5vw); font-weight: 800; font-stretch: 62%; line-height: var(--bar); }
 h1 a { display: block; padding: 0 20px 0 var(--side); text-decoration: none; }
 .tools { display: flex; }
-.tool { position: relative; display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; font-weight: 700; text-decoration: none; cursor: pointer; }
-.tool:focus-visible, .tool:has(:focus-visible) { outline-color: var(--paper); outline-offset: -5px; }
+.tool { position: relative; display: grid; place-items: center; min-width: 44px; height: var(--bar); overflow: hidden; font-weight: 700; text-decoration: none; cursor: pointer; }
+label.tool { width: var(--bar); }
+.tool[aria-current] { text-decoration: underline 2px; text-underline-offset: .4em; }
+.tool:focus-visible, .tool:has(:focus-visible), nav a:focus-visible { outline-color: var(--cream); outline-offset: -5px; }
 .tool > * { z-index: 1; }
 .tool input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
-.tool::before { content: ""; position: absolute; top: 100%; width: 48px; height: 48px; border-radius: 50%; background: light-dark(#cf2a30, #ff7a6b); transition: translate 280ms var(--ease-out); }
-.tool:active { translate: 0 1px; }
+.tool::before { content: ""; position: absolute; top: 100%; width: 56px; height: 56px; border-radius: 50%; background: #b3202a; transition: translate 280ms var(--ease-out); }
+.tool:active, .code:active { translate: 0 1px; }
 :root:not(:has(#motion:checked)) .to-play, :root:has(#motion:checked) .to-pause { display: none; }
 .go { width: 16px; height: 16px; background: currentColor; clip-path: polygon(6% 0, 36% 0, 36% 100%, 6% 100%, 6% 0, 64% 0, 94% 0, 94% 100%, 64% 100%, 64% 0, 6% 0); transition: clip-path 280ms var(--ease-out); }
 :root:has(#motion:checked) .go { clip-path: polygon(12% 0, 54% 25%, 54% 75%, 12% 100%, 12% 0, 54% 25%, 100% 50%, 100% 50%, 54% 75%, 54% 25%, 12% 0); }
 .sun { width: 18px; height: 18px; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: rotate 900ms var(--ease-calm); }
 :root:has(#theme:checked) .sun { rotate: 180deg; }
 
-/* A half disc for every fruit, a whole one for the fruit on the screen. */
-nav { position: fixed; z-index: 2; right: 0; top: 50%; translate: 0 -50%; background: var(--ink); color: var(--paper); }
-nav a { display: grid; place-items: center; width: 48px; height: 44px; }
-nav a:focus-visible { outline-color: var(--paper); outline-offset: -5px; }
-nav a::before { content: ""; width: 18px; height: 9px; border-radius: 9px 9px 0 0; background: currentColor; transition: height 480ms var(--ease-out), border-radius 480ms var(--ease-out), scale 280ms var(--ease-out); }
+nav { position: fixed; z-index: 2; right: 0; top: 50%; translate: 0 -50%; background: var(--slab); color: var(--cream); }
+nav:focus-within { z-index: 4; }
+nav a { display: grid; place-items: center; width: var(--bar); height: 44px; }
+nav a::before { content: ""; width: 18px; height: 9px; border-radius: 9px 9px 0 0; background: currentColor; transition: 480ms var(--ease-out); }
 nav a[aria-current=true]::before { height: 18px; border-radius: 9px; }
 
-.season { position: relative; height: calc(100svh + var(--run)); background: var(--field); border: 0 solid var(--under); view-timeline: --season; }
-.strawberry { --field: light-dark(#ff6f61, #6b0f1d); --under: light-dark(#f04b45, #8c1a2a); }
-.kiwi { --field: light-dark(#b9d94c, #20380c); --under: light-dark(#96b92f, #355417); }
-.pineapple { --field: light-dark(#ffcb2e, #643c02); --under: light-dark(#eda40f, #7d5010); }
-.blueberry { --field: light-dark(#a3b8f2, #11163a); --under: light-dark(#5f7ed4, #2a3473); }
-/* The next colour rises as half a disc and pushes the last fruit out. */
-.season + .season::before, footer::before { content: ""; position: absolute; bottom: calc(100% - 1px); width: 100%; aspect-ratio: 2; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--field); }
-footer::before { left: 0; }
+.season { display: flow-root; position: relative; height: var(--height); scroll-margin-top: calc(var(--rise) * 1.1); background: var(--field); border: 0 solid var(--under); border-bottom-color: var(--seed); view-timeline: --season;
+  --word: min((100vw - 2 * var(--side)) / var(--ems), var(--most, 42svh));
+  --foot: calc(var(--base) + var(--word) * (.72 + var(--drop, 0)));
+  --across: min(48svh, (100vw - 2 * var(--side) - var(--bar)) / (var(--long) + 1.35), 100svh - var(--bar) - 9.5rem - var(--foot));
+  --gap: clamp(var(--across) * .27, (100vw - 2 * var(--side) - var(--bar) - var(--across) * var(--long)) / 5, var(--across) * .46); }
+.strawberry { --field: light-dark(#ff6f61, #6b0f1d); --under: light-dark(#f04b45, #8c1a2a); --seed: light-dark(#ffd257, #946012); --ems: 4.32; --long: 2; }
+.kiwi { --field: light-dark(#b9d94c, #20380c); --under: light-dark(#96b92f, #355417); --ems: 1.42; --long: 1.2; }
+.pineapple { --field: light-dark(#ffcb2e, #643c02); --under: light-dark(#eda40f, #7d5010); --ems: 3.37; --long: 1.3; --most: 36svh; }
+.pineapple:lang(en) { --drop: .19; }
+.blueberry { --field: light-dark(#a3b8f2, #202b78); --under: light-dark(#7f9bea, #33409a); --ems: 3.82; --long: 1; }
+.strawberry:lang(pl) { --ems: 3.5; }
+.pineapple:lang(pl) { --ems: 2.55; }
+.blueberry:lang(pl) { --ems: 2.77; }
+.season + .season::before, footer::before { content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--cap); border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--field); }
 
-.stage { position: sticky; top: 0; height: 100svh; overflow-x: clip; padding: 0 var(--side); }
+.stage { --x: 0%; --y: 0%; position: sticky; top: 0; height: 100svh; overflow: clip; padding: 0 var(--side); background: var(--field); }
 .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage h2 { position: absolute; z-index: 1; bottom: calc(var(--side) - .06em); margin-left: -.03em; font-size: var(--word); font-weight: 800; font-stretch: 62%; line-height: .72; letter-spacing: -.01em; }
-.stage p { position: absolute; top: 5.5rem; max-width: 24ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.stage h2 { position: absolute; z-index: 1; bottom: calc(var(--foot) - var(--word) * .78); margin-left: -.03em; font-size: var(--word); font-weight: 800; font-stretch: 62%; line-height: .72; letter-spacing: -.01em; white-space: nowrap; }
+.stage p { position: absolute; z-index: 1; top: calc(var(--bar) + 2.5rem); max-width: 24ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
-/* Six pieces of one photograph: together they are the whole fruit. */
-.fruit { --gap: clamp(var(--across) * .25, (var(--room) - var(--across) * var(--long)) / 5, var(--across) * .46); position: absolute; left: calc(50% - 20px); top: calc((100svh + 11.5rem - var(--side) - var(--word) * .7) / 2); height: calc(var(--across) * var(--tall, 1)); translate: calc(-50% + var(--shift, 0px)) -50%; }
-.strawberry .fruit { --tall: 1.545; --long: 2; }
-.kiwi .fruit { --long: 1.2; }
-.pineapple .fruit { --tall: 1.05; --long: 2.68; --shift: 11vw; }
-.blueberry .fruit { --long: 1.04; }
-.fruit img { position: absolute; height: auto; --apart: calc(var(--n) * var(--gap)); --half: calc(var(--side-of) * var(--across) * .3); translate: var(--apart); rotate: calc(var(--n) * 1deg); transition: scale 480ms var(--ease-out); }
-.fruit img:nth-child(1) { --n: -2.5; --side-of: -1; }
-.fruit img:nth-child(2) { --n: -1.5; --side-of: -1; }
-.fruit img:nth-child(3) { --n: -.5; --side-of: -1; }
-.fruit img:nth-child(4) { --n: .5; --side-of: 1; }
-.fruit img:nth-child(5) { --n: 1.5; --side-of: 1; }
-.fruit img:nth-child(6) { --n: 2.5; --side-of: 1; }
+/* The knife cuts the word too. The upper half is a copy without a voice. */
+h2[data-word]::before { content: attr(data-word) / ""; position: absolute; --half: .015em -.005em; clip-path: polygon(-9% -40%, 109% -40%, 109% 40.5%, -9% 54.5%); translate: .025em -.008em; }
+h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 54%, 109% 40%, 109% 160%, -9% 160%); translate: -.016em .008em; }
 
-@supports (animation-timeline: view()) {
-  :root { --run: calc(170svh + 50vw); --cut: cut; --cut-first: cut-first; --knife: knife; --roll: roll; }
-  :root:has(#motion:checked) { --run: 50vw; --cut: none; --cut-first: none; --knife: none; --roll: none; }
-  @media (prefers-reduced-motion: reduce) { :root:not([data-ready]) { --run: 50vw; --cut: none; --cut-first: none; --knife: none; --roll: none; } }
-  .fruit img { animation: var(--cut) linear both; animation-timeline: --season; animation-range: contain 0% contain calc(100% - 50vw - 40svh); }
-  .season:first-child .fruit img { animation-name: var(--cut-first), var(--knife); animation-duration: auto, 900ms; animation-timing-function: linear, var(--ease-calm); animation-delay: 0s, 400ms; animation-timeline: --season, auto; animation-range: contain 0% contain calc(100% - 50vw - 40svh), normal; }
-  .fruit { animation: var(--roll) linear both; animation-timeline: --season; animation-range: entry 20% entry 100%; }
-  .season:first-child .fruit { animation: none; }
+.fruit { position: absolute; left: calc(50% - var(--bar) / 2); top: calc((100svh + var(--bar) + 8.75rem - var(--foot)) / 2); height: calc(var(--across) * var(--tall, 1)); --x: -50%; --y: -50%; translate: var(--x) var(--y); }
+.strawberry .fruit { --tall: 1.36; --y: -57%; }
+/* The leaves leave the window, the slices keep their room. */
+.pineapple .fruit { --tall: 1.124; --gap: calc(var(--across) * .42); left: calc(var(--side) + 2.5 * var(--gap)); --x: 0%; }
+.fruit img { position: absolute; height: auto; --apart: calc(var(--n) * var(--gap)); --half: calc(clamp(-1, var(--n) * 2, 1) * var(--across) * .3); translate: var(--apart); rotate: calc(var(--n) * 1deg); transition: scale 480ms var(--ease-out); }
+.fruit img:nth-child(1) { --n: -2.5; }
+.fruit img:nth-child(2) { --n: -1.5; }
+.fruit img:nth-child(3) { --n: -.5; }
+.fruit img:nth-child(4) { --n: .5; }
+.fruit img:nth-child(5) { --n: 1.5; }
+.fruit img:nth-child(6) { --n: 2.5; }
+
+/* Five strokes rub the wax off. */
+.blueberry .fruit { --size: min(100svh - var(--foot) - var(--bar) - 32px, 52vw); left: 60%; top: calc((100svh - var(--foot) + var(--bar)) / 2); width: var(--size); height: var(--size); rotate: -14deg; }
+.blueberry .fruit > *, .blueberry .fruit::after { inset: 0; width: 100%; height: 100%; translate: none; rotate: none; scale: none; }
+.blueberry img + img { --stroke: url(images/rub.avif); mask: var(--stroke) 50% -8%, var(--stroke) 50% 21%, var(--stroke) 50% 50%, var(--stroke) 50% 79%, var(--stroke) 50% 108%; mask-size: 210% 34%; mask-repeat: no-repeat; }
+.blueberry .fruit::after { content: ""; position: absolute; background: url(images/blueberry-bare.avif) 0 0 / 100%; mask: var(--rub, linear-gradient(#0000 0 0)); }
+
+/* With scripts the switch starts from the setting of the system. */
+@media (prefers-reduced-motion: no-preference), (scripting: enabled) {
+  :root:not(:has(#motion:checked)) {
+    &::view-transition-new(root) { animation: rise 900ms var(--ease-calm); }
+    @supports (animation-timeline: view()) {
+      --rise: 80svh; --cap: 0px; --height: 280svh; scroll-behavior: smooth;
+      .stage, .stage h2, .stage p, .fruit, .fruit img, h2 span, h2::before, .sheet { animation: linear both; animation-timeline: --season; }
+      /* The next fruit already stands here. Its half disc grows until it fills the window. */
+      .season + .season .stage, .sheet { margin-top: calc(-100svh - var(--rise)); animation-name: reveal; animation-fill-mode: backwards; animation-range: entry calc(0% - var(--rise)) entry 0%; }
+      .fruit, .stage h2, .stage p { animation-name: roll, push; animation-fill-mode: backwards, forwards; animation-range: entry calc(0% - var(--rise)) entry 0%, contain calc(100% - var(--rise)) contain 100%; }
+      .stage h2, .stage p, .season:first-child .fruit { animation-name: none, push; }
+      .fruit img, h2 span, h2::before { animation-name: cut; animation-range: entry 10% contain calc(100% - var(--rise) - 15svh); }
+      .season:first-child :is(img, h2 span, h2::before) { animation: cut-first linear both, knife 900ms 400ms var(--ease-calm) backwards; animation-timeline: --season, auto; animation-range: contain 0% contain calc(100% - var(--rise) - 15svh), normal; }
+      .blueberry img:first-child { animation-name: none; }
+      .blueberry img + img { animation-name: rub; }
+    }
+  }
 }
+@keyframes reveal { from { clip-path: circle(0 at 50% 100svh); } to { clip-path: circle(hypot(50vw, 100svh) at 50% 100svh); } }
+@keyframes roll { from { translate: var(--x) calc(var(--y) + 80svh); transform: rotate(-40deg); } 90%, to { translate: var(--x) var(--y); transform: none; } }
+@keyframes push { to { translate: var(--x) calc(var(--y) - 40svh); } }
 /* Whole, half, slices. The first fruit is cut in half as the page opens. */
 @keyframes cut {
-  0%, 6% { translate: 0; rotate: 0deg; }
-  40%, 48% { translate: var(--half); rotate: 0deg; }
+  0%, 4% { translate: 0; rotate: 0deg; }
+  34%, 44% { translate: var(--half); rotate: 0deg; }
 }
-@keyframes cut-first { 0%, 12% { translate: var(--half); rotate: 0deg; } }
-@keyframes knife { from { transform: translateX(calc(var(--half) * -1)); } }
-@keyframes roll { from { transform: translateX(30vw) rotate(50deg); } }
+@keyframes knife { from { translate: 0; } }
+@keyframes cut-first { 0%, 14% { translate: var(--half); rotate: 0deg; } }
+@keyframes rub {
+  0%, 6% { mask-position: 190% -8%, -90% 21%, 190% 50%, -90% 79%, 190% 108%; }
+  24% { mask-position: 50% -8%, -90% 21%, 190% 50%, -90% 79%, 190% 108%; }
+  42% { mask-position: 50% -8%, 50% 21%, 190% 50%, -90% 79%, 190% 108%; }
+  60% { mask-position: 50% -8%, 50% 21%, 50% 50%, -90% 79%, 190% 108%; }
+  78% { mask-position: 50% -8%, 50% 21%, 50% 50%, 50% 79%, 190% 108%; }
+}
 
 @media (orientation: portrait) {
-  :root { --across: min(58vw, 28svh); --room: calc(100svh - var(--word) - 160px); }
-  .stage p { top: auto; bottom: calc(var(--word) * .72 + var(--side) + 28px); max-width: 30ch; }
-  .fruit { --above: calc(100svh - var(--word) * .72 - var(--side)); left: 50%; top: min((var(--above) - 48px) / 2, var(--above) - 28px - 5rem - (var(--across) * var(--long) + var(--gap) * 5) / 2); rotate: -90deg; }
-  .pineapple .fruit { --shift: 0px; }
+  .season { --room: calc(100svh - var(--bar) - var(--foot) - 8.25rem); --across: min(58vw, var(--room) / (var(--long) + 1.7)); --gap: clamp(var(--across) * .27, (var(--room) - var(--across) * var(--long)) / 5, var(--across) * .46); }
+  nav { top: 36%; }
+  .stage p { top: auto; bottom: calc(var(--foot) + 24px); max-width: 30ch; }
+  .fruit { left: 50%; top: calc(var(--bar) + 12px + var(--room) / 2); rotate: -90deg; }
+  .pineapple .fruit { left: 50%; top: calc(100svh - var(--foot) - 6.5rem - 2.5 * var(--gap) - var(--across) * 1.4); --x: -50%; }
+  .strawberry .fruit { --y: -50%; }
+  .blueberry .fruit { --size: min(100vw - var(--bar) - var(--side), var(--room)); left: calc(50% - var(--bar) / 2); top: calc(var(--bar) + 12px + var(--room) / 2); }
 }
+@media (width < 640px) { :root { --bar: 52px; --side: 20px; } }
 @media (orientation: landscape) and (max-height: 520px) {
-  :root, :root:lang(pl) { --word: 34svh; --across: 56svh; --room: 0px; }
-  .stage p { top: 4rem; max-width: 18ch; }
-  .fruit { --shift: 18vw; top: 41svh; }
-  .pineapple .fruit { --shift: 26vw; }
+  .season { --word: min(34svh, (100vw - 2 * var(--side)) / var(--ems)); --across: 50svh; --gap: calc(var(--across) * .3); }
+  .stage p { max-width: 18ch; }
+  .fruit { left: 62%; top: 44svh; }
+  .pineapple .fruit { left: calc(var(--side) + 12rem + 2.5 * var(--gap)); }
 }
 
-footer { --field: #28120d; position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 96px var(--side) var(--side); background: var(--field); color: #fff0dc; --ink: #fff0dc; --paper: #170806; }
-footer > * { grid-column: 1 / -1; }
+footer { --field: var(--slab); display: flow-root; position: relative; z-index: 3; color: var(--cream); view-timeline: --season; }
+footer::after { content: ""; display: block; height: var(--rise); }
+.sheet { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 0 var(--side) var(--side); background: var(--field); }
+.sheet::before, .sheet > * { grid-column: 1 / -1; }
+/* The blocks of ink become one bar, the text goes under it. */
+.sheet::before { content: ""; position: sticky; z-index: 1; top: 0; align-self: start; height: calc(var(--bar) + 1px); margin: 0 calc(-1 * var(--side)); background: var(--slab); border-bottom: 1px solid; }
 footer a { scroll-margin-top: 80px; }
 footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.01em; }
-.code { grid-column: 2; padding: 22px 40px; background: radial-gradient(circle closest-side, #ffcb2e 98%, #0000) 50% 230% / 130% 200% no-repeat #ff6f61; color: #170806; font-size: 2rem; font-weight: 800; font-stretch: 62%; line-height: 1; text-align: center; text-decoration: none; transition: background-position 480ms var(--ease-out); }
-.code:active { translate: 0 1px; }
-.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); row-gap: 48px; }
+.code { grid-column: 2; padding: 22px 40px; background: radial-gradient(circle closest-side, #ffcb2e 98%, #0000) 50% 230% / 130% 200% no-repeat #ff6f61; color: var(--slab); font-size: 2rem; font-weight: 800; font-stretch: 62%; line-height: 1; text-align: center; text-decoration: none; transition: background-position 480ms var(--ease-out); }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); row-gap: 48px; }
 .files li { display: grid; justify-items: center; grid-template-rows: 1fr; align-items: end; }
 .files i { width: calc(var(--share, 1) * 96%); aspect-ratio: 2; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #ff6f61; }
 .files li:nth-child(2) i { background: #b9d94c; }
 .files li:nth-child(3) i { background: #ffcb2e; }
 .files a { width: 100%; padding: 12px 0; border-top: 1px solid; text-align: center; }
-.files b { font-size: clamp(1.75rem, 7vw, 7rem); font-weight: 800; font-stretch: 62%; line-height: 1; font-variant-numeric: tabular-nums; }
+.files b { font-size: clamp(1.75rem, 7vw, 7rem); font-weight: 800; font-stretch: 62%; line-height: 1; }
 .photos { padding-top: 16px; border-top: 1px solid; }
 .photos h3 { font-size: 1rem; }
 .photos ul { columns: 20rem; }
 .photos li { break-inside: avoid; }
-.photos a { display: inline-block; }
-@media (orientation: portrait) { .code { grid-column: 1 / -1; } }
+@media (orientation: portrait) { footer h2 { font-size: 16.5vw; } .code { grid-column: 1 / -1; } }
 
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: rise 900ms var(--ease-calm); }
-@keyframes rise { from { clip-path: circle(0 at 50% 100%); } to { clip-path: circle(125vmax at 50% 100%); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@keyframes rise { from { clip-path: circle(0 at 50% 100%); } to { clip-path: circle(hypot(50vw, 100vh) at 50% 100%); } }
+@media (forced-colors: active) {
+  .stage > canvas { display: none; }
+  .go, nav a::before, .files i { forced-color-adjust: none; background: CanvasText !important; }
+}
 @media (hover: hover) {
-  .tool:hover::before { translate: 0 -50%; }
+  .tool:hover::before { translate: 0 -100%; }
   .code:hover { background-position: 50% 0; }
   nav a:hover::before { scale: 1.35; }
-  .fruit img:hover { scale: 1.05; }
+  .season:not(.blueberry) img:hover { scale: 1.05; }
 }
