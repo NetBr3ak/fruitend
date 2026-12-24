@@ -23,3 +23,4 @@ jobs:
       - run: node .github/checks/inspector.cjs
       - run: node .github/checks/inspector-keyboard.cjs
       - run: node .github/checks/season.cjs
+      - run: node .github/checks/blade.cjs
