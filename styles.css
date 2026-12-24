@@ -179,7 +179,8 @@ footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-
 .files b { font-size: clamp(1.75rem, 7vw, 7rem); font-weight: 800; font-stretch: 62%; line-height: 1; }
 .photos { padding-top: 16px; border-top: 1px solid; }
 .photos h3 { font-size: 1rem; }
-.photos ul { columns: 20rem; }
+.photos ul { columns: 2 20rem; margin-bottom: 1.5rem; }
+.photos a + a { white-space: nowrap; }
 .photos li { break-inside: avoid; }
 @media (orientation: portrait) { footer h2 { font-size: 16.5vw; } .code { grid-column: 1 / -1; } }
 
