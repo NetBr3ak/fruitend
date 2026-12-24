@@ -91,7 +91,7 @@ nav a[aria-current=true]::before { height: 18px; border-radius: 9px; }
 .stage h2 { position: absolute; z-index: 1; bottom: calc(var(--foot) - var(--word) * .78); margin-left: -.03em; font-size: var(--word); font-weight: 800; font-stretch: 62%; line-height: .72; letter-spacing: -.01em; white-space: nowrap; }
 .stage p { position: absolute; z-index: 1; top: calc(var(--bar) + 2.5rem); max-width: 24ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
-/* The knife cuts the word too. The upper half is a copy without a voice. */
+/* The upper half of the word is a copy without a voice. */
 h2[data-word]::before { content: attr(data-word) / ""; position: absolute; --half: .015em -.005em; clip-path: polygon(-9% -40%, 109% -40%, 109% 40.5%, -9% 54.5%); translate: .025em -.008em; }
 h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 54%, 109% 40%, 109% 160%, -9% 160%); translate: -.016em .008em; }
 
@@ -107,7 +107,6 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
 .fruit img:nth-child(5) { --n: 1.5; }
 .fruit img:nth-child(6) { --n: 2.5; }
 
-/* Five strokes rub the wax off. */
 .blueberry .fruit { --size: min(100svh - var(--foot) - var(--bar) - 32px, 52vw); left: 60%; top: calc((100svh - var(--foot) + var(--bar)) / 2); width: var(--size); height: var(--size); rotate: -14deg; }
 .blueberry .fruit > *, .blueberry .fruit::after { inset: 0; width: 100%; height: 100%; translate: none; rotate: none; scale: none; }
 .blueberry img + img { --stroke: url(images/rub.avif); mask: var(--stroke) 50% -8%, var(--stroke) 50% 21%, var(--stroke) 50% 50%, var(--stroke) 50% 79%, var(--stroke) 50% 108%; mask-size: 210% 34%; mask-repeat: no-repeat; }
@@ -134,7 +133,6 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
 @keyframes reveal { from { clip-path: circle(0 at 50% 100svh); } to { clip-path: circle(hypot(50vw, 100svh) at 50% 100svh); } }
 @keyframes roll { from { translate: var(--x) calc(var(--y) + 80svh); transform: rotate(-40deg); } 90%, to { translate: var(--x) var(--y); transform: none; } }
 @keyframes push { to { translate: var(--x) calc(var(--y) - 40svh); } }
-/* Whole, half, slices. The first fruit is cut in half as the page opens. */
 @keyframes cut {
   0%, 4% { translate: 0; rotate: 0deg; }
   34%, 44% { translate: var(--half); rotate: 0deg; }
@@ -170,7 +168,6 @@ footer { --field: var(--slab); display: flow-root; position: relative; z-index: 
 footer::after { content: ""; display: block; height: var(--rise); }
 .sheet { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 0 var(--side) var(--side); background: var(--field); }
 .sheet::before, .sheet > * { grid-column: 1 / -1; }
-/* The blocks of ink become one bar, the text goes under it. */
 .sheet::before { content: ""; position: sticky; z-index: 1; top: 0; align-self: start; height: calc(var(--bar) + 1px); margin: 0 calc(-1 * var(--side)); background: var(--slab); border-bottom: 1px solid; }
 footer a { scroll-margin-top: 80px; }
 footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.01em; }
