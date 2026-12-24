@@ -72,13 +72,13 @@ nav a::before { content: ""; width: 18px; height: 9px; border-radius: 9px 9px 0 
 nav a[aria-current=true]::before { height: 18px; border-radius: 9px; }
 
 .season { display: flow-root; position: relative; height: var(--height); scroll-margin-top: calc(var(--rise) * 1.1); background: var(--field); border: 0 solid var(--under); border-bottom-color: var(--seed); view-timeline: --season;
-  --word: min((100vw - 2 * var(--side)) / var(--ems), var(--most, 42svh));
+  --word: min((100vw - 2 * var(--side)) / var(--ems), 42svh);
   --foot: calc(var(--base) + var(--word) * (.72 + var(--drop, 0)));
   --across: min(48svh, (100vw - 2 * var(--side) - var(--bar)) / (var(--long) + 1.35), 100svh - var(--bar) - 9.5rem - var(--foot));
   --gap: clamp(var(--across) * .27, (100vw - 2 * var(--side) - var(--bar) - var(--across) * var(--long)) / 5, var(--across) * .46); }
 .strawberry { --field: light-dark(#ff6f61, #6b0f1d); --under: light-dark(#f04b45, #8c1a2a); --seed: light-dark(#ffd257, #946012); --ems: 4.32; --long: 2; }
 .kiwi { --field: light-dark(#b9d94c, #20380c); --under: light-dark(#96b92f, #355417); --ems: 1.42; --long: 1.2; }
-.pineapple { --field: light-dark(#ffcb2e, #643c02); --under: light-dark(#eda40f, #7d5010); --ems: 3.37; --long: 1.3; --most: 36svh; }
+.pineapple { --field: light-dark(#ffcb2e, #643c02); --under: light-dark(#eda40f, #7d5010); --ems: 3.37; --long: 2.8; }
 .pineapple:lang(en) { --drop: .19; }
 .blueberry { --field: light-dark(#a3b8f2, #202b78); --under: light-dark(#7f9bea, #33409a); --ems: 3.82; --long: 1; }
 .strawberry:lang(pl) { --ems: 3.5; }
@@ -97,8 +97,7 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
 
 .fruit { position: absolute; left: calc(50% - var(--bar) / 2); top: calc((100svh + var(--bar) + 8.75rem - var(--foot)) / 2); height: calc(var(--across) * var(--tall, 1)); --x: -50%; --y: -50%; translate: var(--x) var(--y); }
 .strawberry .fruit { --tall: 1.36; --y: -57%; }
-/* The leaves leave the window, the slices keep their room. */
-.pineapple .fruit { --tall: 1.124; --gap: calc(var(--across) * .42); left: calc(var(--side) + 2.5 * var(--gap)); --x: 0%; }
+.pineapple .fruit { --tall: 1.124; }
 .fruit img { position: absolute; height: auto; --apart: calc(var(--n) * var(--gap)); --half: calc(clamp(-1, var(--n) * 2, 1) * var(--across) * .3); translate: var(--apart); rotate: calc(var(--n) * 1deg); transition: scale 480ms var(--ease-out); }
 .fruit img:nth-child(1) { --n: -2.5; }
 .fruit img:nth-child(2) { --n: -1.5; }
@@ -152,7 +151,6 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
   nav { top: 36%; }
   .stage p { top: auto; bottom: calc(var(--foot) + 24px); max-width: 30ch; }
   .fruit { left: 50%; top: calc(var(--bar) + 12px + var(--room) / 2); rotate: -90deg; }
-  .pineapple .fruit { left: 50%; top: calc(100svh - var(--foot) - 6.5rem - 2.5 * var(--gap) - var(--across) * 1.4); --x: -50%; }
   .strawberry .fruit { --y: -50%; }
   .blueberry .fruit { --size: min(100vw - var(--bar) - var(--side), var(--room)); left: calc(50% - var(--bar) / 2); top: calc(var(--bar) + 12px + var(--room) / 2); }
 }
@@ -161,7 +159,7 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
   .season { --word: min(34svh, (100vw - 2 * var(--side)) / var(--ems)); --across: 50svh; --gap: calc(var(--across) * .3); }
   .stage p { max-width: 18ch; }
   .fruit { left: 62%; top: 44svh; }
-  .pineapple .fruit { left: calc(var(--side) + 12rem + 2.5 * var(--gap)); }
+  .pineapple { --across: 31svh; }
 }
 
 footer { --field: var(--slab); display: flow-root; position: relative; z-index: 3; color: var(--cream); view-timeline: --season; }
