@@ -2,8 +2,9 @@
 
 Read this in: **English** | [Polski](README.pl.md)
 
-Four fruits, one on each screen, one colour from edge to edge. Scrolling cuts three of them, whole,
-half, slices, and rubs the wax off the last one.
+A web page with four fruits, one on each screen. Scrolling cuts a strawberry, a kiwi and a
+pineapple into slices and rubs the wax off a blueberry. The cut is a CSS scroll-driven
+animation. The page has no framework and no build step.
 
 Live page: https://netbr3ak.github.io/fruitend/
 
@@ -15,7 +16,7 @@ Live page: https://netbr3ak.github.io/fruitend/
   photographs. Closed, they are the whole fruit. A CSS scroll-driven animation (`view-timeline`)
   moves them apart, so the cut follows the scroll and needs no JavaScript. On a tall screen the
   fruit stands, on a wide one it lies. The knife cuts the word too: the upper half is a copy in
-  CSS, so the word is heard once and selected whole.
+  CSS, so a screen reader reads the word once and you can select all of it.
 - **The wax.** The blueberry stays whole. The scroll rubs the pale wax off it in five strokes, and
   the pointer rubs it off where you point.
 - **The next fruit.** It already stands inside a half disc of its own colour. The half disc grows
@@ -32,7 +33,7 @@ Live page: https://netbr3ak.github.io/fruitend/
   JavaScript, which only remembers the chosen theme and motion. One exception: when the system asks
   for reduced motion and JavaScript is off, nothing can start the motion, so its switch is hidden.
 
-There is no framework, no build step and no request to another server.
+The page sends no request to another server.
 
 ## Run it
 
@@ -55,10 +56,13 @@ node .github/checks/season.cjs
 node .github/checks/blade.cjs
 ```
 
-The first check opens both languages in both themes at five window sizes. It measures the text
-contrast on both colours of every fruit, looks for a slice over the text at three steps of the cut,
-and tries both switches with the keyboard. The second one checks the cut word, the half disc
-between two fruits, the wax, the last screen and a second press during the change of theme.
+- `budget.cjs` holds each page with its CSS and JavaScript to 11 KiB after gzip. It needs no browser.
+- `motion-labels.cjs` checks the names and states of both switches, with and without JavaScript.
+- `season.cjs` opens both languages in both themes at five window sizes. It measures the text contrast
+  on both colours of every fruit, looks for a slice over the text at three steps of the cut, and
+  tries both switches with the keyboard.
+- `blade.cjs` checks the cut word, the half disc between two fruits, the wax, the last screen and a
+  second press during the change of theme.
 
 ## Files
 
@@ -68,7 +72,7 @@ fruitend/
 ├── fonts/              # Archivo, cut to the characters and widths of the page, and OFL.txt
 ├── images/             # The pieces of three fruits, the blueberry with and without wax, the preview
 ├── pl/index.html       # The page in Polish
-├── index.html          # The page
+├── index.html          # The page in English
 ├── styles.css          # Colours, layout and the cut
 ├── script.js           # The skin, the file sizes and the memory of the switches
 └── favicon.svg
@@ -76,11 +80,11 @@ fruitend/
 
 ## Credits
 
-We cut seven photographs from Wikimedia Commons into the pieces. The backgrounds are gone, the
+The pieces are cut from seven photographs from Wikimedia Commons. The backgrounds are gone, the
 colours are adjusted, and the cut faces are fitted to the shape of each slice. The round section
 of the strawberry is built from a photograph of its long section. The two blueberries are one
-photograph: we coloured the wax pale blue on one and took it off the other. The brush
-stroke in `images/rub.avif` is ours.
+photograph: the wax is coloured pale blue on one and removed from the other. The brush stroke in
+`images/rub.avif` was made for this project.
 
 | Files | Photograph | Author | Licence |
 |---|---|---|---|
@@ -94,7 +98,7 @@ stroke in `images/rub.avif` is ours.
 
 The font is Archivo, under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).
 
-## License
+## Licence
 
 The code is under the MIT License. See [LICENSE](LICENSE). The pictures and the font keep the
 licences listed in Credits, so `images/blueberry-*` are under CC BY-SA 3.0.

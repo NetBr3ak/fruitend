@@ -1,11 +1,12 @@
 # Fruitend
 
-Czytaj w: [English](README.md) | **Polski**
+Wersje językowe: [English](README.md) | **Polski**
 
-Cztery owoce, każdy na osobnym ekranie, w jednym kolorze od brzegu do brzegu. Przewijanie kroi
-trzy z nich: cały, połówki, plastry. Z ostatniego ściera wosk.
+Strona z czterema owocami, każdy na osobnym ekranie. Przewijanie kroi na plastry truskawkę, kiwi
+i ananasa, a z borówki ściera wosk. Krojenie to animacja CSS sterowana przewijaniem. Strona nie
+używa frameworka i nie wymaga kompilacji.
 
-Strona na żywo: https://netbr3ak.github.io/fruitend/pl/
+Adres strony: https://netbr3ak.github.io/fruitend/pl/
 
 ![Sześć plastrów kiwi na zieleni, nad przeciętym słowem Kiwi](images/preview.png)
 
@@ -32,7 +33,7 @@ Strona na żywo: https://netbr3ak.github.io/fruitend/pl/
   system ogranicza ruch, a JavaScript jest wyłączony, nic nie może włączyć ruchu, więc jego
   przełącznik znika.
 
-Nie ma frameworka, kompilacji ani zapytań do innego serwera.
+Strona nie wysyła zapytań do innych serwerów.
 
 ## Jak uruchomić
 
@@ -55,10 +56,14 @@ node .github/checks/season.cjs
 node .github/checks/blade.cjs
 ```
 
-Pierwszy test otwiera obie wersje językowe w obu motywach i w pięciu rozmiarach okna. Mierzy
-kontrast tekstu na obu kolorach każdego owocu, sprawdza w trzech momentach krojenia, czy plaster
-nie zasłania tekstu, i używa obu przełączników z klawiatury. Drugi sprawdza przecięte słowo,
-półkole między owocami, wosk, ostatni ekran i drugie naciśnięcie podczas zmiany motywu.
+- `budget.cjs` pilnuje, żeby każda strona razem z CSS i JavaScriptem miała najwyżej 11 KiB po
+  kompresji gzip. Nie potrzebuje przeglądarki.
+- `motion-labels.cjs` sprawdza nazwy i stany obu przełączników, z JavaScriptem i bez niego.
+- `season.cjs` otwiera obie wersje językowe w obu motywach i w pięciu rozmiarach okna. Mierzy
+  kontrast tekstu na obu kolorach każdego owocu, sprawdza w trzech momentach krojenia, czy plaster
+  nie zasłania tekstu, i używa obu przełączników z klawiatury.
+- `blade.cjs` sprawdza przecięte słowo, półkole między owocami, wosk, ostatni ekran i drugie
+  naciśnięcie podczas zmiany motywu.
 
 ## Pliki
 
@@ -76,10 +81,11 @@ fruitend/
 
 ## Źródła
 
-Części powstały z siedmiu zdjęć z Wikimedia Commons. Usunęliśmy tła, poprawiliśmy kolory
-i dopasowaliśmy przekroje do kształtu plastrów. Okrągły przekrój truskawki powstał ze zdjęcia jej
+Części wycięto z siedmiu zdjęć z Wikimedia Commons. Tła usunięto, kolory poprawiono,
+a przekroje dopasowano do kształtu plastrów. Okrągły przekrój truskawki powstał ze zdjęcia jej
 przekroju wzdłuż. Obie borówki to jedno zdjęcie: na jednej wosk jest zabarwiony na jasny błękit,
-z drugiej jest usunięty. Pociągnięcie pędzla w `images/rub.avif` jest nasze.
+z drugiej jest usunięty. Pociągnięcie pędzla w `images/rub.avif` powstało na potrzeby
+tego projektu.
 
 | Pliki | Zdjęcie | Autor | Licencja |
 |---|---|---|---|
