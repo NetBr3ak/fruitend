@@ -1,6 +1,6 @@
 (() => {
   const one = (selector) => document.querySelector(selector), all = (selector) => [...document.querySelectorAll(selector)];
-  const root = document.documentElement, motion = one("#motion"), theme = one("#theme"), seasons = all(".season"), links = all("nav a"), items = all(".files li");
+  const root = document.documentElement, motion = one("#motion"), theme = one("#theme"), seasons = all(".season"), links = all("nav a"), items = all(".files li"), bar = one("header"), end = one("footer");
   for (const [box, system, on, off] of [[motion, matchMedia("(prefers-reduced-motion: reduce)"), "off", "on"], [theme, matchMedia("(prefers-color-scheme: dark)"), "dark", "light"]]) {
     const key = "fruitend:" + box.id;
     let chosen;
@@ -102,10 +102,13 @@ void main() {
     if (at !== now || !canvas.parentNode) {
       now = at;
       touches.length = 0;
-      other.hash = seasons[at].id;
-      links.forEach((link, i) => link.setAttribute("aria-current", i === at));
       if (place) seasons[at].firstElementChild.prepend(canvas);
     }
+    const reach = (part, y) => part.getBoundingClientRect().top <= (pinned ? pinned * (1.8 - .8 * (pinned - y) / Math.hypot(innerWidth / 2, pinned)) : y + innerWidth / 2);
+    const seen = seasons.findLastIndex((season) => reach(season, innerHeight / 2));
+    other.hash = seasons[seen].id;
+    links.forEach((link, i) => link.setAttribute("aria-current", i === seen));
+    bar.style.background = reach(end, bar.offsetHeight) ? "var(--slab)" : "";
     if (!place || box.bottom < 0) return;
     const recent = time - awake < 300;
     if (moves || recent) ask();

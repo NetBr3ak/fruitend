@@ -46,7 +46,9 @@ kompresji gzip. Powody są zapisane tutaj.
 - Suma obrazów i fontów znika, gdy któryś rozmiar wynosi 0, co Safari zgłasza dla części plików.
 - Rzędy pestek truskawki obiegają czubek daleko po lewej.
 - Borówka jest obrócona o 14 stopni, więc ślady wskaźnika są obracane z powrotem.
-- Skórka i kolor należą do następnego owocu, gdy jego półkole jest pełne.
+- Skórka i kolor należą do następnego owocu, gdy jego półkole jest pełne. Znacznik z boku zmienia się
+  wcześniej, gdy brzeg półkola mija środek okna, a pasek staje się kryjący, gdy dotrze do niego brzeg
+  ciemnego końca.
 - Nowy kolor wchodzi płaski.
 - Pierwsza klatka kompiluje shader, więc koszt mierzony jest na drugiej.
 - Przełącznik ruchu zmienia wysokość strony, więc skrypt trzyma owoc na miejscu.

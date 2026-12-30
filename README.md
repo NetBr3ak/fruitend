@@ -46,7 +46,9 @@ The page sends no request to another server.
 - The sum of the images and fonts stays hidden when a size is 0, which Safari reports for some files.
 - The rows of strawberry seeds turn around a tip far to the left.
 - The blueberry is turned by 14 degrees, so the pointer marks are turned back.
-- The skin and the colour belong to the next fruit once its half disc is full.
+- The skin and the colour belong to the next fruit once its half disc is full. The marker at the side
+  changes earlier, when the edge of the half disc crosses the middle of the window, and the bar turns
+  opaque when the edge of the dark end reaches it.
 - A new colour comes in flat.
 - The first frame compiles the shader, so the cost is measured on the second.
 - The motion switch changes the height of the page, so the script keeps the fruit in place.
