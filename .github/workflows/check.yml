@@ -21,3 +21,4 @@ jobs:
       - run: node .github/checks/motion-labels.cjs
       - run: node .github/checks/season.cjs
       - run: node .github/checks/blade.cjs
+      - run: node .github/checks/print-online.cjs

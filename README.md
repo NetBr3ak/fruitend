@@ -54,6 +54,7 @@ node .github/checks/budget.cjs
 node .github/checks/motion-labels.cjs
 node .github/checks/season.cjs
 node .github/checks/blade.cjs
+node .github/checks/print-online.cjs
 ```
 
 - `budget.cjs` holds each page with its CSS and JavaScript to 11 KiB after gzip. It needs no browser.
@@ -63,6 +64,8 @@ node .github/checks/blade.cjs
   tries both switches with the keyboard.
 - `blade.cjs` checks the cut word, the half disc between two fruits, the wax, the last screen and a
   second press during the change of theme.
+- `print-online.cjs` checks that lost pictures return with the network, that four fruits and the credits
+  print, and that the sum of the files stays hidden when a size is unknown.
 
 ## Files
 

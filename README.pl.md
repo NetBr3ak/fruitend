@@ -54,6 +54,7 @@ node .github/checks/budget.cjs
 node .github/checks/motion-labels.cjs
 node .github/checks/season.cjs
 node .github/checks/blade.cjs
+node .github/checks/print-online.cjs
 ```
 
 - `budget.cjs` pilnuje, żeby każda strona razem z CSS i JavaScriptem miała najwyżej 11 KiB po
@@ -64,6 +65,8 @@ node .github/checks/blade.cjs
   nie zasłania tekstu, i używa obu przełączników z klawiatury.
 - `blade.cjs` sprawdza przecięte słowo, półkole między owocami, wosk, ostatni ekran i drugie
   naciśnięcie podczas zmiany motywu.
+- `print-online.cjs` sprawdza, czy zdjęcia wracają razem z siecią, czy drukują się cztery owoce i źródła
+  zdjęć oraz czy suma plików znika, gdy któryś rozmiar jest nieznany.
 
 ## Pliki
 
