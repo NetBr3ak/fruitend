@@ -35,6 +35,23 @@ Live page: https://netbr3ak.github.io/fruitend/
 
 The page sends no request to another server.
 
+### Why the script does it
+
+`script.js` carries no comments, because the page with its style sheet and script has a budget of
+11 KiB after gzip. The reasons stand here.
+
+- The stored choices start with `fruitend:`, because other works share this origin.
+- A checked theme switch means the opposite of the system.
+- The sum of the images and fonts stays hidden when a size is 0, which Safari reports for some files.
+- The rows of strawberry seeds turn around a tip far to the left.
+- The blueberry is turned by 14 degrees, so the pointer marks are turned back.
+- The skin and the colour belong to the next fruit once its half disc is full.
+- A new colour comes in flat.
+- The first frame compiles the shader, so the cost is measured on the second.
+- The motion switch changes the height of the page, so the script keeps the fruit in place.
+- During a change of theme the page is one picture and a press lands on the root, so the script hands it
+  to the control under the pointer.
+
 ## Run it
 
 ```bash

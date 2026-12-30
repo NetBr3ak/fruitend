@@ -2,11 +2,9 @@
   const one = (selector) => document.querySelector(selector), all = (selector) => [...document.querySelectorAll(selector)];
   const root = document.documentElement, motion = one("#motion"), theme = one("#theme"), seasons = all(".season"), links = all("nav a"), items = all(".files li");
   for (const [box, system, on, off] of [[motion, matchMedia("(prefers-reduced-motion: reduce)"), "off", "on"], [theme, matchMedia("(prefers-color-scheme: dark)"), "dark", "light"]]) {
-    // Other works share this origin.
     const key = "fruitend:" + box.id;
     let chosen;
     try { chosen = localStorage[key]; } catch {}
-    // A checked theme is the opposite of the system.
     const turned = () => box === theme && system.matches;
     const restore = () => { box.checked = (chosen ? chosen === on : system.matches) !== turned(); };
     restore();
@@ -28,7 +26,6 @@
       item.style.setProperty("--share", Math.sqrt(size / largest));
       item.querySelector("b").textContent = kb(size);
     });
-    // Safari reports 0 for some.
     one(".note").hidden = !loaded.every((entry) => entry.decodedBodySize);
     one(".note b").textContent = kb(loaded.reduce((sum, entry) => sum + (found.includes(entry) ? 0 : entry.decodedBodySize), 0));
   };
@@ -52,7 +49,6 @@ void main() {
   for (int i = 0; i < 12; i++) press = max(press, touch[i].z * smoothstep(.085, .02, length(p - touch[i].xy)));
   vec2 axis = screen.y > screen.x ? vec2(0, 1) : vec2(1, 0), q = p - axis * state.y * .07 * tanh(dot(p, axis) * 9.) + .004 * sin(time * .35 + p.yx * 7.);
   if (fruit < .5) {
-    // The rows turn around a tip far to the left.
     c = q + .9 * axis; if (screen.y > screen.x) c = c.yx;
     q = vec2(log(length(c)), atan(c.y, c.x)) * 14.4; q.y += .5 * mod(floor(q.x), 2.);
     c = fract(q) - .5; float turn = (hash(floor(q)) - .5) * .5, r = length(c), t;
@@ -92,7 +88,6 @@ void main() {
     gl.uniform3fv(place("touch"), Array.from({ length: 12 }, (_, i) => touches[i] ?? [0, 0, 0]).flat());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  // The berry is turned by 14 degrees.
   const rub = () => {
     const { left, top, width, height } = wax.getBoundingClientRect(), middle = wax.offsetWidth / 2;
     wax.style.setProperty("--rub", touches.map(([x, y, life]) => {
@@ -102,7 +97,6 @@ void main() {
   };
   const frame = (time) => {
     asked = 0;
-    // A half disc counts when it is full.
     const moves = !motion.checked, pinned = moves && cuts ? seasons[0].firstElementChild.offsetHeight : 0;
     const at = Math.max(0, seasons.findLastIndex((season) => season.getBoundingClientRect().top <= pinned + 1)), box = seasons[at].getBoundingClientRect();
     if (at !== now || !canvas.parentNode) {
@@ -121,7 +115,6 @@ void main() {
     for (const touch of touches) touch[2] = Math.max(0, touch[2] - step / 3);
     drawn = time;
     if (at === 3) rub();
-    // A new colour comes in flat.
     view = moves ? [open, at ? Math.min(1, open * 9) : 1] : [1, 1];
     paint();
   };
@@ -147,7 +140,6 @@ void main() {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
     place = (name) => places[name] ??= gl.getUniformLocation(program, name);
-    // The first frame compiles.
     const [, cost] = [0, 1].map(() => {
       const from = performance.now();
       paint();
@@ -173,7 +165,6 @@ void main() {
 
   motion.addEventListener("change", () => {
     touches.length = 0;
-    // The page changes its height, the fruit stays.
     if (scrollY) seasons[now].scrollIntoView({ behavior: "instant" });
     wake();
   });
@@ -185,7 +176,6 @@ void main() {
     turn = document.startViewTransition(() => { theme.checked = next; if (place) paint(); });
   });
   addEventListener("pagereveal", ({ viewTransition }) => { turn = viewTransition; });
-  // A changing page is a picture: a press lands on the root.
   addEventListener("click", async ({ target, clientX, clientY }) => {
     if (target !== root || !turn) return;
     turn.skipTransition();

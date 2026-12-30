@@ -35,6 +35,23 @@ Adres strony: https://netbr3ak.github.io/fruitend/pl/
 
 Strona nie wysyła zapytań do innych serwerów.
 
+### Dlaczego skrypt tak robi
+
+W `script.js` nie ma komentarzy, bo strona z arkuszem stylów i skryptem ma limit 11 KiB po
+kompresji gzip. Powody są zapisane tutaj.
+
+- Zapisane wybory zaczynają się od `fruitend:`, bo inne prace mają ten sam adres źródłowy.
+- Zaznaczony przełącznik motywu oznacza odwrotność ustawienia systemu.
+- Suma obrazów i fontów znika, gdy któryś rozmiar wynosi 0, co Safari zgłasza dla części plików.
+- Rzędy pestek truskawki obiegają czubek daleko po lewej.
+- Borówka jest obrócona o 14 stopni, więc ślady wskaźnika są obracane z powrotem.
+- Skórka i kolor należą do następnego owocu, gdy jego półkole jest pełne.
+- Nowy kolor wchodzi płaski.
+- Pierwsza klatka kompiluje shader, więc koszt mierzony jest na drugiej.
+- Przełącznik ruchu zmienia wysokość strony, więc skrypt trzyma owoc na miejscu.
+- Podczas zmiany motywu strona jest jednym obrazem i naciśnięcie trafia w jej korzeń, więc skrypt
+  przekazuje je do kontrolki pod wskaźnikiem.
+
 ## Jak uruchomić
 
 ```bash
