@@ -34,6 +34,8 @@
   };
   addEventListener("load", () => new PerformanceObserver(measure).observe({ type: "resource", buffered: true }));
 
+  addEventListener("online", () => all("img").forEach((image) => { if (!image.naturalWidth) image.src += ""; }));
+
   const FRAGMENT = `#version 300 es
 precision highp float;
 out vec4 colour;
