@@ -116,7 +116,7 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
 .blueberry img + img { --stroke: url(images/rub.avif); mask: var(--stroke) 50% -8%, var(--stroke) 50% 21%, var(--stroke) 50% 50%, var(--stroke) 50% 79%, var(--stroke) 50% 108%; mask-size: 210% 34%; mask-repeat: no-repeat; }
 .blueberry .fruit::after { content: ""; position: absolute; background: url(images/blueberry-bare.avif) 0 0 / 100%; mask: var(--rub, linear-gradient(#0000 0 0)); }
 
-@media (prefers-reduced-motion: no-preference), (scripting: enabled) {
+@media screen and (prefers-reduced-motion: no-preference), screen and (scripting: enabled) {
   :root:not(:has(#motion:checked)) {
     &::view-transition-new(root) { animation: rise 900ms var(--ease-calm); }
     @supports (animation-timeline: view()) {
@@ -198,4 +198,10 @@ footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-
   .code:hover { background-position: 50% 0; }
   nav a:hover::before { scale: 1.35; }
   .season:not(.blueberry) img:hover { scale: 1.05; }
+}
+@media print {
+  :root { --cap: 0px; color-scheme: light !important; background: none; }
+  header, nav, .skip, canvas, .sheet::before, .fruit::after { display: none !important; }
+  .stage, .sheet { position: relative; gap: 1rem; }
+  footer { --ink: var(--slab); --field: none; }
 }
