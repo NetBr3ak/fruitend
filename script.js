@@ -28,8 +28,9 @@
       item.style.setProperty("--share", Math.sqrt(size / largest));
       item.querySelector("b").textContent = kb(size);
     });
+    // Safari reports 0 for some.
+    one(".note").hidden = !loaded.every((entry) => entry.decodedBodySize);
     one(".note b").textContent = kb(loaded.reduce((sum, entry) => sum + (found.includes(entry) ? 0 : entry.decodedBodySize), 0));
-    one(".note").hidden = false;
   };
   addEventListener("load", () => new PerformanceObserver(measure).observe({ type: "resource", buffered: true }));
 
@@ -47,14 +48,12 @@ void main() {
   vec2 p = (gl_FragCoord.xy - .5 * screen) / max(screen.x, screen.y), c;
   float press = 0., skin = 0., seed = 0., lit = 0., fruit = state.x, light = .25 + .75 * smoothstep(.3, .7, noise(p * 2.6 + vec2(time, -time) * .05));
   for (int i = 0; i < 12; i++) press = max(press, touch[i].z * smoothstep(.085, .02, length(p - touch[i].xy)));
-  // The skin parts where the knife opens the fruit.
   vec2 axis = screen.y > screen.x ? vec2(0, 1) : vec2(1, 0), q = p - axis * state.y * .07 * tanh(dot(p, axis) * 9.) + .004 * sin(time * .35 + p.yx * 7.);
   if (fruit < .5) {
     // The rows turn around a tip far to the left.
     c = q + .9 * axis; if (screen.y > screen.x) c = c.yx;
     q = vec2(log(length(c)), atan(c.y, c.x)) * 14.4; q.y += .5 * mod(floor(q.x), 2.);
     c = fract(q) - .5; float turn = (hash(floor(q)) - .5) * .5, r = length(c), t;
-    // A dimple is two crescents, shade and light.
     skin = smoothstep(.01, 0., r - .3) * smoothstep(0., .01, length(c - vec2(.04, -.055)) - .3);
     lit = smoothstep(.01, 0., r - .3) * smoothstep(0., .01, length(c - vec2(-.022, .03)) - .3);
     c = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * c; t = clamp((c.x + .13) / .3, 0., 1.);
@@ -99,7 +98,6 @@ void main() {
       return `radial-gradient(circle at ${middle + right * .97 - down * .24}px ${middle + right * .24 + down * .97}px, rgb(0 0 0 / ${life}) 3vmax, #0000 5vmax)`;
     }).join());
   };
-  // 30 frames a second at rest.
   const frame = (time) => {
     asked = 0;
     // A half disc counts when it is full.
