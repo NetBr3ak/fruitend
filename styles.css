@@ -60,7 +60,7 @@ label.tool { width: var(--bar); }
 .tool > * { z-index: 1; }
 .tool input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
 .tool::before { content: ""; position: absolute; top: 100%; width: 56px; height: 56px; border-radius: 50%; background: #b3202a; transition: translate 280ms var(--ease-out); }
-.tool:active, .code:active { translate: 0 1px; }
+.tool:active { translate: 0 1px; }
 .go { width: 16px; height: 16px; background: currentColor; clip-path: polygon(6% 0, 36% 0, 36% 100%, 6% 100%, 6% 0, 64% 0, 94% 0, 94% 100%, 64% 100%, 64% 0, 6% 0); transition: clip-path 280ms var(--ease-out); }
 :root:has(#motion:checked) .go { clip-path: polygon(12% 0, 54% 25%, 54% 75%, 12% 100%, 12% 0, 54% 25%, 100% 50%, 100% 50%, 54% 75%, 54% 25%, 12% 0); }
 .sun { width: 18px; height: 18px; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: rotate 900ms var(--ease-calm); }
@@ -95,15 +95,12 @@ nav a[aria-current=true]::before { height: 18px; border-radius: 50%; }
 .stage { --x: 0%; --y: 0%; position: sticky; top: 0; height: 100svh; overflow: clip; padding: 0 var(--side); background: var(--field); }
 .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage h2 { position: absolute; z-index: 1; bottom: calc(var(--foot) - var(--word) * .78); margin-left: -.03em; font-size: var(--word); font-weight: 800; font-stretch: 62%; line-height: .72; letter-spacing: -.01em; white-space: nowrap; }
-.stage p { position: absolute; z-index: 1; top: calc(var(--bar) + 2.5rem); max-width: 24ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
 h2[data-word]::before { content: attr(data-word) / ""; position: absolute; --half: .015em -.005em; clip-path: polygon(-9% -40%, 109% -40%, 109% 40.5%, -9% 54.5%); translate: .025em -.008em; }
 h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 54%, 109% 40%, 109% 160%, -9% 160%); translate: -.016em .008em; }
 
-.fruit { position: absolute; left: calc(50% - var(--bar) / 2); top: calc((100svh + var(--bar) + 8.75rem - var(--foot)) / 2); height: calc(var(--across) * var(--tall, 1)); --x: -50%; --y: -50%; translate: var(--x) var(--y); }
-.strawberry p { z-index: auto; background: var(--field); box-shadow: 0 0 0 24px var(--field); }
-p span { display: block; width: max-content; }
-.strawberry .fruit { --tall: 1.36; --y: -57%; }
+.fruit { position: absolute; left: calc(50% - var(--bar) / 2); top: calc((100svh + var(--bar) - var(--foot)) / 2); height: calc(var(--across) * var(--tall, 1)); --x: -50%; --y: -50%; translate: var(--x) var(--y); }
+.strawberry .fruit { --tall: 1.36; }
 .pineapple .fruit { --tall: 1.124; }
 .fruit img { position: absolute; height: auto; --apart: calc(var(--n) * var(--gap)); --half: calc(clamp(-1, var(--n) * 2, 1) * var(--across) * .3); translate: var(--apart); rotate: calc(var(--n) * 1deg); transition: scale 480ms var(--ease-out); }
 .fruit img:nth-child(1) { --n: -2.5; }
@@ -123,10 +120,10 @@ p span { display: block; width: max-content; }
     &::view-transition-new(root) { animation: rise 900ms var(--ease-calm); }
     @supports (animation-timeline: view()) {
       --rise: 80svh; --cap: 0px; --height: 280svh; scroll-behavior: smooth;
-      .stage, .stage h2, .stage p, .fruit, .fruit img, h2 span, h2::before, .sheet { animation: linear both; animation-timeline: --season; }
+      .stage, .stage h2, .fruit, .fruit img, h2 span, h2::before, .sheet { animation: linear both; animation-timeline: --season; }
       .season + .season .stage, .sheet { margin-top: calc(-100svh - var(--rise)); animation-name: reveal; animation-fill-mode: backwards; animation-range: entry calc(0% - var(--rise)) entry 0%; }
-      .fruit, .stage h2, .stage p { animation-name: roll, push; animation-fill-mode: backwards, forwards; animation-range: entry calc(0% - var(--rise)) entry 0%, contain calc(100% - var(--rise)) contain 100%; }
-      .stage h2, .stage p, .season:first-child .fruit { animation-name: none, push; }
+      .fruit, .stage h2 { animation-name: roll, push; animation-fill-mode: backwards, forwards; animation-range: entry calc(0% - var(--rise)) entry 0%, contain calc(100% - var(--rise)) contain 100%; }
+      .stage h2, .season:first-child .fruit { animation-name: none, push; }
       .fruit img, h2 span, h2::before { animation-name: cut; animation-range: entry 10% contain calc(100% - var(--rise) - 15svh); }
       .season:first-child :is(img, h2 span, h2::before) { animation: cut-first linear both, knife 900ms 400ms var(--ease-calm) backwards; animation-timeline: --season, auto; animation-range: contain 0% contain calc(100% - var(--rise) - 15svh), normal; }
       .blueberry img:first-child { animation-name: none; }
@@ -152,30 +149,25 @@ p span { display: block; width: max-content; }
 }
 
 @media (orientation: portrait) {
-  .season { --room: calc(100svh - var(--bar) - var(--foot) - 8.25rem); --across: min(58vw, var(--room) / (var(--long) + 1.7)); --gap: clamp(var(--across) * .27, (var(--room) - var(--across) * var(--long)) / 5, var(--across) * .46); }
+  .season { --room: calc(100svh - var(--bar) - var(--foot) - 1.5rem); --across: min(58vw, var(--room) / (var(--long) + 1.7)); --gap: clamp(var(--across) * .27, (var(--room) - var(--across) * var(--long)) / 5, var(--across) * .46); }
   nav { top: 36%; }
-  .stage p { top: auto; bottom: calc(var(--foot) + 24px); max-width: 30ch; }
   .fruit { left: 50%; top: calc(var(--bar) + 12px + var(--room) / 2); rotate: -90deg; }
-  .strawberry .fruit { --y: -50%; }
   .blueberry .fruit { --size: min(100vw - var(--bar) - var(--side), var(--room)); left: calc(50% - var(--bar) / 2); top: calc(var(--bar) + 12px + var(--room) / 2); }
 }
 @media (width < 640px) { :root { --bar: 52px; --side: 20px; } }
 @media (orientation: landscape) and (max-height: 520px) {
   .season { --word: min(34svh, (100vw - 2 * var(--side)) / var(--ems)); --across: 50svh; --gap: calc(var(--across) * .3); }
-  .stage p { max-width: 18ch; }
-  .fruit { left: 62%; top: 44svh; }
-  .strawberry .fruit { left: 66%; }
+  .fruit { top: 44svh; }
   .pineapple { --across: 31svh; }
 }
 
 footer { --field: var(--slab); display: flow-root; position: relative; z-index: 3; view-timeline: --season; }
 footer::after { content: ""; display: block; height: var(--rise); }
-.sheet { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 0 var(--side) var(--side); background: var(--field); }
-.sheet::before, .sheet > * { grid-column: 1 / -1; }
+.sheet { position: sticky; top: 0; display: grid; gap: 72px 32px; align-items: end; min-height: 100svh; padding: 0 var(--side) var(--side); background: var(--field); }
 .sheet::before { content: ""; position: sticky; z-index: 1; top: 0; align-self: start; height: calc(var(--bar) + 1px); margin: 0 calc(-1 * var(--side)); background: var(--slab); border-bottom: 1px solid; }
 footer a { scroll-margin-top: 80px; }
-footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.01em; }
-.code { grid-column: 2; padding: 22px 40px; background: radial-gradient(circle closest-side, #ffcb2e 98%, #0000) 50% 230% / 130% 200% no-repeat #ff6f61; color: var(--slab); font-size: 2rem; font-weight: 800; font-stretch: 62%; line-height: 1; text-align: center; text-decoration: none; transition: background-position 480ms var(--ease-out); }
+footer h2 a { text-decoration-thickness: .04em; text-underline-offset: .12em; }
+footer h2 { font-size: min(12vw, 24svh); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.01em; }
 .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); row-gap: 48px; }
 .files li { display: grid; justify-items: center; grid-template-rows: 1fr; align-items: end; }
 .files i { width: calc(var(--share, 1) * 96%); aspect-ratio: 2; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #ff6f61; }
@@ -188,7 +180,7 @@ footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-
 .photos ul { columns: 2 20rem; margin-bottom: 1.5rem; }
 .photos a + a { white-space: nowrap; }
 .photos li { break-inside: avoid; }
-@media (orientation: portrait) { footer h2 { font-size: 16.5vw; } .code { grid-column: 1 / -1; } }
+@media (orientation: portrait) { footer h2 { font-size: 15vw; } }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 @keyframes rise { from { clip-path: circle(0 at 50% 100%); } to { clip-path: circle(hypot(50vw, 100vh) at 50% 100%); } }
@@ -198,7 +190,6 @@ footer h2 { grid-column: 1; font-size: min(12vw, 24svh); font-weight: 800; font-
 }
 @media (hover: hover) {
   .tool:hover::before { translate: 0 -100%; }
-  .code:hover { background-position: 50% 0; }
   nav a:hover::before { scale: 1.35; }
   .season:not(.blueberry) img:hover { scale: 1.05; }
 }

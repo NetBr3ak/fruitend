@@ -40,7 +40,7 @@ const missing = page => page.evaluate(() => [...document.images].filter(image =>
     assert.equal(pdf.match(/\/Type \/Page\b/g).length, 5, 'four fruits and the credits print on five pages');
     await page.emulateMedia({ media: 'print' });
     for (const selector of ['header', 'nav', '.skip']) assert.ok(await page.locator(selector).isHidden(), `${selector} prints`);
-    for (const selector of ['.season', '.photos', '.code']) for (const part of await page.locator(selector).all()) assert.ok(await part.isVisible(), `${selector} does not print`);
+    for (const selector of ['.season', '.photos', 'footer h2']) for (const part of await page.locator(selector).all()) assert.ok(await part.isVisible(), `${selector} does not print`);
     await context.close();
 
     // Safari reports size 0 for some loaded pictures.

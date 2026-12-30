@@ -45,10 +45,10 @@ const spread = async page => { const lefts = await slices(page); return lefts.at
           // The skin is drawn between two colours, so the text has to hold on both.
           for (const [ink, field, under] of await page.locator('.season').evaluateAll(all => all.map(season => {
             const style = getComputedStyle(season);
-            return [getComputedStyle(season.querySelector('p')).color, style.backgroundColor, style.borderTopColor];
+            return [getComputedStyle(season.querySelector('h2')).color, style.backgroundColor, style.borderTopColor];
           }))) for (const ground of [field, under]) assert.ok(contrast(ink, ground) >= 4.5, `${where}: ${ink} on ${ground} is ${contrast(ink, ground).toFixed(2)}`);
 
-          // At every step of the cut no slice covers the fact, and the page stays inside the window.
+          // At every step of the cut no slice covers the name, and the page stays inside the window.
           for (const id of ['strawberry', 'kiwi', 'pineapple', 'blueberry']) {
             for (const part of [0, 0.3, 0.6]) {
               await page.evaluate(([id, part]) => {
@@ -58,11 +58,11 @@ const spread = async page => { const lefts = await slices(page); return lefts.at
               }, [id, part]);
               const covered = await page.evaluate(id => {
                 const range = document.createRange();
-                range.selectNodeContents(document.querySelector(`#${id} p`));
+                range.selectNodeContents(document.querySelector(`#${id} h2`));
                 return [...range.getClientRects()].some(line => [0.02, 0.5, 0.98].some(at =>
                   document.elementFromPoint(line.left + line.width * at, line.top + line.height / 2)?.closest('.fruit')));
               }, id);
-              assert.equal(covered, false, `${where}: a slice covers the fact of ${id} at ${part}`);
+              assert.equal(covered, false, `${where}: a slice covers the name of ${id} at ${part}`);
             }
           }
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${where}: sideways scroll`);

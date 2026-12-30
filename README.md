@@ -24,7 +24,6 @@ Live page: https://netbr3ak.github.io/fruitend/
   draws the files and changes the theme.
 - **The skin.** Behind the fruit one WebGL2 shader draws the skin in macro: seeds, hair, scales or
   wax. It parts where the knife opens the fruit and answers to the pointer.
-  Around the words about the strawberry lies a flat box, 24 px wider on every side, without seeds.
 - **The files.** The size of each file is what your browser measured on this visit. The area of
   each half disc follows the size.
 - **Still.** Without scroll-driven animation, with the motion switch off, or with reduced motion in
