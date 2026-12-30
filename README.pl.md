@@ -23,6 +23,7 @@ Adres strony: https://netbr3ak.github.io/fruitend/pl/
   wypełni okno. To samo półkole pokazuje miejsce na stronie, rysuje pliki i zmienia motyw.
 - **Skórka.** Za owocem jeden shader WebGL2 rysuje skórkę w dużym zbliżeniu: pestki, włoski, łuski
   albo wosk. Skórka rozchyla się tam, gdzie nóż otwiera owoc, i reaguje na wskaźnik.
+  Wokół zdań o truskawce leży płaskie pole, o 24 px większe z każdej strony, bez pestek.
 - **Pliki.** Rozmiar każdego pliku zmierzyła twoja przeglądarka podczas tej wizyty. Pole każdego
   półkola odpowiada rozmiarowi.
 - **Bez ruchu.** Gdy przeglądarka nie zna animacji sterowanych przewijaniem, ruch jest wyłączony

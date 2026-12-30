@@ -101,6 +101,8 @@ h2[data-word]::before { content: attr(data-word) / ""; position: absolute; --hal
 h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 54%, 109% 40%, 109% 160%, -9% 160%); translate: -.016em .008em; }
 
 .fruit { position: absolute; left: calc(50% - var(--bar) / 2); top: calc((100svh + var(--bar) + 8.75rem - var(--foot)) / 2); height: calc(var(--across) * var(--tall, 1)); --x: -50%; --y: -50%; translate: var(--x) var(--y); }
+.strawberry p { z-index: auto; background: var(--field); box-shadow: 0 0 0 24px var(--field); margin-top: -1lh; }
+p span { display: block; }
 .strawberry .fruit { --tall: 1.36; --y: -57%; }
 .pineapple .fruit { --tall: 1.124; }
 .fruit img { position: absolute; height: auto; --apart: calc(var(--n) * var(--gap)); --half: calc(clamp(-1, var(--n) * 2, 1) * var(--across) * .3); translate: var(--apart); rotate: calc(var(--n) * 1deg); transition: scale 480ms var(--ease-out); }
@@ -162,6 +164,7 @@ h2 span { --half: -.01em .005em; display: inline-block; clip-path: polygon(-9% 5
   .season { --word: min(34svh, (100vw - 2 * var(--side)) / var(--ems)); --across: 50svh; --gap: calc(var(--across) * .3); }
   .stage p { max-width: 18ch; }
   .fruit { left: 62%; top: 44svh; }
+  .strawberry .fruit { left: 66%; }
   .pineapple { --across: 31svh; }
 }
 
