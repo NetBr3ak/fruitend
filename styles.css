@@ -242,6 +242,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .ready canvas { display:block; pointer-events:none }
 @supports (text-box:trim-both cap alphabetic) { .tool[lang] { text-box:trim-both cap alphabetic } }
 
+@media (orientation:landscape) { .strawberry { --drop:calc(var(--room) * .06) } }
 @media (orientation:portrait) {
   .season { --pad:1.16 }
   .strawberry .fruit { --width:min(98vw,var(--room) * .65); --angle:-78deg; translate:-9% 1% }
@@ -271,7 +272,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .stage.split { --cut:1 }
 .split h2 { --r:calc(50% + 1% * var(--slope)); --l:calc(50% - 1% * var(--slope)); --rise:calc(var(--shift) * (var(--slope) / 100 - .32)) }
 .half,.clip,.trail { position:absolute; inset:0; pointer-events:none; display:grid; place-items:center }
-.half { translate:calc(var(--dx) * var(--cut)) calc(var(--dy) * var(--cut)); filter:drop-shadow(0 3px 3px var(--shadow)) }
+.half { translate:calc(var(--dx) * var(--cut)) calc((var(--dy) + var(--drop,0px)) * var(--cut)); filter:drop-shadow(0 3px 3px var(--shadow)) }
 .flesh { position:absolute; translate:-50% -50%; border-radius:50%; aspect-ratio:3.6; scale:1 var(--cut); background-size:100% 100% }
 .split .board > .fruit { opacity:0 }
 .blueberry .closed img + img { opacity:0 }
