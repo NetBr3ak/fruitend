@@ -1,58 +1,22 @@
 # Fruitend
 
-Wersje językowe: [English](README.md) | **Polski**
+[English](README.md) | **Polski**
 
-Strona z czterema owocami, każdy na osobnym ekranie. Przewijanie kroi na plastry truskawkę, kiwi
-i ananasa, a z borówki ściera wosk. Krojenie to animacja CSS sterowana przewijaniem. Strona nie
-używa frameworka i nie wymaga kompilacji.
+[Otwórz Fruitend](https://netbr3ak.github.io/fruitend/pl/). Przewiń stronę, naciśnij owoc lub przesuń po nim palcem w poprzek. Truskawka rozpada się na pół, kiwi rozkłada się w wachlarz, a plastry ananasa opadają jeden na drugi. Obróć kiwi, żeby zobaczyć przekrój. Z borówki możesz zetrzeć nalot.
 
-Adres strony: https://netbr3ak.github.io/fruitend/pl/
+Klawiszem Tab przejdziesz do przycisków. Enter i spacja uruchamiają cięcie, obrót lub pięć pociągnięć po borówce. Po zatrzymaniu ruchu widzisz efekt końcowy. Przycisk „Cofnij” przywraca cały owoc. W kalendarzu strzałki zmieniają miesiąc, Home wybiera styczeń, a End grudzień.
 
-![Sześć plastrów kiwi na zieleni, nad przeciętym słowem Kiwi](images/preview.png)
+## Zbiory
+
+Kalendarz pokazuje typowy sezon zbiorów w Polsce. Odmiana, pogoda i uprawa pod osłonami mogą zmieniać terminy. Import dotyczy rodzaju owocu. Nie znamy miejsca uprawy okazów ze zdjęć.
+
+- **Truskawki** z gruntu zwykle zbiera się od końca maja do końca lipca. [Ministerstwo Rolnictwa i Rozwoju Wsi, s. 26 pliku PDF](https://www.gov.pl/attachment/53e3ca2b-53be-43c2-b9aa-dccd36ba05cd#page=26)
+- **Borówki wysokie** zbiera się od lipca do września. W sierpniu trwa pełnia sezonu. [Dolnośląski Ośrodek Doradztwa Rolniczego, s. 3](https://www.dodr.pl/sites/default/files/userfiles/contents/publikacje/129/borowka-2020.pdf#page=3)
+- **Kiwi** z owłosioną skórką i **ananasy** są w kalendarzu owocami z importu przez cały rok. Dane o handlu z [Nową Zelandią, s. 4](https://www.gov.pl/attachment/6bd58147-65f9-409a-aeed-b1996c39857d#page=4) i [Kostaryką, s. 2](https://www.gov.pl/attachment/e8fb5b5a-98d3-4a23-927d-b1fcf5ba096b#page=2).
 
 ## Jak to działa
 
-- **Krojenie.** Truskawka, kiwi i ananas to po sześć obrazów wyciętych ze zdjęć. Złożone tworzą
-  cały owoc. Rozsuwa je animacja CSS sterowana przewijaniem (`view-timeline`), więc nóż idzie za
-  przewijaniem i nie potrzebuje JavaScriptu. Na wysokim ekranie owoc stoi, na szerokim leży. Nóż
-  przecina też słowo: górna połowa to kopia w CSS, więc czytnik ekranu czyta słowo raz, a
-  zaznaczyć można je w całości.
-- **Wosk.** Borówka zostaje cała. Przewijanie ściera z niej jasny wosk pięcioma pociągnięciami,
-  a wskaźnik ściera go tam, gdzie wskażesz.
-- **Następny owoc.** Stoi już w półkolu swojego koloru. Półkole rośnie nad poprzednim owocem, aż
-  wypełni okno. To samo półkole pokazuje miejsce na stronie, rysuje pliki i zmienia motyw.
-- **Skórka.** Za owocem jeden shader WebGL2 rysuje skórkę w dużym zbliżeniu: pestki, włoski, łuski
-  albo wosk. Skórka rozchyla się tam, gdzie nóż otwiera owoc, i reaguje na wskaźnik.
-- **Pliki.** Rozmiar każdego pliku zmierzyła twoja przeglądarka podczas tej wizyty. Pole każdego
-  półkola odpowiada rozmiarowi.
-- **Bez ruchu.** Gdy przeglądarka nie zna animacji sterowanych przewijaniem, ruch jest wyłączony
-  przełącznikiem albo system go ogranicza, każdy owoc jest od razu pokrojony, a borówka bez wosku.
-  Bez JavaScriptu lub WebGL2 skórka jest jednolitym kolorem.
-- **Jasny i ciemny.** Najpierw decyduje system, a przełącznik ma pierwszeństwo. Oba przełączniki
-  działają bez JavaScriptu, który tylko pamięta wybrany motyw i ruch. Jest jeden wyjątek: gdy
-  system ogranicza ruch, a JavaScript jest wyłączony, nic nie może włączyć ruchu, więc jego
-  przełącznik znika.
-
-Strona nie wysyła zapytań do innych serwerów.
-
-### Dlaczego skrypt tak robi
-
-W `script.js` nie ma komentarzy, bo strona z arkuszem stylów i skryptem ma limit 11 KiB po
-kompresji gzip. Powody są zapisane tutaj.
-
-- Zapisane wybory zaczynają się od `fruitend:`, bo inne prace mają ten sam adres źródłowy.
-- Zaznaczony przełącznik motywu oznacza odwrotność ustawienia systemu.
-- Suma obrazów i fontów znika, gdy któryś rozmiar wynosi 0, co Safari zgłasza dla części plików.
-- Rzędy pestek truskawki obiegają czubek daleko po lewej.
-- Borówka jest obrócona o 14 stopni, więc ślady wskaźnika są obracane z powrotem.
-- Skórka i kolor należą do następnego owocu, gdy jego półkole jest pełne. Znacznik z boku zmienia się
-  wcześniej, gdy brzeg półkola mija środek okna, a pasek staje się kryjący, gdy dotrze do niego brzeg
-  ciemnego końca.
-- Nowy kolor wchodzi płaski.
-- Pierwsza klatka kompiluje shader, więc koszt mierzony jest na drugiej.
-- Przełącznik ruchu zmienia wysokość strony, więc skrypt trzyma owoc na miejscu.
-- Podczas zmiany motywu strona jest jednym obrazem i naciśnięcie trafia w jej korzeń, więc skrypt
-  przekazuje je do kontrolki pod wskaźnikiem.
+HTML zawiera wszystkie owoce i terminy zbiorów. CSS steruje cięciem podczas przewijania i zmienia oś YEAR kroju Climate Crisis. Niewielki skrypt preferences.js przywraca motyw przed wyświetleniem strony. Skrypt script.js obsługuje gesty, maskę na płótnie i kalendarz. Oryginały zdjęć zastępują mniejsze wersje dopiero po odczytaniu. Strona działa bez kompilacji i bez zewnętrznych usług.
 
 ## Jak uruchomić
 
@@ -76,30 +40,7 @@ node .github/checks/blade.cjs
 node .github/checks/print-online.cjs
 ```
 
-- `budget.cjs` pilnuje, żeby każda strona razem z CSS i JavaScriptem miała najwyżej 11 KiB po
-  kompresji gzip. Nie potrzebuje przeglądarki.
-- `motion-labels.cjs` sprawdza nazwy i stany obu przełączników, z JavaScriptem i bez niego.
-- `season.cjs` otwiera obie wersje językowe w obu motywach i w pięciu rozmiarach okna. Mierzy
-  kontrast tekstu na obu kolorach każdego owocu, sprawdza w trzech momentach krojenia, czy plaster
-  nie zasłania tekstu, i używa obu przełączników z klawiatury.
-- `blade.cjs` sprawdza przecięte słowo, półkole między owocami, wosk, ostatni ekran i drugie
-  naciśnięcie podczas zmiany motywu.
-- `print-online.cjs` sprawdza, czy zdjęcia wracają razem z siecią, czy drukują się cztery owoce i źródła
-  zdjęć oraz czy suma plików znika, gdy któryś rozmiar jest nieznany.
-
-## Pliki
-
-```
-fruitend/
-├── .github/            # Testy w przeglądarce i CI
-├── fonts/              # Archivo, okrojone do znaków i szerokości ze strony, oraz OFL.txt
-├── images/             # Części trzech owoców, borówka z woskiem i bez, obraz podglądu
-├── pl/index.html       # Strona po polsku
-├── index.html          # Strona po angielsku
-├── styles.css          # Kolory, układ i krojenie
-├── script.js           # Skórka, rozmiary plików i pamięć przełączników
-└── favicon.svg
-```
+Sprawdzenia z `.github/checks/` uruchamiają się przy każdym wypchnięciu: waga strony, czytelność nazw podczas cięcia, kalendarz, wydruk i prawdziwe pociągnięcia w Chromium, Firefoksie i WebKicie. Wygląd opisuje [DESIGN.md](DESIGN.md).
 
 ## Źródła
 
@@ -112,16 +53,16 @@ tego projektu.
 | Pliki | Zdjęcie | Autor | Licencja |
 |---|---|---|---|
 | `images/strawberry-*` | [Strawberry on white background](https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg) | Joselodos | CC0 1.0 |
-| `images/strawberry-*` | [Strawberry sliced detailed](https://commons.wikimedia.org/wiki/File:Strawberry_sliced_detailed.jpg) | Paolo Neo | domena publiczna |
+| `images/strawberry-*`, `images/face-strawberry.avif` | [Strawberry sliced detailed](https://commons.wikimedia.org/wiki/File:Strawberry_sliced_detailed.jpg) | Paolo Neo | domena publiczna |
 | `images/kiwi-*` | [Kiwi](https://commons.wikimedia.org/wiki/File:Kiwi.jpg) | Renee Comet, National Cancer Institute | domena publiczna |
-| `images/kiwi-*` | [Kiwi-halbiert](https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg) | MartinThoma | CC0 1.0 |
+| `images/kiwi-*`, `images/face-kiwi.avif` | [Kiwi-halbiert](https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg) | MartinThoma | CC0 1.0 |
 | `images/pineapple-*` | [Pineapple on white table](https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg) | Julien Pianetti | CC0 1.0 |
-| `images/pineapple-*` | [Hand slicing a pineapple into rings on a cutting board in a kitchen](https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `images/pineapple-*`, `images/face-pineapple.avif` | [Hand slicing a pineapple into rings on a cutting board in a kitchen](https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `images/blueberry-*` | [Blueberry Macro 2](https://commons.wikimedia.org/wiki/File:Blueberry_Macro_2.JPG) | Jakemaheu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-Font to Archivo na licencji SIL Open Font License. Zobacz [fonts/OFL.txt](fonts/OFL.txt).
+Kroje Climate Crisis i Rethink Sans są dostępne na licencji SIL Open Font License 1.1. Mniejsze kopie AVIF w `images/small/` mają tych samych autorów i te same licencje. Zobacz [fonts/OFL.txt](fonts/OFL.txt).
 
 ## Licencja
 
-Kod jest na licencji MIT. Zobacz [LICENSE](LICENSE) (po angielsku). Obrazy i font mają licencje
+Kod jest na licencji MIT. Zobacz [LICENSE](LICENSE) (po angielsku). Obrazy i fonty mają licencje
 podane w sekcji Źródła, więc `images/blueberry-*` są na licencji CC BY-SA 3.0.

@@ -3,104 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fruitend: cztery owoce, każdy na osobnym ekranie</title>
-<meta name="description" content="Przewijaj, aby pokroić truskawkę, kiwi i ananasa, a z borówki zetrzeć wosk.">
+<title>Fruitend | Pokrój owoce</title>
+<meta name="description" content="Przetnij truskawkę, rozłóż kiwi w wachlarz, ułóż plastry ananasa i zetrzyj nalot z borówki. Sprawdź, kiedy trwa sezon na polskie owoce.">
 <link rel="canonical" href="https://netbr3ak.github.io/fruitend/pl/">
 <link rel="alternate" hreflang="en" href="https://netbr3ak.github.io/fruitend/">
 <link rel="alternate" hreflang="pl" href="https://netbr3ak.github.io/fruitend/pl/">
 <link rel="alternate" hreflang="x-default" href="https://netbr3ak.github.io/fruitend/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://netbr3ak.github.io/fruitend/pl/">
-<meta property="og:title" content="Fruitend: cztery owoce, każdy na osobnym ekranie">
-<meta property="og:description" content="Przewijaj, aby pokroić truskawkę, kiwi i ananasa, a z borówki zetrzeć wosk.">
-<meta property="og:image" content="https://netbr3ak.github.io/fruitend/images/preview.png">
+<meta property="og:title" content="Fruitend | Pokrój owoce">
+<meta property="og:description" content="Przetnij truskawkę, rozłóż kiwi w wachlarz, ułóż plastry ananasa i zetrzyj nalot z borówki. Sprawdź, kiedy trwa sezon na polskie owoce.">
+<meta property="og:image" content="https://netbr3ak.github.io/fruitend/images/preview-pl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sześć plastrów kiwi na zieleni, nad przeciętym słowem Kiwi">
+<meta property="og:image:alt" content="Przecięta truskawka nad rozciętym słowem „Truskawki” na różowym tle">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
-<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/climate.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../preferences.js"></script>
 <link rel="stylesheet" href="../styles.css">
-<script src="../script.js" defer blocking="render"></script>
+<script defer src="../script.js"></script>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M0 .41Q.06 .8 .14 .42C.21 .11 .22 .06 .255 .09C.29 .12 .264 .96 .302 .96C.34 .96 .316 .28 .352 .3C.42 .33 .45 .86 .54 .68C.6 .57 .63 .05 .74 .09C.825 .12 .855 .78 .918 .62Q.975 .51 1 .24V1H0Z"/></clipPath>
+<polygon id="sticker" points="100,50 94,58 97,67 89,72 88,82 79,84 75,93 65,92 59,99 50,95 41,99 35,92 25,93 21,84 12,82 11,73 3,67 6,58 0,50 6,42 3,33 11,27 12,18 21,16 25,7 35,8 41,1 50,5 59,1 65,8 75,7 79,16 88,18 89,28 97,33 94,42"/>
+</defs>
+</svg>
 <a class="skip" href="#strawberry">Przejdź do owoców</a>
-<header>
+<header class="strawberry">
 <h1><a href="#strawberry">Fruitend</a></h1>
+<nav aria-label="Owoce i kalendarz">
+<a href="#strawberry" aria-label="Truskawki" title="Truskawki"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 10C7-1-3 15 13 28Q16 31 19 28C35 15 25-1 16 10ZM10 3L16 10V2M22 4L16 10M10 15l.3 1M16 14v1M22 15l-.3 1M14 21l.2 1M19 21l-.2 1"/></svg></a>
+<a href="#kiwi" aria-label="Kiwi" title="Kiwi"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M26 7C15-6-5 17 6 27C18 37 37 19 26 7ZM26 7C15-1 1 17 10 25C21 33 34 15 26 7ZM20 13L16 19M15 10l.5 1M11 15l1 .5M12 21l1-1M19 22l.2-1M24 17l-1-.2M24 11l-1 1"/></svg></a>
+<a href="#pineapple" aria-label="Ananas" title="Ananas"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 11C4 11 3 30 16 30S28 11 16 11ZM12 11L7 4L14 7L16 1L18 7L25 4L20 11M8 17L20 29M12 12L25 25M8 25L20 12M12 29L24 17"/></svg></a>
+<a href="#blueberry" aria-label="Borówki" title="Borówki"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 4a13 13 0 1 0 .1 0ZM11 7l4 4 5-1-2 4 2 4-5-1-3 3-1-5-4-2 4-2ZM20 24q4-1 5-5"/></svg></a>
+<a href="#harvest" aria-label="Kalendarz zbiorów" title="Kalendarz zbiorów"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 7h24v21H4zM4 13h24M10 3v7M22 3v7M10 18h2M16 18h2M22 18h.1M10 23h2M16 23h2"/></svg></a>
+</nav>
 <div class="tools">
 <a class="tool" href="./" lang="pl" aria-label="PL, Polski" aria-current="page">PL</a>
 <a class="tool" href="../" hreflang="en" lang="en" aria-label="EN, English">EN</a>
-<label class="tool"><input id="motion" type="checkbox"><span class="name">Zatrzymaj ruch</span><i class="go"></i></label>
-<label class="tool"><input id="theme" type="checkbox"><span class="name to-dark">Ciemny motyw</span><span class="name to-light">Jasny motyw</span><i class="sun"></i></label>
+<label class="tool"><input id="motion" type="checkbox"><span class="name">Zatrzymaj ruch</span><i class="go" aria-hidden="true"></i></label>
+<label class="tool"><input id="theme" type="checkbox"><span class="name to-dark">Ciemny motyw</span><span class="name to-light">Jasny motyw</span><i class="sun" aria-hidden="true"></i></label>
 </div>
 </header>
-<nav aria-label="Owoce">
-<a href="#strawberry"><span class="name">Truskawki</span></a>
-<a href="#kiwi"><span class="name">Kiwi</span></a>
-<a href="#pineapple"><span class="name">Ananas</span></a>
-<a href="#blueberry"><span class="name">Borówki</span></a>
-</nav>
 <main>
-<section class="season strawberry" id="strawberry">
+<section class="season strawberry" id="strawberry" tabindex="-1" aria-labelledby="name-0">
 <div class="stage">
-<h2 data-word="Truskawki"><span>Truskawki</span></h2>
-<div class="fruit" role="img" aria-label="Leżąca truskawka pokrojona w poprzek na plastry" style="aspect-ratio: 1753/1197">
-<img src="../images/strawberry-0.avif" alt="" style="left: 0.06%; top: 36.59%; width: 25.04%">
-<img src="../images/strawberry-1.avif" alt="" style="left: 14.83%; top: 29.32%; width: 22.93%">
-<img src="../images/strawberry-2.avif" alt="" style="left: 24.19%; top: 23.31%; width: 26.13%">
-<img src="../images/strawberry-3.avif" alt="" style="left: 33.6%; top: 19.63%; width: 29.04%">
-<img src="../images/strawberry-4.avif" alt="" style="left: 43.3%; top: 19.05%; width: 30.92%">
-<img src="../images/strawberry-5.avif" alt="" style="left: 53.74%; top: 0.17%; width: 46.21%">
+<h2 id="name-0" data-word="Truskawki"><span>Truskawki</span></h2>
+<div class="board">
+<div class="fruit" role="img" aria-label="Truskawka z szypułką" style="aspect-ratio: 1753/1197">
+<div class="tip"><img src="../images/strawberry-0.avif" alt="" style="left:0.06%; top:36.59%; width:25.04%">
+<img src="../images/strawberry-1.avif" alt="" style="left:14.83%; top:29.32%; width:22.93%">
+<img src="../images/strawberry-2.avif" alt="" style="left:24.19%; top:23.31%; width:26.13%">
+</div><div class="stem"><img src="../images/strawberry-3.avif" alt="" style="left:33.6%; top:19.63%; width:29.04%">
+<img src="../images/strawberry-4.avif" alt="" style="left:43.3%; top:19.05%; width:30.92%">
+<img src="../images/strawberry-5.avif" alt="" style="left:53.74%; top:0.17%; width:46.21%">
+</div>
+</div>
+<span class="juice" aria-hidden="true"><i></i><i></i><i></i></span>
+<button class="badge cut"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#sticker"/></svg><span><svg aria-hidden="true" viewBox="0 0 66 25"><path d="M37 9H2Q7 24 37 20ZM37 9H60Q66 9 63 15H37Z"/><circle cx="45" cy="12" r="1.3"/><circle cx="56" cy="12" r="1.3"/></svg><b>Przetnij</b></span></button>
 </div>
 </div>
 </section>
-<section class="season kiwi" id="kiwi">
+<section class="season kiwi" id="kiwi" aria-labelledby="name-1">
 <div class="stage">
-<h2 data-word="Kiwi"><span>Kiwi</span></h2>
-<div class="fruit" role="img" aria-label="Leżące kiwi pokrojone w poprzek na plastry" style="aspect-ratio: 1077/895">
-<img src="../images/kiwi-0.avif" alt="" loading="lazy" style="left: 0.56%; top: 9.39%; width: 37.33%">
-<img src="../images/kiwi-1.avif" alt="" loading="lazy" style="left: 9.94%; top: 3.02%; width: 41.97%">
-<img src="../images/kiwi-2.avif" alt="" loading="lazy" style="left: 20.06%; top: 0.45%; width: 44.57%">
-<img src="../images/kiwi-3.avif" alt="" loading="lazy" style="left: 31.2%; top: 0.45%; width: 45.03%">
-<img src="../images/kiwi-4.avif" alt="" loading="lazy" style="left: 43.64%; top: 1.79%; width: 43.08%">
-<img src="../images/kiwi-5.avif" alt="" loading="lazy" style="left: 57.2%; top: 6.48%; width: 42.53%">
+<h2 id="name-1" data-word="Kiwi"><span>Kiwi</span></h2>
+<div class="board">
+<div class="fruit" role="img" aria-label="Sześć plastrów zielonego kiwi" style="aspect-ratio: 1077/895">
+<div class="turn"><div class="skin">
+<img src="../images/small/kiwi-0.avif" alt="" style="--n:-2.5; left:0.56%; top:9.39%; width:37.33%">
+<img src="../images/small/kiwi-1.avif" alt="" style="--n:-1.5; left:9.94%; top:3.02%; width:41.97%">
+<img src="../images/small/kiwi-2.avif" alt="" style="--n:-0.5; left:20.06%; top:0.45%; width:44.57%">
+<img src="../images/small/kiwi-3.avif" alt="" style="--n:0.5; left:31.2%; top:0.45%; width:45.03%">
+<img src="../images/small/kiwi-4.avif" alt="" style="--n:1.5; left:43.64%; top:1.79%; width:43.08%">
+<img src="../images/small/kiwi-5.avif" alt="" style="--n:2.5; left:57.2%; top:6.48%; width:42.53%">
+</div><div class="face"></div></div>
+</div>
+<span class="juice" aria-hidden="true"><i></i><i></i><i></i></span>
+<button class="badge cut"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#sticker"/></svg><span><svg aria-hidden="true" viewBox="0 0 66 25"><path d="M37 9H2Q7 24 37 20ZM37 9H60Q66 9 63 15H37Z"/><circle cx="45" cy="12" r="1.3"/><circle cx="56" cy="12" r="1.3"/></svg><b>Pokrój</b></span></button><button class="badge flip"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#sticker"/></svg><span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 16a13 8 0 1 1 7 7M7 17l-4-1-1-5M10 17v6l-6 2"/></svg><b>Obróć</b></span></button>
 </div>
 </div>
 </section>
-<section class="season pineapple" id="pineapple">
+<section class="season pineapple" id="pineapple" aria-labelledby="name-2">
 <div class="stage">
-<h2 data-word="Ananas"><span>Ananas</span></h2>
-<div class="fruit" role="img" aria-label="Leżący ananas pokrojony w poprzek na plastry" style="aspect-ratio: 2122/854">
-<img src="../images/pineapple-0.avif" alt="" loading="lazy" style="left: 2.69%; top: 5.62%; width: 14.66%">
-<img src="../images/pineapple-1.avif" alt="" loading="lazy" style="left: 3.25%; top: 4.1%; width: 20.03%">
-<img src="../images/pineapple-2.avif" alt="" loading="lazy" style="left: 8.48%; top: 4.1%; width: 20.5%">
-<img src="../images/pineapple-3.avif" alt="" loading="lazy" style="left: 14.04%; top: 4.1%; width: 20.31%">
-<img src="../images/pineapple-4.avif" alt="" loading="lazy" style="left: 19.84%; top: 5.62%; width: 19.65%">
-<img src="../images/pineapple-5.avif" alt="" loading="lazy" style="left: 25.87%; top: 2.93%; width: 73.94%">
+<h2 id="name-2" data-word="Ananas"><span>Ananas</span></h2>
+<div class="board">
+<div class="fruit" role="img" aria-label="Ananas pokrojony w plastry" style="aspect-ratio: 2122/854">
+<img src="../images/small/pineapple-0.avif" alt="" style="--n:-2.5; left:2.69%; top:5.62%; width:14.66%">
+<img src="../images/small/pineapple-1.avif" alt="" style="--n:-1.5; left:3.25%; top:4.1%; width:20.03%">
+<img src="../images/small/pineapple-2.avif" alt="" style="--n:-0.5; left:8.48%; top:4.1%; width:20.5%">
+<img src="../images/small/pineapple-3.avif" alt="" style="--n:0.5; left:14.04%; top:4.1%; width:20.31%">
+<img src="../images/small/pineapple-4.avif" alt="" style="--n:1.5; left:19.84%; top:5.62%; width:19.65%">
+<img src="../images/small/pineapple-5.avif" alt="" style="--n:2.5; left:25.87%; top:2.93%; width:73.94%">
+</div>
+<span class="juice" aria-hidden="true"><i></i><i></i><i></i></span>
+<button class="badge cut"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#sticker"/></svg><span><svg aria-hidden="true" viewBox="0 0 66 25"><path d="M37 9H2Q7 24 37 20ZM37 9H60Q66 9 63 15H37Z"/><circle cx="45" cy="12" r="1.3"/><circle cx="56" cy="12" r="1.3"/></svg><b>Pokrój</b></span></button>
 </div>
 </div>
 </section>
-<section class="season blueberry" id="blueberry">
+<section class="season blueberry" id="blueberry" aria-labelledby="name-3">
 <div class="stage">
-<h2>Borówki</h2>
-<div class="fruit" role="img" aria-label="Cała borówka">
-<img src="../images/blueberry-wax.avif" alt="" loading="lazy">
-<img src="../images/blueberry-bare.avif" alt="" loading="lazy">
+<h2 id="name-3"><span>Borówki</span></h2>
+<div class="board">
+<div class="fruit" role="img" aria-label="Borówka wysoka">
+<img src="../images/small/blueberry-wax.avif" alt="">
+<img src="../images/small/blueberry-bare.avif" alt="">
+<canvas aria-hidden="true"></canvas>
+</div>
+<button class="badge cut"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#sticker"/></svg><span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 18Q4 14 2 17L10 28Q24 34 26 23L28 14Q27 11 24 13L22 18L24 9Q23 6 20 8L17 16L20 5Q19 2 16 4L12 15L14 8Q13 4 10 7L7 18Z"/></svg><b>Zetrzyj</b></span></button>
 </div>
 </div>
+</section>
+<section id="harvest" class="harvest" aria-labelledby="pick">
+<h2 id="pick">Sezon w Polsce</h2>
+<div class="calendar">
+<div class="chooser">
+<button aria-label="Poprzedni miesiąc"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 20L16 10L26 20"/></svg></button>
+<div class="dial" tabindex="0" role="slider" aria-label="Miesiąc" aria-valuemin="1" aria-valuemax="12" aria-valuenow="7" aria-valuetext="Lipiec" aria-orientation="vertical">
+<div aria-hidden="true">
+<span style="--i:0">Styczeń</span>
+<span style="--i:1">Luty</span>
+<span style="--i:2">Marzec</span>
+<span style="--i:3">Kwiecień</span>
+<span style="--i:4">Maj</span>
+<span style="--i:5">Czerwiec</span>
+<span style="--i:6">Lipiec</span>
+<span style="--i:7">Sierpień</span>
+<span style="--i:8">Wrzesień</span>
+<span style="--i:9">Październik</span>
+<span style="--i:10">Listopad</span>
+<span style="--i:11">Grudzień</span>
+</div>
+</div>
+<button aria-label="Następny miesiąc"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 12L16 22L26 12"/></svg></button>
+</div>
+<div class="crop">
+<dl aria-live="polite" aria-atomic="true">
+<div><dt><i><span><img src="../images/strawberry-0.avif" alt="" style="left:0.06%; top:36.59%; width:25.04%"><img src="../images/strawberry-1.avif" alt="" style="left:14.83%; top:29.32%; width:22.93%"><img src="../images/strawberry-2.avif" alt="" style="left:24.19%; top:23.31%; width:26.13%"><img src="../images/strawberry-3.avif" alt="" style="left:33.6%; top:19.63%; width:29.04%"><img src="../images/strawberry-4.avif" alt="" style="left:43.3%; top:19.05%; width:30.92%"><img src="../images/strawberry-5.avif" alt="" style="left:53.74%; top:0.17%; width:46.21%"></span></i>Truskawki</dt><dd>Od końca maja do lipca</dd></div>
+<div><dt><i><img src="../images/small/blueberry-bare.avif" alt=""><img src="../images/small/blueberry-wax.avif" alt=""></i>Borówki wysokie</dt><dd>Od lipca do września, pełnia sezonu w sierpniu</dd></div>
+</dl>
+<p>Kiwi i ananasy pochodzą z importu przez cały rok.</p>
+</div>
+</div>
+<p>Typowe zbiory w gruncie. Terminy zależą od odmiany i pogody. <a href="https://github.com/NetBr3ak/fruitend/blob/main/README.pl.md#zbiory">Źródła</a></p>
 </section>
 </main>
-<footer>
+<footer id="credits" class="strawberry">
+<div class="burst" aria-hidden="true">
+<div class="fruit" role="img" aria-label="Truskawka z szypułką" style="aspect-ratio: 1753/1197">
+<div class="tip"><img src="../images/strawberry-0.avif" alt="" style="left:0.06%; top:36.59%; width:25.04%">
+<img src="../images/strawberry-1.avif" alt="" style="left:14.83%; top:29.32%; width:22.93%">
+<img src="../images/strawberry-2.avif" alt="" style="left:24.19%; top:23.31%; width:26.13%">
+</div><div class="stem"><img src="../images/strawberry-3.avif" alt="" style="left:33.6%; top:19.63%; width:29.04%">
+<img src="../images/strawberry-4.avif" alt="" style="left:43.3%; top:19.05%; width:30.92%">
+<img src="../images/strawberry-5.avif" alt="" style="left:53.74%; top:0.17%; width:46.21%">
+</div>
+</div>
+</div>
 <div class="sheet">
 <h2><a href="https://github.com/NetBr3ak/fruitend">Kod na GitHubie</a></h2>
-<ul class="files">
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/pl/index.html">index.html</a><b></b></li>
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/styles.css">styles.css</a><b></b></li>
-<li><i></i><a href="https://github.com/NetBr3ak/fruitend/blob/main/script.js">script.js</a><b></b></li>
-</ul>
-<p class="note" hidden>Rozmiary zmierzyła twoja przeglądarka podczas tej wizyty. Pobrane dotąd obrazy i fonty: <b></b>.</p>
-<div class="photos">
+<div class="photos" id="photos">
 <h3>Zdjęcia</h3>
 <ul>
 <li><a href="https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg" lang="en">Strawberry on white background</a>, Joselodos, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
@@ -108,10 +174,10 @@
 <li><a href="https://commons.wikimedia.org/wiki/File:Kiwi.jpg" lang="en">Kiwi</a>, Renee Comet, domena publiczna</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg" lang="en">Kiwi-halbiert</a>, MartinThoma, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg" lang="en">Pineapple on white table</a>, Julien Pianetti, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg" lang="en">Hand slicing a pineapple into rings</a>, Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg" lang="en">Hand slicing a pineapple into rings on a cutting board in a kitchen</a>, Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Blueberry_Macro_2.JPG" lang="en">Blueberry Macro 2</a>, Jakemaheu, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
 </ul>
-<p>Zdjęcia pokrojono na plastry, a wosk borówki pokolorowano. Borówka zostaje na licencji CC BY-SA 3.0. Kod jest na <a href="https://github.com/NetBr3ak/fruitend/blob/main/LICENSE">licencji MIT</a>.</p>
+<p>Usunięto tła, poprawiono kolory, dopasowano przekroje, pokrojono na plastry. Borówka zostaje na licencji CC BY‑SA 3.0. Kod jest na <a href="https://github.com/NetBr3ak/fruitend/blob/main/LICENSE">licencji MIT</a>. Kroje pisma <a href="../fonts/OFL.txt">Climate Crisis, Rethink Sans (OFL)</a>.</p>
 </div>
 </div>
 </footer>

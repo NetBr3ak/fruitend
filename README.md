@@ -1,58 +1,22 @@
 # Fruitend
 
-Read this in: **English** | [Polski](README.pl.md)
+**English** | [Polski](README.pl.md)
 
-A web page with four fruits, one on each screen. Scrolling cuts a strawberry, a kiwi and a
-pineapple into slices and rubs the wax off a blueberry. The cut is a CSS scroll-driven
-animation. The page has no framework and no build step.
+[Open Fruitend](https://netbr3ak.github.io/fruitend/). Scroll, press a fruit or swipe across it. The strawberry splits in two, six kiwi slices fan apart and pineapple rings drop into a stack. Flip the kiwi to see its cut side. Rub the bloom off the blueberry.
 
-Live page: https://netbr3ak.github.io/fruitend/
+Tab to a button and press Enter or Space to cut, flip or rub in five strokes. When motion is off, each scene starts in its finished state. Choose Reset to put the fruit back together. In the calendar, the arrow keys change month. Home and End take you to January and December.
 
-![Six slices of a kiwi on green, above the word Kiwi cut in two](images/preview.png)
+## Harvest
+
+The dial shows typical Polish outdoor harvests. Weather, cultivar and growing under cover can shift the dates. Import records cover fruit types. The origins of the photographed specimens are unknown.
+
+- **Strawberries** are usually picked in the field from late May through July. [Polish Ministry of Agriculture and Rural Development, PDF p. 26](https://www.gov.pl/attachment/53e3ca2b-53be-43c2-b9aa-dccd36ba05cd#page=26)
+- **Highbush blueberries** are picked from July through September. August is peak season. [Dolnośląski Ośrodek Doradztwa Rolniczego, p. 3](https://www.dodr.pl/sites/default/files/userfiles/contents/publikacje/129/borowka-2020.pdf#page=3)
+- The dial treats **fuzzy kiwifruit** and **pineapples** as imports year-round. Poland records imports from [New Zealand, p. 4](https://www.gov.pl/attachment/6bd58147-65f9-409a-aeed-b1996c39857d#page=4) and [Costa Rica, p. 2](https://www.gov.pl/attachment/e8fb5b5a-98d3-4a23-927d-b1fcf5ba096b#page=2).
 
 ## How it works
 
-- **The cut.** The strawberry, the kiwi and the pineapple are six pictures each, cut from
-  photographs. Closed, they are the whole fruit. A CSS scroll-driven animation (`view-timeline`)
-  moves them apart, so the cut follows the scroll and needs no JavaScript. On a tall screen the
-  fruit stands, on a wide one it lies. The knife cuts the word too: the upper half is a copy in
-  CSS, so a screen reader reads the word once and you can select all of it.
-- **The wax.** The blueberry stays whole. The scroll rubs the pale wax off it in five strokes, and
-  the pointer rubs it off where you point.
-- **The next fruit.** It already stands inside a half disc of its own colour. The half disc grows
-  over the last fruit until it fills the window. The same half disc marks the place on the page,
-  draws the files and changes the theme.
-- **The skin.** Behind the fruit one WebGL2 shader draws the skin in macro: seeds, hair, scales or
-  wax. It parts where the knife opens the fruit and answers to the pointer.
-- **The files.** The size of each file is what your browser measured on this visit. The area of
-  each half disc follows the size.
-- **Still.** Without scroll-driven animation, with the motion switch off, or with reduced motion in
-  the system, every fruit is already sliced and the blueberry is bare. Without JavaScript or WebGL2
-  the skin is a flat colour.
-- **Light and dark.** The system decides first, the switch wins. Both switches work without
-  JavaScript, which only remembers the chosen theme and motion. One exception: when the system asks
-  for reduced motion and JavaScript is off, nothing can start the motion, so its switch is hidden.
-
-The page sends no request to another server.
-
-### Why the script does it
-
-`script.js` carries no comments, because the page with its style sheet and script has a budget of
-11 KiB after gzip. The reasons stand here.
-
-- The stored choices start with `fruitend:`, because other works share this origin.
-- A checked theme switch means the opposite of the system.
-- The sum of the images and fonts stays hidden when a size is 0, which Safari reports for some files.
-- The rows of strawberry seeds turn around a tip far to the left.
-- The blueberry is turned by 14 degrees, so the pointer marks are turned back.
-- The skin and the colour belong to the next fruit once its half disc is full. The marker at the side
-  changes earlier, when the edge of the half disc crosses the middle of the window, and the bar turns
-  opaque when the edge of the dark end reaches it.
-- A new colour comes in flat.
-- The first frame compiles the shader, so the cost is measured on the second.
-- The motion switch changes the height of the page, so the script keeps the fruit in place.
-- During a change of theme the page is one picture and a press lands on the root, so the script hands it
-  to the control under the pointer.
+The HTML contains all four fruits and a static harvest calendar. CSS view timelines control the slices and the YEAR axis of Climate Crisis. A tiny preferences.js restores the palette before paint. The deferred script.js handles gestures, the canvas mask and the dial. Full-size photographs replace small copies only after decoding. There is no build step or external runtime service.
 
 ## Run it
 
@@ -76,29 +40,7 @@ node .github/checks/blade.cjs
 node .github/checks/print-online.cjs
 ```
 
-- `budget.cjs` holds each page with its CSS and JavaScript to 11 KiB after gzip. It needs no browser.
-- `motion-labels.cjs` checks the names and states of both switches, with and without JavaScript.
-- `season.cjs` opens both languages in both themes at five window sizes. It measures the text contrast
-  on both colours of every fruit, looks for a slice over the text at three steps of the cut, and
-  tries both switches with the keyboard.
-- `blade.cjs` checks the cut word, the half disc between two fruits, the wax, the last screen and a
-  second press during the change of theme.
-- `print-online.cjs` checks that lost pictures return with the network, that four fruits and the credits
-  print, and that the sum of the files stays hidden when a size is unknown.
-
-## Files
-
-```
-fruitend/
-├── .github/            # Browser checks and CI
-├── fonts/              # Archivo, cut to the characters and widths of the page, and OFL.txt
-├── images/             # The pieces of three fruits, the blueberry with and without wax, the preview
-├── pl/index.html       # The page in Polish
-├── index.html          # The page in English
-├── styles.css          # Colours, layout and the cut
-├── script.js           # The skin, the file sizes and the memory of the switches
-└── favicon.svg
-```
+The checks in `.github/checks/` run on every push: page weight, names that stay readable while they are cut, the calendar, print, and real strokes in Chromium, Firefox and WebKit. The design is described in [DESIGN.md](DESIGN.md).
 
 ## Credits
 
@@ -111,16 +53,16 @@ photograph: the wax is coloured pale blue on one and removed from the other. The
 | Files | Photograph | Author | Licence |
 |---|---|---|---|
 | `images/strawberry-*` | [Strawberry on white background](https://commons.wikimedia.org/wiki/File:Strawberry_on_white_background.jpg) | Joselodos | CC0 1.0 |
-| `images/strawberry-*` | [Strawberry sliced detailed](https://commons.wikimedia.org/wiki/File:Strawberry_sliced_detailed.jpg) | Paolo Neo | Public domain |
+| `images/strawberry-*`, `images/face-strawberry.avif` | [Strawberry sliced detailed](https://commons.wikimedia.org/wiki/File:Strawberry_sliced_detailed.jpg) | Paolo Neo | Public domain |
 | `images/kiwi-*` | [Kiwi](https://commons.wikimedia.org/wiki/File:Kiwi.jpg) | Renee Comet, National Cancer Institute | Public domain |
-| `images/kiwi-*` | [Kiwi-halbiert](https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg) | MartinThoma | CC0 1.0 |
+| `images/kiwi-*`, `images/face-kiwi.avif` | [Kiwi-halbiert](https://commons.wikimedia.org/wiki/File:Kiwi-halbiert.jpg) | MartinThoma | CC0 1.0 |
 | `images/pineapple-*` | [Pineapple on white table](https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg) | Julien Pianetti | CC0 1.0 |
-| `images/pineapple-*` | [Hand slicing a pineapple into rings on a cutting board in a kitchen](https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `images/pineapple-*`, `images/face-pineapple.avif` | [Hand slicing a pineapple into rings on a cutting board in a kitchen](https://commons.wikimedia.org/wiki/File:Hand_slicing_a_pineapple_into_rings_on_a_cutting_board_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `images/blueberry-*` | [Blueberry Macro 2](https://commons.wikimedia.org/wiki/File:Blueberry_Macro_2.JPG) | Jakemaheu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-The font is Archivo, under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).
+Climate Crisis and Rethink Sans use the SIL Open Font License 1.1. The smaller AVIF copies in `images/small/` keep the same credits and licences. See [fonts/OFL.txt](fonts/OFL.txt).
 
 ## Licence
 
-The code is under the MIT License. See [LICENSE](LICENSE). The pictures and the font keep the
+The code is under the MIT License. See [LICENSE](LICENSE). The pictures and the fonts keep the
 licences listed in Credits, so `images/blueberry-*` are under CC BY-SA 3.0.
