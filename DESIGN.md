@@ -21,7 +21,7 @@ The static layout contains the finished pieces. A CSS view timeline supplies a n
 
 A press takes 700 ms and starts from the current frame. The board accepts a drag from beside the fruit. The script samples one row of alpha along the blade through the rotated photograph. Where the line meets the fruit, the two halves part along its normal over 450 ms. The exposed face spans the chord. The name splits with it, limiting the slope to keep the cut inside the letters. The footer repeats the last fruit and the angle from the button or swipe.
 
-The kiwi closes before its 450 ms flip. Each 480 px cut face comes from the interior of slice 2 and loads on demand. A blueberry shows one brush stroke on scroll. A soft canvas mask follows the pointer, and the button gives five overlapping strokes. Vertical gestures scroll the page.
+The kiwi closes before its 450 ms flip. Each 480 px cut face comes from the interior of slice 2 and loads on demand. If the kiwi face fails to load, the fruit returns to its slices and the sticker offers Retry. A blueberry shows one brush stroke on scroll. A soft canvas mask follows the pointer, and the button gives five overlapping strokes. Vertical gestures scroll the page.
 
 The dial has twelve positions, 30° apart, with limited travel beyond January and December. Each label uses a flat projection of the wheel. The photographs share its angle and regain colour as they enter the harvest season. The wheel follows the pointer, estimates velocity and settles on release. A new drag takes over where the wheel is. The chevrons, keyboard and neighbouring labels offer single steps. The sun angle and ground hue change with the month. See the [harvest sources](README.md#harvest).
 

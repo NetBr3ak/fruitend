@@ -94,14 +94,18 @@
   const context = canvas.getContext("2d");
   const mask = document.createElement("canvas").getContext("2d");
   const bare = canvas.previousElementSibling;
-  let last;
-  function clearBloom() {
+  let last, frame;
+  function lift() {
+    cancelAnimationFrame(frame);
     last = null;
-    mask?.clearRect(0,0,canvas.width,canvas.height);
+  }
+  function clearBloom() {
+    lift();
+    mask.clearRect(0,0,canvas.width,canvas.height);
     context?.clearRect(0, 0, canvas.width, canvas.height);
   }
   function rub(event) {
-    if (!context || !mask || motion.checked || !bare.naturalWidth || document.hidden) return;
+    if (!context || motion.checked || !bare.naturalWidth) return;
     const box = canvas.getBoundingClientRect();
     const size = Math.round(box.width * Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
     if (!size) return;
@@ -240,7 +244,7 @@
       const undo = motion.checked && !classes.contains("closed");
       const replay = !motion.checked && (classes.contains("play") || classes.contains("split") ||
         !berry && stage.parentElement.getBoundingClientRect().top < -.17*innerHeight);
-      const name = undo ? (pl ? "Cofnij" : "Reset") : replay ? (pl ? "Jeszcze raz" : "Again") : action;
+      const name = undo ? (pl ? "Cofnij" : "Reset") : replay ? (pl ? "Powtórz" : "Replay") : action;
       if (text.textContent !== name) text.textContent = name;
       button.classList.toggle("undo",undo);
     };
@@ -249,7 +253,7 @@
     function close() {
       if (motion.checked || stage.closing) return;
       const back = classes.replace("flipped","turning");
-      stage.closing = stage.animate({"--cut":[back ? 0 : read(),0]}, {duration:back ? 450 : 110,fill:"forwards"});
+      stage.closing = stage.animate({"--cut":[back ? 0 : read(),0]}, {duration:back ? 450 : 110,easing:"ease-out",fill:"forwards"});
     }
     function finish(fn) {
       const done = () => { fn(); stage.label(); };
@@ -273,20 +277,28 @@
     }
     button.onclick = cut;
     if (flip) {
-      flip.setAttribute("aria-pressed","false");
+      const caption = flip.querySelector("b"), turn = caption.textContent;
       flip.onclick = () => {
-        const back = flip.getAttribute("aria-pressed") === "true";
-        flip.setAttribute("aria-pressed",!back);
-        const img = fruit.querySelector(".face");
-        img.style.backgroundImage = `url(${face})`;
+        const back = flip.ariaPressed === "true";
+        flip.ariaPressed = !back;
+        caption.textContent = turn;
+        const {style} = fruit.querySelector(".face"), photo = new Image();
+        style.backgroundImage = `url(${face})`;
+        photo.onerror = () => {
+          style.backgroundImage = "";
+          if (flip.ariaPressed !== "true") return;
+          reset(stage);
+          caption.textContent = pl ? "Ponów" : "Retry";
+        };
+        photo.src = face;
         close();
         finish(() => {
           reset(stage);
           if (back) {
-            if (!motion.checked) stage.opening = stage.animate({"--cut":[0,read()]},180);
+            if (!motion.checked) stage.opening = stage.animate({"--cut":[0,read()]}, {duration:180,easing:"ease-out"});
             return;
           }
-          flip.setAttribute("aria-pressed","true");
+          flip.ariaPressed = true;
           classes.add("flipped");
         });
       };
@@ -300,17 +312,20 @@
       start = event;
       target.setPointerCapture(event.pointerId);
     };
-    target.onpointerleave = () => { last = null; };
+    target.onpointerleave = lift;
     target.onpointermove = event => {
       if (!event.isPrimary) return;
-      if (berry) rub(event);
-      else if (start && !motion.checked && Math.hypot(start.clientX-event.clientX,start.clientY-event.clientY) >= 10) {
+      if (berry) {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => rub(event));
+      } else if (start && !motion.checked && Math.hypot(start.clientX-event.clientX,start.clientY-event.clientY) >= 10) {
         close();
         swipe(stage,start,event);
       }
     };
     function cancel() {
-      last = start = null;
+      lift();
+      start = null;
       if (!stage.closing) return;
       const from = read();
       stage.closing.cancel();
@@ -318,7 +333,7 @@
       board.querySelector(".trail")?.remove();
       classes.replace("turning","flipped");
       stage.opening?.cancel();
-      stage.opening = stage.animate({"--cut":[from,read()]},110);
+      stage.opening = stage.animate({"--cut":[from,read()]}, {duration:110,easing:"ease-out"});
     }
     target.onpointerup = event => {
       if (!start || !event.isPrimary) return;

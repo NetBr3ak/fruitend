@@ -58,9 +58,9 @@ a { color:inherit; text-decoration-thickness:.07em; text-underline-offset:.18em 
 .skip:focus { position:fixed; z-index:12; padding:1rem; background:var(--paper) }
 svg { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; width:29px; display:block }
 .strawberry {
-  --field: light-dark(oklch(.793 .13 355),oklch(.293 .11 2));
-  --shadow: oklch(.31 .14 8 / .22); --juice: oklch(.56 .23 21);
-  --ems: 9.56; --stretch: 1.45;
+  --field:light-dark(oklch(.793 .13 355),oklch(.293 .11 2));
+  --shadow:oklch(.31 .14 8 / .22); --juice:oklch(.56 .23 21);
+  --ems:9.56; --stretch:1.45; --hint:"Swipe across the fruit";
 }
 .kiwi {
   --field:light-dark(oklch(.819 .17 119),oklch(.289 .074 129));
@@ -77,7 +77,7 @@ svg { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; s
   --shadow:oklch(.2 .12 282 / .3);
   --ems:8.29; --stretch:1.27;
 }
-.strawberry:lang(pl) { --ems:7.25; --stretch:1.16 }
+.strawberry:lang(pl) { --ems:7.25; --stretch:1.16; --hint:"Przesuń palcem po owocu" }
 .pineapple:not(:lang(pl)) { --tail:.2 }
 .pineapple:lang(pl) { --ems:5.1; --stretch:1 }
 .blueberry:lang(pl) { --ems:5.91; --stretch:1.02 }
@@ -133,7 +133,7 @@ nav a:last-child { margin-left:.5rem }
   position:absolute; left:50%; bottom:calc(var(--wave) * var(--pad,.82) + var(--size) * ((var(--stretch) - 1) / 2 + var(--tail,0)));
   translate:-50%; transform:scaleY(var(--stretch));
   font:400 var(--size)/1 var(--headline); letter-spacing:calc(.02em - .045em * clamp(0,var(--cut),1));
-  font-variation-settings:"YEAR" calc(1979 + round(nearest,32 * clamp(0,var(--cut),1) + 39 * var(--melt),2));
+  font-variation-settings:"YEAR" calc(1979 + 32 * clamp(0,var(--cut),1) + 39 * var(--melt));
   --shift:calc(.045em * var(--cut)); --rise:calc(-.009em * var(--cut));
   --line:polygon(-10% -50%,110% -50%,110% var(--r,41%),-10% var(--l,62%));
   white-space:nowrap;
@@ -258,6 +258,9 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
   .strawberry { --stretch:2.2 }
   .pineapple,.blueberry { --stretch:1.72 }
   .kiwi { --stretch:1.15 }
+}
+@media (orientation:portrait) and (width < 500px) and (height >= 740px) {
+  .ready .strawberry .stage:not(.play,.split) .board::after { content:var(--hint) / ""; position:absolute; top:.5rem }
 }
 
 .stage.closed,.stage.flipped,.stage.turning,.stage.split,.half .fruit { animation:none!important; --cut:0 }
