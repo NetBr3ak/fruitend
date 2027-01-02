@@ -13,15 +13,15 @@ Climate Crisis sets the fruit names, brand and headings. Rethink Sans sets the c
 | Pineapple | .821 .149 75 | .325 .074 64 | Rings fall in order and settle in a stack |
 | Blueberry | .666 .13 282 | .284 .12 281 | A continuous stroke removes the bloom |
 
-Keep the photo clear of the word. On tall screens the first three fruits turn upright. The wave belongs to the incoming fruit and stays outside the sticky artwork. The bar is two rows on narrow portrait screens. The ink is plum in light mode and nearly white in dark mode. Only raised photos and stickers cast tinted shadows.
+Keep the photo clear of the word. On tall screens the first three fruits turn upright. The wave belongs to the incoming fruit and stays outside the sticky artwork. The bar is two rows on portrait screens under 900 px. The ink is plum in light mode and nearly white in dark mode. Only raised photos and stickers cast tinted shadows.
 
 ## Context without sentences
 
-One line under each name says when the fruit is there. Strawberry and blueberry carry a strip of twelve months: filled boxes are the Polish harvest, a partly filled May is its late start, the frame is the current month. Kiwi and pineapple carry a ship and the word import. The calendar repeats the same strip and ship. There the frame follows the dial, and a tilted “out of season” tag lies on the grey photo. The strip is hidden from assistive technology, because the same dates stand beside it as text.
+One line under each name says when the fruit is there. Strawberry and blueberry carry a strip of twelve months: filled boxes are the Polish harvest, a partly filled May is its late start, the pointer above is the current month. Kiwi and pineapple carry a ship and the word import. The calendar repeats the same strip and ship. There the pointer follows the dial, and a tilted “out of season” tag lies on the grey photo. Strawberries carry no tag in May, because their harvest starts late that month. The strip is hidden from assistive technology, because the same dates stand beside it as text.
 
 The first poster shows the gesture instead of a hint: a short solid blade runs once through the gap of the strawberry and leaves a dashed line. The first cut removes it for the visit, and scrolling the cut open fades it. With motion off the dashed line stands still.
 
-Each poster is one wave taller than the window, so the wave of the next fruit stays below the line with the dates.
+Each poster is one wave taller than the window, so the wave of the next fruit stays below the line with the dates. That line grows with the text size of the reader: on a phone the strip moves under its label. The words in the bar stop where five of them fill the row.
 
 On narrow screens the calendar puts the photo beside the name, strip and dates, so that the strip keeps readable letters.
 
