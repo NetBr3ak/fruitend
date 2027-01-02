@@ -4,7 +4,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const languages = [
- { file: 'index.html', stop: 'Stop motion', light: 'Light theme', dark: 'Dark theme' },
+ { file: 'index.html', stop: 'Pause animation', light: 'Light theme', dark: 'Dark theme' },
  { file: 'pl/index.html', stop: 'Zatrzymaj ruch', light: 'Jasny motyw', dark: 'Ciemny motyw' },
 ];
 

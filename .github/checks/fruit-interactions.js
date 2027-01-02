@@ -11,9 +11,9 @@
   document.querySelector("#harvest").scrollIntoView();
   await settle();
   check(getComputedStyle(q("header")).position === "fixed", "Header left the calendar");
-  const local = pl ? "Zbiory" : "In season";
+  const local = pl ? "W sezonie" : "In season";
   const july = pl ? "Od lipca do września, pełnia sezonu w\u00a0sierpniu" : "July to September, peaking in August";
-  const imports = pl ? "Kiwi i ananasy pochodzą z importu przez cały rok." : "Kiwi and pineapple are imported year-round.";
+  const imports = pl ? "Kiwi i ananas: import, cały rok" : "Kiwi and pineapple: imported, all year";
   check(q(".crop p").textContent.replaceAll("\u00a0"," ") === imports, "Year-round imports");
   const may = pl ? "Od końca maja do lipca" : "Late May to July";
   const august = pl ? "Pełnia sezonu" : "Peak season";

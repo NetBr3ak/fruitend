@@ -60,7 +60,7 @@ svg { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; s
 .strawberry {
   --field:light-dark(oklch(.793 .13 355),oklch(.293 .11 2));
   --shadow:oklch(.31 .14 8 / .22); --juice:oklch(.56 .23 21);
-  --ems:9.56; --stretch:1.45; --hint:"Swipe across the fruit";
+  --ems:9.56; --stretch:1.45;
 }
 .kiwi {
   --field:light-dark(oklch(.819 .17 119),oklch(.289 .074 129));
@@ -77,7 +77,7 @@ svg { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; s
   --shadow:oklch(.2 .12 282 / .3);
   --ems:8.29; --stretch:1.27;
 }
-.strawberry:lang(pl) { --ems:7.25; --stretch:1.16; --hint:"Przesuń palcem po owocu" }
+.strawberry:lang(pl) { --ems:7.25; --stretch:1.16; }
 .pineapple:not(:lang(pl)) { --tail:.2 }
 .pineapple:lang(pl) { --ems:5.1; --stretch:1 }
 .blueberry:lang(pl) { --ems:5.91; --stretch:1.02 }
@@ -92,7 +92,9 @@ h1 { font:400 min(4vw,clamp(1.5rem,2.4vw,2.8rem))/1 var(--headline); letter-spac
 h1 a,nav,.tools { display:flex; align-items:center; min-height:44px }
 nav { gap:clamp(0px,1vw,22px) }
 .tools { justify-self:end; font-size:min(1rem,20px) }
-nav a,.tool { position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; cursor:pointer; font-weight:750 }
+.tool { position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; cursor:pointer; font-weight:750 }
+nav a { display:grid; place-items:center; align-content:center; gap:2px; min-width:44px; height:48px; padding:0 .5em; border-radius:12px; font:700 min(max(.8125rem,1vw),3.2vw,16px)/1.1 Rethink, Before, sans-serif }
+nav svg { width:26px }
 nav a[aria-current] { outline:2px solid; outline-offset:-2px }
 nav a:focus-visible { outline-offset:2px; outline-width:3px }
 nav a:last-child { margin-left:.5rem }
@@ -105,7 +107,8 @@ nav a:last-child { margin-left:.5rem }
 @media (width < 760px) and (orientation:portrait) {
   :root { --bar:108px; --wave:6svh }
   header { grid-template-columns:1fr auto; grid-template-rows:56px 52px }
-  nav { grid-row:2; grid-column:1/-1; justify-self:center; gap:3vw }
+  nav { grid-row:2; grid-column:1/-1; justify-self:center; gap:0 }
+  nav a:last-child { margin:0 }
   h1 { font-size:min(16.4vw - 33px,6.6vw,1.7rem) }
 }
 @media (width < 370px), (height < 510px) {
@@ -115,15 +118,16 @@ nav a:last-child { margin-left:.5rem }
   :root { --bar:52px }
   nav { gap:0 }
   h1 { font-size:3.3vw }
-  nav a,.tool { width:clamp(24px,7vw,44px) }
+  .tool { width:clamp(24px,7vw,44px) }
+  nav a { min-width:24px; padding:0 .3em; font-size:min(11px,1.7vw) }
   nav a:last-child { margin:0 }
-  nav svg { width:min(5vw,25px) }
+  nav svg { width:22px }
   .tool { font-size:clamp(13px,2.6vw,18px) }
 }
 
 .season,#harvest { position:relative; background:var(--field); }
 .season {
-  height:var(--vh); contain:layout style;
+  height:calc(var(--vh) + var(--wave)); contain:layout style;
   --size:min((100vw - 2 * var(--side)) / (var(--ems) * 1.035), var(--vh) * .238 / var(--stretch));
   --foot:calc(var(--size) * (var(--stretch) + var(--tail,0)) + var(--wave) * var(--pad,.82));
   --room:calc(var(--vh) - var(--bar) - var(--foot));
@@ -134,12 +138,23 @@ nav a:last-child { margin-left:.5rem }
   translate:-50%; transform:scaleY(var(--stretch));
   font:400 var(--size)/1 var(--headline); letter-spacing:calc(.02em - .045em * clamp(0,var(--cut),1));
   font-variation-settings:"YEAR" calc(1979 + 32 * clamp(0,var(--cut),1) + 39 * var(--melt));
-  --shift:calc(.045em * var(--cut)); --rise:calc(-.009em * var(--cut));
+  --shift:calc(.022em * var(--cut)); --rise:calc(-.009em * var(--cut));
   --line:polygon(-10% -50%,110% -50%,110% var(--r,41%),-10% var(--l,62%));
   white-space:nowrap;
 }
 h2[data-word]::before { content:attr(data-word) / ""; position:absolute; clip-path:var(--line); translate:var(--shift) var(--rise) }
 h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var(--r,41%),110% 150%,-10% 150%); translate:calc(-1 * var(--shift)) calc(-1 * var(--rise)) }
+.when {
+  position:absolute; inset:auto 0 0; height:calc(var(--wave) * var(--pad,.82)); pointer-events:none;
+  display:flex; align-items:center; justify-content:center; gap:.7em; white-space:nowrap; font-weight:650;
+  font-size:min(max(.8125rem,1.15vw),3.35vw,var(--wave) * .32);
+}
+.when svg { width:2em }
+.year { display:flex; font-size:.92em; line-height:1.5; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+.year * { flex:1; width:1.5em; text-align:center; text-decoration:none; font-weight:650; border:1px solid var(--ink); margin-left:-1px }
+.year b { background:var(--ink); color:var(--field) }
+.late { background:linear-gradient(90deg,transparent 82%,var(--ink) 0) }
+.now { outline:2px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 2px var(--field); position:relative }
 .board { position:absolute; inset:var(--bar) 0 auto; height:var(--room); display:grid; place-items:center }
 .fruit {
   width:var(--width); position:relative; rotate:var(--angle,0deg);
@@ -218,7 +233,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
   font-size:calc(var(--diameter) * .18);
   translate:-50% -50%; rotate:12deg; filter:drop-shadow(0 4px 2px var(--shadow));
 }
-.badge:lang(pl) { font-size:max(13px,var(--diameter) * .15) }
+.badge:lang(pl),.blueberry .badge { font-size:max(13px,var(--diameter) * .15) }
 .badge > svg { position:absolute; width:100%; stroke-width:1.5; fill:var(--label) }
 .badge span { position:relative; display:grid; place-items:center; width:100%; line-height:1 }
 .badge b { font-weight:800; max-width:76% }
@@ -259,9 +274,11 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
   .pineapple,.blueberry { --stretch:1.72 }
   .kiwi { --stretch:1.15 }
 }
-@media (orientation:portrait) and (width < 500px) and (height >= 740px) {
-  .ready .strawberry .stage:not(.play,.split) .board::after { content:var(--hint) / ""; position:absolute; top:.5rem }
+.ready:not(.sliced) .strawberry .stage .fruit::after {
+  content:""; position:absolute; left:38%; top:-6%; width:4px; height:108%;
+  background:linear-gradient(currentColor 0 0) 0 130%/100% 18% no-repeat,repeating-linear-gradient(currentColor 0 12px,transparent 0 21px);
 }
+@keyframes blade { from { background-position:0 -22%,0 0; clip-path:inset(0 0 100%) } 80% { background-position:0 100%,0 0; clip-path:inset(0) } }
 
 .stage.closed,.stage.flipped,.stage.turning,.stage.split,.half .fruit { animation:none!important; --cut:0 }
 .stage.split { --cut:1 }
@@ -295,6 +312,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
         :is(.kiwi,.blueberry) .board { animation:enter linear both; animation-timeline:--scene; animation-range:entry 50% entry 100% }
       }
       .strawberry .stage { --start:.42 }
+      .strawberry .stage .fruit::after { opacity:clamp(0,5 * (.7 - var(--cut)),1); animation:blade 1.6s var(--out) .5s backwards }
       .season:not(.blueberry) h2 { animation:melt linear both; animation-timeline:--scene; animation-range:exit 25% exit 75% }
       .blueberry img + img { animation-name:rub }
       &.ready .blueberry img + img { animation-name:hint }
@@ -332,18 +350,23 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 @property --hue { syntax:"<number>"; initial-value:211; inherits:true }
 .harvest { --field:light-dark(oklch(.85 .107 var(--hue)),oklch(.29 .061 var(--hue))) }
 .harvest h2 {
-  font:400 min(10vw,clamp(2rem,6.6vw,8rem))/1.12 var(--headline); letter-spacing:-.025em;
+  font:400 min(7vw,clamp(1.6rem,4.3vw,5.6rem))/1.12 var(--headline); letter-spacing:-.025em;
 }
 .calendar { margin:5svh auto; width:min(100%,82rem); display:flex; align-items:center; gap:4vw }
 .crop { min-width:0; flex:1.55 }
-dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr)); gap:.5em; font-size:clamp(1rem,.66rem + 1vw,1.65rem) }
-dl div { min-width:0; display:grid; grid-template-rows:subgrid; grid-row:span 2 }
-dt { font-weight:800; overflow-wrap:anywhere }
-dt i { rotate:calc(.15deg * var(--spin) - 25deg); display:block; position:relative; width:min(15vw,24vh,240px); aspect-ratio:1; margin:0 auto 1em; filter:grayscale(calc(1 - var(--ripe,1))); opacity:calc(.5 + .5 * var(--ripe,1)); scale:calc(.8 + .2 * var(--ripe,1)) }
+dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr)); gap:.5em 1.2em; font-size:clamp(1rem,.66rem + 1vw,1.65rem) }
+dl > div { min-width:0; display:grid; grid-template-rows:subgrid; grid-row:span 2 }
+dt { position:relative; font-weight:800; font-size:min(1em,7.4vw); overflow-wrap:anywhere }
+dl { --photo:min(15vw,24vh,240px) }
+dt i { rotate:calc(.15deg * var(--spin) - 25deg); display:block; position:relative; width:var(--photo); aspect-ratio:1; margin:0 auto 1em; filter:grayscale(calc(1 - var(--ripe,1))) drop-shadow(0 0 1px); opacity:calc(.5 + .5 * var(--ripe,1)); scale:calc(.8 + .2 * var(--ripe,1)) }
 dt img { position:absolute; left:0; top:0; width:100% }
-dt span { position:absolute; inset:15% 0 auto; aspect-ratio:1753/1197; rotate:-28deg; scale:1.15 }
+dt i > span { position:absolute; inset:15% 0 auto; aspect-ratio:1753/1197; rotate:-28deg; scale:1.15 }
 dt i > img + img { opacity:var(--bloom,1) }
-dd { min-height:3lh }
+dt small { visibility:hidden; position:absolute; top:calc(var(--photo) - 2em); left:50%; translate:-50%; rotate:-5deg; white-space:nowrap; padding:.1em .7em; border:2px solid; border-radius:1em; background:var(--field); font-size:clamp(12px,.68em,var(--photo) * .135) }
+.off small { visibility:visible }
+dt .year { max-width:20em; margin:.3em auto .6em; font-size:min(max(11.5px,.62em),3.6vw) }
+dd { min-height:2lh }
+.crop svg { display:inline-block; vertical-align:middle; margin-inline:.3em .25em; width:1.7em }
 .crop p { margin-top:1.3em; font-size:clamp(1rem,1.4vw,1.5rem) }
 .ready .chooser { min-width:0; display:grid; justify-items:center; flex:1; max-width:31rem }
 .chooser button { display:grid; place-items:center; width:64px; height:48px; border-radius:50% }
@@ -359,7 +382,7 @@ dd { min-height:3lh }
 .dial::after { content:""; position:absolute; width:100%; height:var(--step); border-block:2px solid; pointer-events:none }
 .calendar { transition:var(--glide,none); --month:calc(var(--spin) / 30) }
 .ready dt { --ripe:clamp(0,2 - abs(var(--month) - 5),1) }
-.ready dl div + div dt { --ripe:clamp(0,2 - abs(var(--month) - 7),1); --bloom:max(0,1 - abs(var(--month) - 7)) }
+.ready dl > div + div dt { --ripe:clamp(0,2 - abs(var(--month) - 7),1); --bloom:max(0,1 - abs(var(--month) - 7)) }
 .dial > div { width:100%; position:relative }
 .dial span {
   position:absolute; inset:0; height:var(--step); white-space:nowrap; display:grid; place-items:center;
@@ -371,7 +394,13 @@ dd { min-height:3lh }
 @media (width < 790px),(max-aspect-ratio:3/4) {
   .calendar { flex-direction:column; margin-block:3svh }
   .ready .chooser,.crop { width:100% }
-  dt i { width:min(31vw,16svh); margin-bottom:.55em }
+  .crop { max-width:28rem }
+  dl { --photo:min(31vw,16svh); grid-template-columns:minmax(0,1fr); text-align:left }
+  dl > div { display:block; position:relative; min-height:var(--photo); padding-left:calc(var(--photo) + 18px) }
+  dt { position:static }
+  dt i { position:absolute; inset:0 auto auto 0; width:var(--photo); margin:0 }
+  dt small { left:calc(var(--photo) / 2) }
+  dt .year { margin-inline:0 }
   .dial { height:calc(var(--step) * 2.52) }
   #harvest { padding-block:calc(var(--bar) + 1rem) 1rem }
   .chooser button { height:44px }
@@ -394,12 +423,11 @@ footer h2,.photos h3 { font:400 clamp(18px,2.7vw,42px)/1.3 var(--headline) }
 .photos li a + a { white-space:nowrap }
 p,li { overflow-wrap:anywhere; hanging-punctuation:first }
 .photos { text-wrap:pretty }
-.photos:lang(pl) { hyphens:auto }
 .photos p { max-width:78ch }
 @media (width < 700px) { footer h2 { float:none; margin-bottom:1.5em } }
 @media print {
   :root { --bar:0px; --wave:0px; color-scheme:light!important; background:none }
-  header,.skip,.badge,.chooser,canvas,.burst,dt i,#harvest::after,.season + section::before { display:none!important }
+  header,.skip,.badge,.chooser,canvas,.burst,dt i,dt small,#harvest::after,.season + section::before { display:none!important }
   .stage { position:relative }
   .season { break-after:page; height:96vh; --vh:94vh }
   footer,.sheet,#harvest { display:block; min-height:0; padding:0; background:none }
@@ -416,18 +444,17 @@ h1,.harvest h2,.blueberry .stage h2,footer h2,.photos h3 { font-variation-settin
 
 @media (prefers-reduced-motion:reduce) {
   :root:not(.ready) *,:root:not(.ready) *::before { animation:none!important; transition:none!important }
-  :root:not(.ready) .season { height:var(--vh) }
+  :root:not(.ready) .season { height:calc(var(--vh) + var(--wave)) }
 }
 .badge:focus-visible { outline-color:var(--ink) }
 
 .undo span svg { display:none }
-.undo span::before { content:"⟲" / ""; font:800 1.55em/1 sans-serif }
+.undo span::before { content:"⟲" / ""; font:800 2em/1 sans-serif }
 
 @media (width <= 400px) and (height <= 740px) {
   .calendar { margin-block:.85rem; gap:.35rem }
-  dt i { width:13svh }
+  dl { --photo:min(28vw,15svh) }
   .crop p { margin-top:.4em; font-size:.92em }
-  .harvest h2 { font-size:7vw }
 }
 @media (forced-colors:active) {
   .badge > svg { fill:ButtonFace }

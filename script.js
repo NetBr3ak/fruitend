@@ -144,6 +144,7 @@
     return node;
   };
   function remember(stage, angle) {
+    root.classList.add("sliced");
     footer.className = stage.parentElement.id;
     set(footer,"--slash",angle);
     footer.firstElementChild.replaceChildren(stage.querySelector(".fruit").cloneNode(true));
@@ -244,7 +245,7 @@
       const undo = motion.checked && !classes.contains("closed");
       const replay = !motion.checked && (classes.contains("play") || classes.contains("split") ||
         !berry && stage.parentElement.getBoundingClientRect().top < -.17*innerHeight);
-      const name = undo ? (pl ? "Cofnij" : "Reset") : replay ? (pl ? "Powtórz" : "Replay") : action;
+      const name = undo ? (pl ? "Cofnij" : "Undo") : replay ? (pl ? "Powtórz" : "Replay") : action;
       if (text.textContent !== name) text.textContent = name;
       button.classList.toggle("undo",undo);
     };
@@ -358,6 +359,9 @@
   const harvest = one("#harvest");
   const results = all("dd");
   const dates = results.map(row => row.textContent);
+  const years = all("dt .year");
+  const mark = (year,m) => [...year.children].forEach((cell,i) => cell.classList.toggle("now", i === m));
+  for (const year of all(".when .year")) mark(year,new Date().getMonth());
   addEventListener("beforeprint", () => {
     stages.forEach(reset);
     results.forEach((row,i) => { row.textContent = dates[i]; });
@@ -382,9 +386,12 @@
     root.style.transition = smooth && !motion.checked ? "--hue 240ms" : "";
     set(root,"--hue",[225,250,152,134,115,91,76,45,33,23,-42,-95][month]);
     set(harvest,"--sun",month * 30 + "deg");
-    const local = pl ? "Zbiory" : "In season";
-    results[0].textContent = [5,6].includes(month) ? local : dates[0];
-    results[1].textContent = month === 7 ? (pl ? "Pełnia sezonu" : "Peak season") : [6,8].includes(month) ? local : dates[1];
+    [[5,6],[6,7,8]].forEach((season,i) => {
+      const ripe = season.includes(month);
+      results[i].textContent = !ripe ? dates[i] : i && month === 7 ? (pl ? "Pełnia sezonu" : "Peak season") : pl ? "W sezonie" : "In season";
+      results[i].parentNode.className = ripe ? "" : "off";
+      mark(years[i],month);
+    });
   }
   function choose(index, animate = false) {
     show(index,animate);
