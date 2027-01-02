@@ -4,7 +4,7 @@
 
 [Open Fruitend](https://netbr3ak.github.io/fruitend/). Scroll, press a fruit or swipe across it. The strawberry splits in two, six kiwi slices fan apart and pineapple rings drop into a stack. Flip the kiwi to see its cut side. Rub the bloom off the blueberry.
 
-Tab to a button and press Enter or Space to cut, flip or rub in five strokes. When motion is off, each scene starts in its finished state. Choose Reset to put the fruit back together. In the calendar, the arrow keys change month. Home and End take you to January and December.
+Tab to a button and press Enter or Space to cut, flip or rub in five strokes. When motion is off, each scene starts in its finished state. Choose Undo to put the fruit back together. In the calendar, the arrow keys change month. Home and End take you to January and December.
 
 ## Harvest
 
