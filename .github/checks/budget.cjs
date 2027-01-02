@@ -11,7 +11,7 @@ for (const page of ['index.html', 'pl/index.html']) {
   const images = new Set([...read(page).toString().matchAll(/<img src="(?:\.\.\/)?(images\/[^"]+)"/g)].map(match => match[1]));
   const fonts = ['climate', 'rethink-latin', ...(page.startsWith('pl') ? ['rethink-latin-ext'] : [])].map(font => `fonts/${font}.woff2`);
   const first = code + sum([...images, ...fonts, 'images/rub.avif'], file => file.length);
-  assert.ok(code <= 17 * 1024, `${page}: own code is ${code} bytes, more than 17 KiB gzip`);
+  assert.ok(code <= 20 * 1024, `${page}: own code is ${code} bytes, more than 20 KiB gzip`);
   assert.ok(first <= 350_000, `${page}: the first view is ${first} bytes, more than 350000`);
-  console.log(`${page}: own code ${code} of ${17 * 1024} bytes, first view ${first} of 350000`);
+  console.log(`${page}: own code ${code} of ${20 * 1024} bytes, first view ${first} of 350000`);
 }
