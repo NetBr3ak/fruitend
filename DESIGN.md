@@ -17,7 +17,7 @@ Keep the photo clear of the word. On tall screens the first three fruits turn up
 
 ## Context without sentences
 
-One line under each name says when the fruit is there. Strawberry and blueberry carry a strip of twelve months: filled boxes are the Polish harvest, a partly filled May is its late start, the pointer above is the current month. Kiwi and pineapple carry a ship and the word import. The calendar repeats the same strip and ship. There the pointer follows the dial, and a tilted “out of season” tag lies on the grey photo. Strawberries carry no tag in May, because their harvest starts late that month. The strip is hidden from assistive technology, because the same dates stand beside it as text.
+Only the calendar says when each fruit is there. Strawberry and blueberry carry a strip of twelve months: filled boxes are the Polish harvest, a partly filled May is its late start, the pointer above follows the dial. Kiwi and pineapple carry a ship and the word import. A tilted “out of season” tag lies on the grey photo. Strawberries carry no tag in May, because their harvest starts late that month. The strip is hidden from assistive technology, because the same dates stand beside it as text.
 
 The first poster shows the gesture instead of a hint: a short solid blade runs once through the gap of the strawberry and leaves a dashed line. The first cut removes it for the visit, and scrolling the cut open fades it. With motion off the dashed line stands still.
 

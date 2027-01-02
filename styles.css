@@ -129,8 +129,7 @@ nav a:last-child { margin-left:8px }
 .season {
   height:calc(var(--vh) + var(--wave)); contain:layout style;
   --size:min((100vw - 2 * var(--side)) / (var(--ems) * 1.035), var(--vh) * .238 / var(--stretch));
-  --when:min(max(.8125rem,1.15vw),5vw,5svh);
-  --base:max(var(--wave) * var(--pad,.82),var(--when) * var(--rows,1.9));
+  --base:calc(var(--wave) * var(--pad,.82));
   --foot:calc(var(--size) * (var(--stretch) + var(--tail,0)) + var(--base));
   --room:calc(var(--vh) - var(--bar) - var(--foot));
 }
@@ -146,12 +145,6 @@ nav a:last-child { margin-left:8px }
 }
 h2[data-word]::before { content:attr(data-word) / ""; position:absolute; clip-path:var(--line); translate:var(--shift) var(--rise) }
 h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var(--r,41%),110% 150%,-10% 150%); translate:calc(-1 * var(--shift)) calc(-1 * var(--rise)) }
-.when {
-  position:absolute; inset:auto 0 0; height:var(--base); padding:0 var(--side) .25em; pointer-events:none;
-  display:flex; flex-wrap:wrap; place-content:center; align-items:center; gap:.5em .7em; white-space:nowrap; font-weight:650;
-  font-size:var(--when);
-}
-.when svg { width:2em }
 .year { display:flex; font-size:.92em; line-height:1.5; print-color-adjust:exact; -webkit-print-color-adjust:exact }
 .year * { flex:1; width:1.5em; text-align:center; text-decoration:none; font-weight:650; border:1px solid var(--ink); margin-left:-1px }
 .year b { background:var(--ink); color:var(--field) }
@@ -254,7 +247,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 
 @media (orientation:landscape) { .strawberry { --drop:calc(var(--room) * .06) } }
 @media (orientation:portrait) {
-  .season { --pad:1.16; --rows:3.8 }
+  .season { --pad:1.16 }
   .strawberry .fruit { --width:min(98vw,var(--room) * .65); --angle:-78deg; translate:-9% 1% }
   .turn { scale:calc(1.5 - .5 * var(--cut)) }
   .kiwi .fruit { --angle:-90deg; --width:min(60vw,var(--room) * .335) }

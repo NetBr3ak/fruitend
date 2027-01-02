@@ -362,7 +362,6 @@
   const dates = results.map(row => row.textContent);
   const years = all("dt .year");
   const mark = (year,m) => [...year.children].forEach((cell,i) => cell.classList.toggle("now", i === m));
-  for (const year of all(".when .year")) mark(year,new Date().getMonth());
   addEventListener("beforeprint", () => {
     stages.forEach(reset);
     results.forEach((row,i) => { row.textContent = dates[i]; });
