@@ -101,11 +101,11 @@
   }
   function clearBloom() {
     lift();
-    mask.clearRect(0,0,canvas.width,canvas.height);
+    mask?.clearRect(0,0,canvas.width,canvas.height);
     context?.clearRect(0, 0, canvas.width, canvas.height);
   }
   function rub(event) {
-    if (!context || motion.checked || !bare.naturalWidth) return;
+    if (!context || !mask || motion.checked || !bare.naturalWidth) return;
     const box = canvas.getBoundingClientRect();
     const size = Math.round(box.width * Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
     if (!size) return;
