@@ -20,7 +20,7 @@ serve(async base => {
       assert.equal(await page.evaluate(() => [...document.images].filter(image => !image.naturalWidth).length), 0, 'a picture is empty without a network');
       assert.ok(await page.evaluate(() => [...document.querySelectorAll('.season img')].some(image => image.src.includes('/small/'))), 'no small picture stands in');
       await context.setOffline(false);
-      // Only the fruits change to the large pictures; the calendar keeps the small ones.
+      // Every fruit gets its large picture back.
       await page.waitForFunction(() => [...document.querySelectorAll('.season img')].every(image => image.naturalWidth && !image.src.includes('/small/')));
 
       const pages = (await page.pdf({ format: 'A4' })).toString('latin1').match(/\/Type \/Page\b/g).length;

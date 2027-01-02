@@ -31,6 +31,7 @@
     localize();
   }
   addEventListener("scroll", update, {passive:true});
+  addEventListener("load", update); // WebKit can run the script before the styles are laid out.
   addEventListener("resize", () => {
     all(".stage.split").forEach(reset);
     update();

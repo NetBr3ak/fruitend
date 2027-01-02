@@ -155,7 +155,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .year { display:flex; font-size:.92em; line-height:1.5; print-color-adjust:exact; -webkit-print-color-adjust:exact }
 .year * { flex:1; width:1.5em; text-align:center; text-decoration:none; font-weight:650; border:1px solid var(--ink); margin-left:-1px }
 .year b { background:var(--ink); color:var(--field) }
-.late { background:linear-gradient(90deg,transparent 82%,var(--ink) 0) }
+.late { background:linear-gradient(90deg,transparent 85%,var(--ink) 0) }
 .now { position:relative }
 .now::before { content:""; position:absolute; bottom:calc(100% + 2px); left:50%; translate:-50%; width:.9em; height:.45em; background:var(--ink); clip-path:polygon(0 0,100% 0,50% 100%) }
 .board { position:absolute; inset:var(--bar) 0 auto; height:var(--room); display:grid; place-items:center }
