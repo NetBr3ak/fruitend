@@ -2,13 +2,22 @@
 
 [English](README.md) | **Polski**
 
-[Otwórz Fruitend](https://netbr3ak.github.io/fruitend/pl/). Przewiń stronę, naciśnij owoc lub przesuń po nim palcem w poprzek. Truskawka rozpada się na pół, kiwi rozkłada się w wachlarz, a plastry ananasa opadają jeden na drugi. Obróć kiwi, żeby zobaczyć przekrój. Z borówki możesz zetrzeć nalot.
+Strona, którą kroisz kciukiem. Przewijasz, a truskawka rozpada się na pół, kiwi rozkłada się w sześć plastrów, a ananas opada w krążkach. Potem palcem ścierasz jasny nalot z borówki. Na końcu kalendarz pokazuje, kiedy w Polsce dojrzewają truskawki i borówki.
 
-Klawiszem Tab przejdziesz do przycisków. Enter i spacja uruchamiają cięcie, obrót lub pięć pociągnięć po borówce. Po zatrzymaniu ruchu widzisz efekt końcowy. Przycisk „Cofnij” przywraca cały owoc. W kalendarzu strzałki zmieniają miesiąc, Home wybiera styczeń, a End grudzień.
+[Otwórz Fruitend](https://netbr3ak.github.io/fruitend/pl/)
+
+To czysty HTML, CSS i JavaScript, bez frameworka i bez budowania. Owoce kroi CSS, który śledzi przewijanie, więc zacznij od pliku `styles.css`, jeśli chcesz zobaczyć, jak to zrobić.
+
+## Jak kroić
+
+- Przewijaj, przesuń palcem po owocu albo naciśnij przycisk. „Cofnij” składa owoc z powrotem.
+- Na klawiaturze Tab prowadzi do przycisków, a Enter lub spacja tnie, obraca albo ściera.
+- W kalendarzu strzałki zmieniają miesiąc, Home wybiera styczeń, a End grudzień.
+- Jeśli system prosi o mniej ruchu, owoce są od razu pokrojone.
 
 ## Zbiory
 
-Kalendarz pokazuje typowy sezon zbiorów w Polsce. Odmiana, pogoda i uprawa pod osłonami mogą zmieniać terminy. Import dotyczy rodzaju owocu. Nie znamy miejsca uprawy okazów ze zdjęć.
+Kalendarz pokazuje typowy sezon zbiorów z gruntu w Polsce. Odmiana, pogoda i uprawa pod osłonami mogą przesunąć terminy.
 
 - **Truskawki** z gruntu zwykle zbiera się od końca maja do końca lipca. [Ministerstwo Rolnictwa i Rozwoju Wsi, s. 26 pliku PDF](https://www.gov.pl/attachment/53e3ca2b-53be-43c2-b9aa-dccd36ba05cd#page=26)
 - **Borówki wysokie** zbiera się od lipca do września. W sierpniu trwa pełnia sezonu. [Dolnośląski Ośrodek Doradztwa Rolniczego, s. 3](https://www.dodr.pl/sites/default/files/userfiles/contents/publikacje/129/borowka-2020.pdf#page=3)
@@ -16,7 +25,7 @@ Kalendarz pokazuje typowy sezon zbiorów w Polsce. Odmiana, pogoda i uprawa pod 
 
 ## Jak to działa
 
-HTML zawiera wszystkie owoce i terminy zbiorów. CSS steruje cięciem podczas przewijania i zmienia oś YEAR kroju Climate Crisis. Niewielki skrypt preferences.js przywraca motyw przed wyświetleniem strony. Skrypt script.js obsługuje gesty, maskę na płótnie i kalendarz. Oryginały zdjęć zastępują mniejsze wersje dopiero po odczytaniu. Strona działa bez kompilacji i bez zewnętrznych usług.
+Wszystkie owoce i kalendarz są w HTML, więc stronę przeczytasz też bez skryptu. CSS przesuwa plastry podczas przewijania i roztapia litery czcionki zmiennej Climate Crisis na jej osi YEAR. `script.js` dodaje gesty, maskę borówki na płótnie i pokrętło kalendarza. `preferences.js` ustawia zapisany motyw, zanim strona się pokaże. Strona nie łączy się z żadnym innym serwerem.
 
 ## Jak uruchomić
 

@@ -2,13 +2,22 @@
 
 **English** | [Polski](README.pl.md)
 
-[Open Fruitend](https://netbr3ak.github.io/fruitend/). Scroll, press a fruit or swipe across it. The strawberry splits in two, six kiwi slices fan apart and pineapple rings drop into a stack. Flip the kiwi to see its cut side. Rub the bloom off the blueberry.
+A page you slice with your thumb. Scroll, and a strawberry splits in two, a kiwi fans out into six slices and a pineapple drops into rings. Then rub the pale bloom off a blueberry with your finger. At the end, a calendar shows when strawberries and blueberries ripen in Poland.
 
-Tab to a button and press Enter or Space to cut, flip or rub in five strokes. When motion is off, each scene starts in its finished state. Choose Undo to put the fruit back together. In the calendar, the arrow keys change month. Home and End take you to January and December.
+[Open Fruitend](https://netbr3ak.github.io/fruitend/)
+
+It is plain HTML, CSS and JavaScript, with no framework and no build step. CSS scroll timelines do the slicing, so open `styles.css` first if you want to see how.
+
+## Ways to cut
+
+- Scroll, swipe across the fruit or press its button. Undo puts the fruit back together.
+- With a keyboard, Tab reaches each button and Enter or Space cuts, flips or rubs.
+- In the calendar the arrow keys change the month, and Home and End go to January and December.
+- When your system asks for less motion, every fruit is already cut.
 
 ## Harvest
 
-The dial shows typical Polish outdoor harvests. Weather, cultivar and growing under cover can shift the dates. Import records cover fruit types. The origins of the photographed specimens are unknown.
+The dial shows typical outdoor harvests in Poland. Weather, variety and growing under cover can shift the dates.
 
 - **Strawberries** are usually picked in the field from late May through July. [Polish Ministry of Agriculture and Rural Development, PDF p. 26](https://www.gov.pl/attachment/53e3ca2b-53be-43c2-b9aa-dccd36ba05cd#page=26)
 - **Highbush blueberries** are picked from July through September. August is peak season. [Dolnośląski Ośrodek Doradztwa Rolniczego, p. 3](https://www.dodr.pl/sites/default/files/userfiles/contents/publikacje/129/borowka-2020.pdf#page=3)
@@ -16,7 +25,7 @@ The dial shows typical Polish outdoor harvests. Weather, cultivar and growing un
 
 ## How it works
 
-The HTML contains all four fruits and a static harvest calendar. CSS view timelines control the slices and the YEAR axis of Climate Crisis. A tiny preferences.js restores the palette before paint. The deferred script.js handles gestures, the canvas mask and the dial. Full-size photographs replace small copies only after decoding. There is no build step or external runtime service.
+The HTML holds all four fruits and the calendar, so the page reads without a script. CSS view timelines move the slices and melt the letters of Climate Crisis, a variable font, along its YEAR axis. `script.js` adds the gestures, the canvas mask of the blueberry and the dial. `preferences.js` sets the saved theme before the first paint. The page asks no other server for anything.
 
 ## Run it
 
