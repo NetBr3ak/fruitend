@@ -71,6 +71,8 @@ tego projektu.
 
 Kroje Climate Crisis i Rethink Sans są dostępne na licencji SIL Open Font License 1.1. Mniejsze kopie AVIF w `images/small/` mają tych samych autorów i te same licencje. Zobacz [fonts/OFL.txt](fonts/OFL.txt).
 
+Sok przy cięciu rozciąga się w krople tak jak w [Gooey](https://github.com/Jakubantalik/Libraries.dev/tree/main/packages/liquid-gooey) (Jakub Antalik, MIT). Tu robią to dwa kroki filtra SVG, bez pakietu.
+
 ## Licencja
 
 Kod jest na licencji MIT. Zobacz [LICENSE](LICENSE) (po angielsku). Obrazy i fonty mają licencje

@@ -71,6 +71,8 @@ photograph: the wax is coloured pale blue on one and removed from the other. The
 
 Climate Crisis and Rethink Sans use the SIL Open Font License 1.1. The smaller AVIF copies in `images/small/` keep the same credits and licences. See [fonts/OFL.txt](fonts/OFL.txt).
 
+The juice of a cut pulls out into drops the way [Gooey](https://github.com/Jakubantalik/Libraries.dev/tree/main/packages/liquid-gooey) does it (Jakub Antalik, MIT), written here with two SVG filter steps and no package.
+
 ## Licence
 
 The code is under the MIT License. See [LICENSE](LICENSE). The pictures and the fonts keep the
