@@ -317,7 +317,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 
 #harvest {
   padding:calc(var(--bar) + 4svh) var(--side) 9svh;
-  min-height:var(--vh); display:grid; grid-template-columns:minmax(0,1fr); align-content:center; text-align:center;
+  min-height:var(--vh); display:grid; grid-template-columns:minmax(0,1fr); align-content:center; text-align:center; text-wrap:balance;
   isolation:isolate;
 }
 #harvest::after {
@@ -329,18 +329,18 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 @property --hue { syntax:"<number>"; initial-value:211; inherits:true }
 .harvest { --field:light-dark(oklch(.85 .107 var(--hue)),oklch(.29 .061 var(--hue))) }
 .harvest h2 {
-  font:400 min(10vw,clamp(2rem,6.6vw,8rem))/1.12 var(--headline); letter-spacing:-.025em; text-wrap:balance;
+  font:400 min(10vw,clamp(2rem,6.6vw,8rem))/1.12 var(--headline); letter-spacing:-.025em;
 }
 .calendar { margin:5svh auto; width:min(100%,82rem); display:flex; align-items:center; gap:4vw }
 .crop { min-width:0; flex:1.55 }
 dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr)); gap:.5em; font-size:clamp(1rem,.66rem + 1vw,1.65rem) }
-dl div { min-width:0 }
-dt { font-weight:800; text-wrap:balance; overflow-wrap:anywhere }
+dl div { min-width:0; display:grid; grid-template-rows:subgrid; grid-row:span 2 }
+dt { font-weight:800; overflow-wrap:anywhere }
 dt i { rotate:calc(.15deg * var(--spin) - 25deg); display:block; position:relative; width:min(15vw,24vh,240px); aspect-ratio:1; margin:0 auto 1em; filter:grayscale(calc(1 - var(--ripe,1))); opacity:calc(.5 + .5 * var(--ripe,1)); scale:calc(.8 + .2 * var(--ripe,1)) }
 dt img { position:absolute; left:0; top:0; width:100% }
 dt span { position:absolute; inset:15% 0 auto; aspect-ratio:1753/1197; rotate:-28deg; scale:1.15 }
 dt i > img + img { opacity:var(--bloom,1) }
-dd { text-wrap:balance }
+dd { min-height:3lh }
 .crop p { margin-top:1.3em; font-size:clamp(1rem,1.4vw,1.5rem) }
 .ready .chooser { min-width:0; display:grid; justify-items:center; flex:1; max-width:31rem }
 .chooser button { display:grid; place-items:center; width:64px; height:48px; border-radius:50% }
@@ -369,7 +369,6 @@ dd { text-wrap:balance }
   .calendar { flex-direction:column; margin-block:3svh }
   .ready .chooser,.crop { width:100% }
   dt i { width:min(31vw,16svh); margin-bottom:.55em }
-  dt { min-height:calc(min(31vw,16svh) + 3.45em) }
   .dial { height:calc(var(--step) * 2.52) }
   #harvest { padding-block:calc(var(--bar) + 1rem) 1rem }
   .chooser button { height:44px }
@@ -390,8 +389,9 @@ footer h2,.photos h3 { font:400 clamp(18px,2.7vw,42px)/1.3 var(--headline) }
 .photos ul { columns:2 24rem; column-gap:3rem; margin:1.5rem 0 }
 .photos li { break-inside:avoid; padding-block:.4rem }
 .photos li a + a { white-space:nowrap }
-p,li { overflow-wrap:anywhere; text-wrap:pretty; hanging-punctuation:first }
-:is(p,li):lang(pl) { hyphens:auto }
+p,li { overflow-wrap:anywhere; hanging-punctuation:first }
+.photos { text-wrap:pretty }
+.photos:lang(pl) { hyphens:auto }
 .photos p { max-width:78ch }
 @media (width < 700px) { footer h2 { float:none; margin-bottom:1.5em } }
 @media print {
@@ -422,7 +422,6 @@ h1,.harvest h2,.blueberry .stage h2,footer h2,.photos h3 { font-variation-settin
 
 @media (width <= 400px) and (height <= 740px) {
   .calendar { margin-block:.85rem; gap:.35rem }
-  dt { min-height:calc(13svh + 3.45em) }
   dt i { width:13svh }
   .crop p { margin-top:.4em; font-size:.92em }
   .harvest h2 { font-size:7vw }

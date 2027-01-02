@@ -84,6 +84,7 @@
     }
   }, {rootMargin:"0px 0px " + (!motion.checked && CSS.supports("animation-timeline:view()") ? "30%" : "-1px")});
   all(".season:not(.strawberry)").forEach(section => upgrade.observe(section));
+  upgrade.observe(one("dt i > img").parentNode);
   addEventListener("online", () => {
     for (const img of document.images) if (!img.naturalWidth) img.src = img.src;
     pending.forEach(loadOriginal);
@@ -367,8 +368,8 @@
     set(root,"--hue",[225,250,152,134,115,91,76,45,33,23,-42,-95][month]);
     set(harvest,"--sun",month * 30 + "deg");
     const local = pl ? "Zbiory" : "In season";
-    results[0].textContent = [5,6].includes(month) ? local : pl ? "Od końca maja" : "From late May";
-    results[1].textContent = month === 7 ? (pl ? "Pełnia sezonu" : "Peak season") : [6,8].includes(month) ? local : pl ? "Od lipca" : "From July";
+    results[0].textContent = [5,6].includes(month) ? local : dates[0];
+    results[1].textContent = month === 7 ? (pl ? "Pełnia sezonu" : "Peak season") : [6,8].includes(month) ? local : dates[1];
   }
   function choose(index, animate = false) {
     show(index,animate);
