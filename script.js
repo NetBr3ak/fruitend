@@ -389,7 +389,7 @@
     [[5,6],[6,7,8]].forEach((season,i) => {
       const ripe = season.includes(month);
       results[i].textContent = !ripe ? dates[i] : i && month === 7 ? (pl ? "Pełnia sezonu" : "Peak season") : pl ? "W sezonie" : "In season";
-      results[i].parentNode.className = ripe ? "" : "off";
+      results[i].parentNode.className = ripe || !i && month === 4 ? "" : "off";
       mark(years[i],month);
     });
   }
