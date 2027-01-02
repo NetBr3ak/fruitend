@@ -1,51 +1,48 @@
 @font-face {
-  font-family: Climate; src: url(fonts/climate.woff2); font-display: swap;
+  font-family:Climate; src:url(fonts/climate.woff2); font-display:swap;
 }
 @font-face {
-  font-family: Rethink; src: url(fonts/rethink-latin.woff2);
-  font-weight: 400 800; font-display: swap;
+  font-family:Rethink; src:url(fonts/rethink-latin.woff2);
+  font-weight:400 800; font-display:swap;
 }
 @font-face {
-  font-family: Rethink; src: url(fonts/rethink-latin-ext.woff2);
-  font-weight: 400 800; font-display: swap;
-  unicode-range: U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C;
+  font-family:Rethink; src:url(fonts/rethink-latin-ext.woff2);
+  font-weight:400 800; font-display:swap;
+  unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C;
 }
 @font-face {
-  font-family: Before; src: local("Arial"); size-adjust: 103%;
-  ascent-override: 96.3%; descent-override: 30.1%; line-gap-override: 0%;
+  font-family:Before; src:local("Arial"); size-adjust:103%;
+  ascent-override:96.3%; descent-override:30.1%; line-gap-override:0%;
 }
 @font-face {
-  font-family: Block; src: local("Arial Bold"),local("Arial-BoldMT");
-  size-adjust: 153%; ascent-override: 70%; descent-override: 17%; line-gap-override: 0%;
+  font-family:Block; src:local("Arial Bold"),local("Arial-BoldMT");
+  size-adjust:153%; ascent-override:70%; descent-override:17%; line-gap-override:0%;
 }
 @property --melt { syntax:"<number>"; initial-value:0; inherits:true }
 @keyframes melt { to { --melt:1 } }
-@property --cut { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --cut { syntax:"<number>"; initial-value:1; inherits:true; }
 :root {
-  color-scheme: light dark;
-  --ink: light-dark(oklch(.217 .066 349),oklch(.982 .021 64));
-  --paper: light-dark(oklch(.98 .02 350),oklch(.18 .039 343));
-  --headline: Climate, Block, sans-serif;
-  --out: cubic-bezier(.23,1,.32,1);
-  --spring: cubic-bezier(.23,1.35,.55,1);
-  --bar: clamp(64px,9svh,96px);
-  --side: clamp(16px,3vw,64px);
-  --vh: max(360px,100svh);
-  --wave: min(9svh,8vw);
-  font: 450 1rem/1.45 Rethink, Before, sans-serif;
-  font-variant-numeric: tabular-nums;
-  background: var(--paper); color: var(--ink);
-  -webkit-text-size-adjust: 100%;
-}
-@supports (animation-timing-function:linear(0,1)) {
-  :root { --spring: linear(0,.033 3%,.127 6%,.525 14%,.846 22%,1.026 30%,1.094 41%,1.019 60%,.991 80%,1); }
+  color-scheme:light dark;
+  --ink:light-dark(oklch(.217 .066 349),oklch(.982 .021 64));
+  --paper:light-dark(oklch(.98 .02 350),oklch(.18 .039 343));
+  --headline:Climate, Block, sans-serif;
+  --out:cubic-bezier(.23,1,.32,1);
+  --spring:linear(0,.033 3%,.127 6%,.525 14%,.846 22%,1.026 30%,1.094 41%,1.019 60%,.991 80%,1);
+  --bar:clamp(64px,9svh,96px);
+  --side:clamp(16px,3vw,64px);
+  --vh:max(360px,100svh);
+  --wave:min(9svh,8vw);
+  font:450 1rem/1.45 Rethink, Before, sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--paper); color:var(--ink);
+  -webkit-text-size-adjust:100%;
 }
 @media (prefers-color-scheme: light) {
-  :root:has(#theme:checked) { color-scheme: dark; }
+  :root:has(#theme:checked) { color-scheme:dark; }
   .to-light { display:none }
 }
 @media (prefers-color-scheme: dark) {
-  :root:has(#theme:checked) { color-scheme: light; }
+  :root:has(#theme:checked) { color-scheme:light; }
   .to-dark { display:none }
 }
 :root:is(.still,:has(#motion:checked)) { view-transition-name:none }
@@ -66,25 +63,24 @@ svg { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; s
   --ems: 9.56; --stretch: 1.45;
 }
 .kiwi {
-  --field: light-dark(oklch(.819 .17 119),oklch(.289 .074 129));
-  --shadow: oklch(.26 .07 118 / .26); --juice: oklch(.9 .16 118);
-  --ems: 2.96; --stretch: .98;
+  --field:light-dark(oklch(.819 .17 119),oklch(.289 .074 129));
+  --shadow:oklch(.26 .07 118 / .26); --juice:oklch(.9 .16 118);
+  --ems:2.96; --stretch:.98;
 }
 .pineapple {
-  --field: light-dark(oklch(.821 .149 75),oklch(.325 .074 64));
-  --shadow: oklch(.32 .1 65 / .25); --juice: oklch(.95 .15 103);
-  --ems: 7.07; --stretch: 1.09;
+  --field:light-dark(oklch(.821 .149 75),oklch(.325 .074 64));
+  --shadow:oklch(.32 .1 65 / .25); --juice:oklch(.95 .15 103);
+  --ems:7.07; --stretch:1.09;
 }
 .blueberry {
-  --field: light-dark(oklch(.666 .13 282),oklch(.284 .12 281));
-  --shadow: oklch(.2 .12 282 / .3);
-  --ems: 8.29; --stretch: 1.27;
+  --field:light-dark(oklch(.666 .13 282),oklch(.284 .12 281));
+  --shadow:oklch(.2 .12 282 / .3);
+  --ems:8.29; --stretch:1.27;
 }
 .strawberry:lang(pl) { --ems:7.25; --stretch:1.16 }
 .pineapple:not(:lang(pl)) { --tail:.2 }
 .pineapple:lang(pl) { --ems:5.1; --stretch:1 }
 .blueberry:lang(pl) { --ems:5.91; --stretch:1.02 }
-
 
 header {
   position:fixed; z-index:10; inset:0 0 auto; padding:0 var(--side);
@@ -164,7 +160,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .stem { transform-origin:52% 56%; transform:translate(calc(47% * var(--gap)),calc(6% * var(--cut))) rotate(calc(10deg * var(--cut))) }
 .kiwi .fruit { --width:min(34vw,var(--room) * .9) }
 .turn { perspective:2600px }
-.skin,.face { backface-visibility:hidden; -webkit-backface-visibility:hidden }
+.skin,.face { backface-visibility:hidden }
 .skin { transform:rotateY(0deg) }
 .skin img {
   transform:translate(calc(var(--cut) * var(--n) * var(--width) * .32),
@@ -182,7 +178,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
     calc((2.5 - var(--n)) * var(--bounce) * var(--width) * .016))
     rotate(calc((var(--n) - 2.5) * var(--fall) * 3deg));
 }
-.blueberry .fruit { --width:min(84vw,var(--room) * .94); aspect-ratio:1; cursor:grab; touch-action:inherit; border-radius:50% }
+.blueberry .fruit { --width:min(84vw,var(--room) * .94); aspect-ratio:1; cursor:grab; border-radius:50% }
 .blueberry img,canvas { position:absolute; inset:0; width:100%; height:100% }
 .blueberry img { rotate:-10deg }
 .blueberry img + img {
@@ -240,7 +236,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .ready .board { cursor:crosshair; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none }
 .ready .board > .fruit img { pointer-events:auto }
 .ready canvas { display:block; pointer-events:none }
-@supports (text-box:trim-both cap alphabetic) { .tool[lang] { text-box:trim-both cap alphabetic } }
+.tool[lang] { text-box:trim-both cap alphabetic }
 
 @media (orientation:landscape) { .strawberry { --drop:calc(var(--room) * .06) } }
 @media (orientation:portrait) {
@@ -339,7 +335,7 @@ h2[data-word] span { display:block; clip-path:polygon(-10% var(--l,62%),110% var
 .harvest h2 {
   font:400 min(10vw,clamp(2rem,6.6vw,8rem))/1.12 var(--headline); letter-spacing:-.025em; text-wrap:balance;
 }
-.calendar { margin:5svh auto; width:min(100%,82rem); display:flex; align-items:center; justify-content:space-evenly; gap:4vw }
+.calendar { margin:5svh auto; width:min(100%,82rem); display:flex; align-items:center; gap:4vw }
 .crop { min-width:0; flex:1.55 }
 dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr)); gap:.5em; font-size:clamp(1rem,.66rem + 1vw,1.65rem) }
 dl div { min-width:0 }

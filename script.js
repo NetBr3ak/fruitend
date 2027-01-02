@@ -27,10 +27,7 @@
     if (next === current) return;
     current = next;
     bar.className = next === footer ? next.className : next.id;
-    for (const link of links) {
-      if (link.hash === "#" + next.id) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    }
+    for (const link of links) link.ariaCurrent = link.hash === "#" + next.id || null;
     localize();
   }
   addEventListener("scroll", update, {passive:true});
@@ -85,7 +82,7 @@
       target.querySelectorAll("img").forEach(loadOriginal);
       upgrade.unobserve(target);
     }
-  }, {rootMargin:"0px 0px " + (!motion.checked && CSS.supports("animation-timeline:view()") ? .3*innerHeight : -1) + "px"});
+  }, {rootMargin:"0px 0px " + (!motion.checked && CSS.supports("animation-timeline:view()") ? "30%" : "-1px")});
   all(".season:not(.strawberry)").forEach(section => upgrade.observe(section));
   addEventListener("online", () => {
     for (const img of document.images) if (!img.naturalWidth) img.src = img.src;
@@ -171,7 +168,7 @@
     const a = Math.atan(dy/(dx || .001)), u = Math.cos(a), v = Math.sin(a);
     const extent = Math.ceil(Math.hypot(box.width,box.height));
     const half = part(board,"half");
-    half.setAttribute("aria-hidden","true");
+    half.ariaHidden = true;
     const clip = part(half,"clip");
     const fruit = board.querySelector(".fruit").cloneNode(true);
     clip.append(fruit);
@@ -246,7 +243,7 @@
       if (text.textContent !== name) text.textContent = name;
       button.classList.toggle("undo",undo);
     };
-    stage.label();
+    reset(stage);
     outside.observe(stage);
     function close() {
       if (motion.checked || stage.closing) return;
@@ -352,7 +349,7 @@
   addEventListener("afterprint", () => choose(month));
 
   let month = new URLSearchParams(location.search).get("month") - 1;
-  if (!Number.isInteger(month) || month < 0 || month > 11) month = new Date().getMonth();
+  if (!(month in months)) month = new Date().getMonth();
   let drag;
   function spin(position, animate) {
     set(calendar,"--glide",animate && !motion.checked ? `--spin 450ms ${spring}` : "none");
@@ -360,12 +357,12 @@
   }
   function show(index,smooth) {
     month = clamp(Math.round(index),11);
-    dial.setAttribute("aria-valuenow", month + 1);
-    dial.setAttribute("aria-valuetext", months[month].textContent);
+    dial.ariaValueNow = month + 1;
+    dial.ariaValueText = months[month].textContent;
     months.forEach((option,i) => option.classList.toggle("picked", i === month));
     if (current) localize();
-    prev.setAttribute("aria-disabled",!month);
-    next.setAttribute("aria-disabled",month === 11);
+    prev.ariaDisabled = !month;
+    next.ariaDisabled = month === 11;
     root.style.transition = smooth && !motion.checked ? "--hue 240ms" : "";
     set(root,"--hue",[225,250,152,134,115,91,76,45,33,23,-42,-95][month]);
     set(harvest,"--sun",month * 30 + "deg");
